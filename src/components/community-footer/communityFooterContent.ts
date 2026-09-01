@@ -30,7 +30,6 @@ export interface CommunityFooterContent {
   reportingMonth: string;
   channelsLabel: string;
   backToTopLabel: string;
-  copyDescriptionLabel: string;
   homeHref: string;
   language: FooterLink & {
     hint: string;
@@ -130,7 +129,6 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     reportingMonth: formatReportingMonth("en"),
     channelsLabel: "Community",
     backToTopLabel: "Tech Immigrants, back to the top",
-    copyDescriptionLabel: "Copy the community description",
     homeHref: "#top",
     language: {
       label: "فارسی",
@@ -153,8 +151,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     reportingMonth: formatReportingMonth("fa"),
     channelsLabel: "جامعه",
     backToTopLabel: "تک ایمیگرنتس، بازگشت به بالای صفحه",
-    copyDescriptionLabel: "کپی توضیح جامعه",
-    homeHref: "/fa/",
+    homeHref: "#top",
     language: {
       label: "English",
       hint: "وب‌سایت انگلیسی",

@@ -42,7 +42,8 @@ test("the Persian footer keeps the English footer destinations and uses Persian 
     "تک ایمیگرنتس یک جامعه داوطلبانه است که با مصاحبه از ایرانیان شاغل در صنعت تکنولوژی در کشورهای مختلف، تجربیات واقعی مهاجرت و کار رو با شما به اشتراک می‌ذاره.",
   );
   assert.equal(persian.footerNote, "جامعه ایرانیان شاغل در صنعت تکنولوژی");
-  assert.equal(persian.homeHref, "/fa/");
+  assert.equal(persian.homeHref, "#top");
+  assert.equal(english.homeHref, "#top");
   assert.equal("workshopsLink" in persian, false);
   assert.deepEqual(persian.language, {
     label: "English",
@@ -66,14 +67,19 @@ test("the Persian footer localizes platform names", () => {
   assert.equal(labels.github, "گیت‌هاب");
 });
 
-test("the footer overrides the page selection color for contrast", () => {
+test("the footer overrides the page selection color via the inverse surface tokens", () => {
   const component = readFileSync(
     projectFile("src/components/community-footer/CommunityFooter.tsx"),
     "utf8",
   );
+  const surfaces = readFileSync(
+    projectFile("src/english/styles/tokens/surfaces.css"),
+    "utf8",
+  );
 
-  assert.match(component, /selection:!bg-\[#f6dcb0\]/);
-  assert.match(component, /selection:!text-\[#071e32\]/);
+  assert.doesNotMatch(component, /selection:!bg-\[#/);
+  assert.doesNotMatch(component, /selection:!text-\[#/);
+  assert.match(surfaces, /\.community-footer--en,\s*\.community-footer--fa\s*\{[^}]*--selection-background:\s*var\(--amber-200\)[^}]*--selection-text:\s*var\(--navy-900\)/s);
 });
 
 test("the footer separates the Telegram conversation group from the broadcast channel", () => {
@@ -105,18 +111,28 @@ test("the footer separates the Telegram conversation group from the broadcast ch
   );
 });
 
-test("only the footer description is selectable and copies without visible status text", () => {
+test("the footer description is plain selectable text without a copy interaction", () => {
   const component = readFileSync(
     projectFile("src/components/community-footer/CommunityFooter.tsx"),
+    "utf8",
+  );
+  const content = readFileSync(
+    projectFile("src/components/community-footer/communityFooterContent.ts"),
     "utf8",
   );
 
   assert.match(component, /select-none/);
   assert.match(component, /select-text/);
-  assert.match(component, /community-footer__description-copy/);
-  assert.match(component, /navigator\.clipboard\.writeText\(content\.description\)/);
-  assert.doesNotMatch(component, /copyState|copyStatus|aria-live="polite"/);
-  assert.doesNotMatch(component, /<Check|<Copy/);
+  assert.match(component, /<p[^>]*community-footer__description-text[^>]*>[\s\S]*\{content\.description\}/);
+  assert.doesNotMatch(component, /<button[\s\S]*community-footer__description-copy/);
+  assert.doesNotMatch(component, /community-footer__description-copy/);
+  assert.doesNotMatch(component, /navigator\.clipboard\.writeText/);
+  assert.doesNotMatch(component, /copyDescriptionLabel/);
+  assert.doesNotMatch(component, /copyState|copyStatus|aria-live="polite"|<Check|<Copy/);
+  assert.match(component, /"community-footer ti-theme"/);
+  assert.match(component, /locale === "fa" && "ti-theme--fa"/);
+  assert.match(component, /`community-footer--\$\{locale\}`/);
+  assert.doesNotMatch(content, /copyDescriptionLabel/);
 });
 
 test("the shared footer uses Tailwind instead of a standalone component stylesheet", () => {

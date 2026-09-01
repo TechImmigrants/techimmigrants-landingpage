@@ -40,16 +40,12 @@ function labelClasses(locale: FooterLocale) {
 export function CommunityFooter({ locale }: CommunityFooterProps) {
   const content = communityFooterContent[locale];
 
-  async function copyDescription() {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(content.description).catch(() => undefined);
-    }
-  }
-
   return (
     <footer
       className={cn(
-        "community-footer relative select-none overflow-hidden bg-[#0b2942]",
+        "community-footer ti-theme",
+        locale === "fa" && "ti-theme--fa",
+        "relative select-none overflow-hidden bg-[#0b2942]",
         "bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:3rem_3rem]",
         "pt-[clamp(3rem,5vw,4.5rem)] text-start text-base leading-[1.6] text-white antialiased [font-family:var(--font-sans)]",
         "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-[#e8a33d] before:via-[#0b84c6] before:to-transparent before:content-['']",
@@ -94,25 +90,9 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
             </span>
           </a>
 
-          <button
-            className={cn(
-              "community-footer__description-copy group grid max-w-96 cursor-copy appearance-none justify-items-start gap-[0.45rem] border-0 bg-transparent p-0 text-start text-inherit",
-              focusRing,
-            )}
-            type="button"
-            onClick={copyDescription}
-            aria-label={content.copyDescriptionLabel}
-          >
-            <span
-              className={cn(
-                "community-footer__description-text max-w-96 select-text text-[0.82rem] leading-[1.7] text-white/80",
-                "transition-colors duration-200 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none",
-                "selection:!bg-[#f6dcb0] selection:!text-[#071e32]",
-              )}
-            >
-              {content.description}
-            </span>
-          </button>
+          <p className="community-footer__description-text max-w-96 select-text text-[0.82rem] leading-[1.7] text-white/80">
+            {content.description}
+          </p>
 
           <span
             className={cn(

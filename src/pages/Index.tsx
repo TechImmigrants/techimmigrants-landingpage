@@ -13,7 +13,7 @@ import GithubSection from "@/components/landing/GithubSection";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div id="top" className="min-h-screen bg-background" dir="rtl">
       <Navbar />
       <main>
         <PersianFirstView />

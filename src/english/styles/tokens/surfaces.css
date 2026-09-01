@@ -40,3 +40,9 @@
 .ti-surface--inverse a {
   color: inherit;
 }
+
+.community-footer--en,
+.community-footer--fa {
+  --selection-background: var(--amber-200);
+  --selection-text: var(--navy-900);
+}
