@@ -1,9 +1,0 @@
-# Local survey database only. Production settings live in the Cloudflare dashboard;
-# don't rename this to wrangler.toml, because Pages would use it instead of them.
-name = "ti-member-survey-local"
-compatibility_date = "2026-08-01"
-
-[[d1_databases]]
-binding = "SURVEY_DB"
-database_name = "SURVEY_DB"
-database_id = "SURVEY_DB"

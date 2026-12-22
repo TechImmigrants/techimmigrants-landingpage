@@ -34,6 +34,16 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
 
+Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
+
+```sh
+npm ci
+npm run build
+npx wrangler pages deploy --branch main
+```
+
+`wrangler.toml` connects both databases on every production deploy, so change bindings there, not in the Cloudflare dashboard. Preview deploys (any other `--branch`) have no databases: both forms show an error there. Use the local steps below to test them.
+
 ## Member survey
 
 - `/fa/join` and `/join`: the survey, in Persian and English
@@ -46,14 +56,14 @@ First-time setup:
 
 1. `npx wrangler d1 create ti-member-survey --location weur`
 2. `npx wrangler d1 execute ti-member-survey --remote --file migrations/0001_member_survey.sql`
-3. In the Cloudflare Pages project, open Settings > Bindings, add a D1 database named `SURVEY_DB`, and redeploy.
+3. Put the new database's id under `SURVEY_DB` in `wrangler.toml`, and redeploy.
 
 Run it locally, including the database:
 
 ```sh
 npm run build
-npx wrangler d1 execute SURVEY_DB --local --config wrangler.survey-local.toml --file migrations/0001_member_survey.sql
-npx wrangler pages dev dist --d1 SURVEY_DB
+npx wrangler d1 execute SURVEY_DB --local --file migrations/0001_member_survey.sql
+npx wrangler pages dev
 ```
 
 ## Feedback form
@@ -64,7 +74,7 @@ First-time setup:
 
 1. `npx wrangler d1 create ti-feedback --location weur`
 2. `npx wrangler d1 execute ti-feedback --remote --file migrations/0002_site_feedback.sql`
-3. In the Cloudflare Pages project, open Settings > Bindings, add a D1 database named `FEEDBACK_DB`, and redeploy.
+3. Put the new database's id under `FEEDBACK_DB` in `wrangler.toml`, and redeploy.
 
 Read the latest messages:
 
@@ -76,6 +86,6 @@ Run it locally, including the database (`npm run dev` serves the site without th
 
 ```sh
 npm run build
-npx wrangler d1 execute FEEDBACK_DB --local --config wrangler.feedback-local.toml --file migrations/0002_site_feedback.sql
-npx wrangler pages dev dist --d1 FEEDBACK_DB
+npx wrangler d1 execute FEEDBACK_DB --local --file migrations/0002_site_feedback.sql
+npx wrangler pages dev
 ```

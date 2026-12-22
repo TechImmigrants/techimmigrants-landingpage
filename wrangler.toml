@@ -1,0 +1,19 @@
+# Cloudflare Pages settings. `wrangler pages deploy` reads this file, and its
+# bindings and variables replace the ones in the Cloudflare dashboard.
+name = "techimmigrants-landingpage"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-05-12"
+
+[[d1_databases]]
+binding = "SURVEY_DB"
+database_name = "ti-member-survey"
+database_id = "92f1e84d-2701-414f-8a79-da3d85ee5dbd"
+
+[[d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "ti-feedback"
+database_id = "fa557359-c449-499b-b83f-a19ccc37dfd1"
+
+# Previews get no databases, so unreviewed code can't read or change members' data.
+[env.preview]
+d1_databases = []
