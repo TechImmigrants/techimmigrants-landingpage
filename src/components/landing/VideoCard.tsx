@@ -27,6 +27,7 @@ export function VideoCard({ video }: VideoCardProps) {
         <img
           src={thumbnailUrl}
           alt={video.title}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           onError={(e) => {
             e.currentTarget.src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
@@ -42,21 +43,29 @@ export function VideoCard({ video }: VideoCardProps) {
       {/* Content */}
       <div className="p-4">
         <h3 className="font-bold text-foreground mb-2 line-clamp-2">{video.title}</h3>
-        <p className="text-sm text-muted-foreground mb-3">{video.guestName}</p>
+        {video.guestName && (
+          <p className="text-sm text-muted-foreground mb-3">{video.guestName}</p>
+        )}
 
         {/* Badges */}
         <div className="flex flex-wrap gap-2 mb-3">
-          <span className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">
-            {ROLE_LABELS[video.guestRole]}
-          </span>
-          <span className="bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded-full">
-            {COUNTRY_LABELS[video.country] || video.country}
-          </span>
+          {video.guestRole && (
+            <span className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">
+              {ROLE_LABELS[video.guestRole]}
+            </span>
+          )}
+          {video.country && (
+            <span className="bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded-full">
+              {COUNTRY_LABELS[video.country] || video.country}
+            </span>
+          )}
         </div>
 
-        <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
-          {video.shortDescription}
-        </p>
+        {video.shortDescription && (
+          <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+            {video.shortDescription}
+          </p>
+        )}
 
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">

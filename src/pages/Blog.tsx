@@ -4,6 +4,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { Button } from "@/components/ui/button";
+import { LoadError } from "@/components/LoadError";
 import { useBlogPosts } from "@/hooks/useBlogPosts";
 import { BLOG_TAGS } from "@/data/blog";
 import { ArrowRight, BookOpen } from "lucide-react";
@@ -87,17 +88,13 @@ export default function Blog() {
             </div>
           )}
 
-          {error && (
-            <div className="text-center py-12">
-              <p className="text-destructive">{error}</p>
-            </div>
-          )}
+          {error && <LoadError title="مقاله‌ها بارگذاری نشدند" />}
 
           {!loading && !error && posts.length === 0 && (
             <div className="text-center py-16">
               <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto mb-4" />
               <p className="text-muted-foreground text-lg mb-2">
-                هنوز مقاله‌ای منتشر نشده
+                {selectedTag ? "هنوز مقاله‌ای با این برچسب منتشر نشده" : "هنوز مقاله‌ای منتشر نشده"}
               </p>
               <p className="text-muted-foreground text-sm">
                 به‌زودی مقالات کاربردی اینجا منتشر میشن
@@ -112,7 +109,7 @@ export default function Blog() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {posts.map((post) => (
-                  <BlogCard key={post.id} post={post} />
+                  <BlogCard key={post.slug} post={post} />
                 ))}
               </div>
             </>
