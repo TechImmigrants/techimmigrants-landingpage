@@ -22,18 +22,10 @@ export function DonationSection() {
           </h2>
 
           <p className="text-muted-foreground mb-8 leading-relaxed">
-            تک ایمیگرنتس یک پروژه کاملاً داوطلبانه است. اگه از محتوای ما استفاده کردید و خوشتون اومد، می‌تونید با حمایت مالی کمک کنید هزینه‌های نگهداری (سرور، ابزارها، تجهیزات ضبط) پوشش داده بشه و بتونیم مصاحبه‌های بیشتری تولید کنیم.
+            تک ایمیگرنتس یک پروژه کاملاً داوطلبانه است. اگه شرکت یا مجموعه‌تون می‌خواد اسپانسر ما بشه، حمایتتون هزینه‌های نگهداری (سرور، ابزارها، تجهیزات ضبط) رو پوشش می‌ده و کمک می‌کنه مصاحبه‌های بیشتری تولید کنیم.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {/* TODO: Connect to real payment solution that works for Iranian users */}
-            <Button size="lg" className="gap-2" asChild>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert('این بخش به زودی فعال می‌شود'); }}>
-                <Heart className="h-5 w-5" />
-                حمایت مالی از تک ایمیگرنتس
-              </a>
-            </Button>
-
             <Button
               size="lg"
               variant="outline"
@@ -44,10 +36,6 @@ export function DonationSection() {
               فرصت‌های اسپانسری
             </Button>
           </div>
-
-          <p className="text-sm text-muted-foreground mt-6">
-            هر مبلغی کمک می‌کنه. ممنون از حمایتتون! 💙
-          </p>
         </div>
       </div>
     </section>

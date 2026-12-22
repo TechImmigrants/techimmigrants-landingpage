@@ -1,3 +1,5 @@
+import { statsCountedOn } from "../content/communityData.ts";
+
 export function formatCurrentMonth(date = new Date()) {
   return new Intl.DateTimeFormat("en", {
     month: "long",
@@ -12,5 +14,6 @@ export function formatCurrentYearMonth(date = new Date()) {
   return `${year}-${month}`;
 }
 
-export const currentMonth = formatCurrentMonth();
-export const currentYearMonth = formatCurrentYearMonth();
+/** The month the community figures were counted, not the month of the visit. */
+export const statsMonth = formatCurrentMonth(statsCountedOn);
+export const statsYearMonth = formatCurrentYearMonth(statsCountedOn);

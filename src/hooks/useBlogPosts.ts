@@ -1,76 +1,48 @@
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { useEffect, useMemo, useState } from "react";
+import { parseBlogPost, sortNewestFirst } from "@/lib/blogPosts";
 import type { BlogPost } from "@/data/blog";
 
-export function useBlogPosts(tag?: string | null) {
+const postFiles = import.meta.glob<string>("/blog/[0-9]*.md", {
+  query: "?raw",
+  import: "default",
+});
+
+async function loadPosts(): Promise<BlogPost[]> {
+  const sources = await Promise.all(Object.values(postFiles).map((load) => load()));
+  return sortNewestFirst(sources.map(parseBlogPost));
+}
+
+function useAllPosts() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    async function fetchPosts() {
-      try {
-        let query = supabase
-          .from("blog_posts")
-          .select("*")
-          .eq("published", true)
-          .eq("language", "fa")
-          .order("published_at", { ascending: false });
-
-        if (tag) {
-          query = query.contains("tags", [tag]);
-        }
-
-        const { data, error: queryError } = await query;
-
-        if (queryError) throw new Error(queryError.message);
-
-        setPosts((data || []) as BlogPost[]);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "خطا در بارگذاری مقالات");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchPosts();
-  }, [tag]);
+    loadPosts()
+      .then(setPosts)
+      .catch((err) => {
+        console.error("Could not load blog posts", err);
+        setError(true);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   return { posts, loading, error };
 }
 
+export function useBlogPosts(tag?: string | null) {
+  const { posts, loading, error } = useAllPosts();
+  const filtered = useMemo(
+    () => (tag ? posts.filter((post) => post.tags.includes(tag)) : posts),
+    [posts, tag],
+  );
+
+  return { posts: filtered, loading, error };
+}
+
 export function useBlogPost(slug: string | undefined) {
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!slug) {
-      setLoading(false);
-      return;
-    }
-
-    async function fetchPost() {
-      try {
-        const { data, error: queryError } = await supabase
-          .from("blog_posts")
-          .select("*")
-          .eq("slug", slug)
-          .eq("published", true)
-          .single();
-
-        if (queryError) throw new Error(queryError.message);
-
-        setPost(data as BlogPost);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "مقاله یافت نشد");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchPost();
-  }, [slug]);
+  const { posts, loading, error } = useAllPosts();
+  const post = posts.find((item) => item.slug === slug) ?? null;
 
   return { post, loading, error };
 }

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { socialProfiles } from "@/content/communityData";
 import { mentors } from "@/data/mentors";
 import { MentorCard } from "./MentorCard";
 
@@ -15,6 +16,8 @@ export function MentorsSection({
   showHeader = true,
   showSocialLinks = true 
 }: MentorsSectionProps) {
+  if (mentors.length === 0) return null;
+
   const MAX_MENTORS_DISPLAY = 3;
   const displayedMentors = showAll ? mentors : mentors.slice(0, MAX_MENTORS_DISPLAY);
   const hasMoreMentors = !showAll && mentors.length > MAX_MENTORS_DISPLAY;
@@ -67,7 +70,7 @@ export function MentorsSection({
             </Button>
             <Button variant="outline" asChild className="gap-2">
               <a
-                href="https://twitter.com/techimmigrants"
+                href={socialProfiles.x.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -5,6 +5,7 @@ import { useVideos } from "@/hooks/useVideos";
 import { VideoFilters } from "./VideoFilters";
 import { VideoCard } from "./VideoCard";
 import { Button } from "@/components/ui/button";
+import { LoadError } from "@/components/LoadError";
 import { ArrowLeft } from "lucide-react";
 
 export function InterviewsSection() {
@@ -90,11 +91,7 @@ export function InterviewsSection() {
             <p className="text-muted-foreground">در حال بارگذاری...</p>
           </div>
         )}
-        {error && (
-          <div className="text-center py-12">
-            <p className="text-destructive">{error}</p>
-          </div>
-        )}
+        {error && <LoadError title="مصاحبه‌ها بارگذاری نشدند" />}
 
         {/* Results count */}
         {!loading && !error && (

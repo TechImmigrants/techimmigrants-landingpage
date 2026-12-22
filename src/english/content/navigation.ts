@@ -3,11 +3,6 @@ export interface NavItem {
   href: string;
 }
 
-export interface FooterColumnContent {
-  title: string;
-  items: NavItem[];
-}
-
 export const pageNavigation: NavItem[] = [
   { label: "How it works", href: "#how-it-works" },
   { label: "The path", href: "#journey" },
@@ -15,7 +10,8 @@ export const pageNavigation: NavItem[] = [
   { label: "Join", href: "#community" },
 ];
 
-export const footerPage: FooterColumnContent = {
-  title: "This page",
-  items: pageNavigation,
-};
+/** The same links for pages other than the homepage. */
+export const homeNavigation: NavItem[] = pageNavigation.map((item) => ({
+  ...item,
+  href: `/${item.href}`,
+}));

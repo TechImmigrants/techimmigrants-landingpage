@@ -73,3 +73,24 @@
     display: none;
   }
 }
+
+.ti-theme--fa .ti-impact__topline,
+.ti-theme--fa .ti-stat__label,
+.ti-theme--fa .ti-eyebrow,
+.ti-impact.ti-theme--fa h2 {
+  letter-spacing: 0;
+}
+
+.ti-impact.ti-theme--fa h2 {
+  line-height: 1.4;
+}
+
+.ti-impact.ti-theme--fa .ti-lead,
+.ti-theme--fa .ti-stat__detail,
+.ti-theme--fa .ti-impact__note {
+  line-height: 1.9;
+}
+
+.ti-theme--fa .ti-stat__value {
+  line-height: 1.2;
+}

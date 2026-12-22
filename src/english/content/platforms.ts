@@ -16,7 +16,7 @@ export const platforms: Platform[] = [
     id: "telegram",
     name: "Telegram",
     metric: communityStats.telegramMembers,
-    metricLabel: "members",
+    metricLabel: "group + channel",
     ...socialProfiles.telegram,
     href: socialProfiles.telegram.url,
   },
@@ -47,6 +47,8 @@ export const platforms: Platform[] = [
   {
     id: "instagram",
     name: "Instagram",
+    metric: communityStats.instagramFollowers,
+    metricLabel: "followers",
     ...socialProfiles.instagram,
     href: socialProfiles.instagram.url,
   },

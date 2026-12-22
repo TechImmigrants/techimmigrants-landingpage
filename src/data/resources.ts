@@ -66,15 +66,6 @@ export const resources: Resource[] = [
     relatedVideoIds: ["3", "8"],
   },
   {
-    id: "5",
-    type: ["article"],
-    subjects: ["immigration"],
-    title: "راهنمای مهاجرت به اروپا برای برنامه‌نویس‌ها",
-    url: "https://example.com/immigration-guide",
-    description: "مقاله جامع درباره ویزاهای کاری و مسیرهای مهاجرت به کشورهای اروپایی",
-    relatedVideoIds: ["4", "7"],
-  },
-  {
     id: "6",
     type: ["book"],
     subjects: ["career"],

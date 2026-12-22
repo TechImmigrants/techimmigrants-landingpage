@@ -5,8 +5,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { sendFeedback } from "@/feedback/api";
+import { MAX_MESSAGE, type ReferralId } from "@/feedback/schema";
 
-const referralOptions = [
+const referralOptions: { value: ReferralId; label: string }[] = [
   { value: "youtube", label: "یوتیوب" },
   { value: "telegram", label: "تلگرام" },
   { value: "twitter", label: "توئیتر / ایکس" },
@@ -19,26 +21,37 @@ export function FeedbackSection() {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [feedback, setFeedback] = useState("");
-  const [referral, setReferral] = useState("");
+  const [referral, setReferral] = useState<ReferralId | "">("");
+  const [website, setWebsite] = useState("");
+  const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const message = feedback.trim();
+    if (!message) {
+      setError("لطفاً اول نظرت رو بنویس.");
+      return;
+    }
+
+    setError("");
     setIsSubmitting(true);
-
-    console.log("Feedback submitted:", {
-      rating,
-      feedback,
-      referral,
-    });
-
-    setTimeout(() => {
+    try {
+      await sendFeedback({ rating: rating || null, message, referral: referral || null, website });
       toast.success("ممنون از بازخوردت! نظرت برای ما خیلی ارزشمنده.");
       setRating(0);
       setFeedback("");
       setReferral("");
+    } catch (cause) {
+      console.error(cause);
+      setError("پیامت ذخیره نشد. متنت همین‌جا مونده؛ لطفاً چند لحظه دیگه دوباره امتحان کن.");
+    } finally {
+      // Cleared either way, so a browser that autofilled it doesn't block a retry.
+      setWebsite("");
       setIsSubmitting(false);
-    }, 500);
+    }
   };
 
   return (
@@ -96,6 +109,8 @@ export function FeedbackSection() {
                 onChange={(e) => setFeedback(e.target.value)}
                 placeholder="هر نظر یا پیشنهادی داری اینجا بنویس..."
                 rows={4}
+                maxLength={MAX_MESSAGE}
+                readOnly={isSubmitting}
                 required
               />
             </div>
@@ -105,7 +120,7 @@ export function FeedbackSection() {
               <label className="block text-sm font-medium text-foreground mb-2">
                 از کجا با تک ایمیگرنتس آشنا شدی؟ (اختیاری)
               </label>
-              <Select value={referral} onValueChange={setReferral}>
+              <Select value={referral} onValueChange={(value) => setReferral(value as ReferralId)}>
                 <SelectTrigger>
                   <SelectValue placeholder="انتخاب کنید..." />
                 </SelectTrigger>
@@ -118,6 +133,26 @@ export function FeedbackSection() {
                 </SelectContent>
               </Select>
             </div>
+
+            {/* Honeypot: hidden from people and assistive technology */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="feedback-website">Website</label>
+              <input
+                id="feedback-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
 
             <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
               <Send className="h-4 w-4" />

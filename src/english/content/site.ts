@@ -1,4 +1,4 @@
-import { persianSiteUrl, socialProfiles } from "./communityData";
+import { communityDescription, persianSiteUrl, socialProfiles } from "./communityData";
 
 export const siteLinks = {
   persian: persianSiteUrl,
@@ -14,8 +14,7 @@ export const brand = {
   name: "Tech Immigrants",
   logo: "/brand-mark.png",
   tagline: "Community across borders",
-  description:
-    "A volunteer-run community of 54K+ Persian speakers in tech. Real experience on CVs, interviews, visas, relocation, and life after the move.",
+  description: communityDescription,
   promise: "Powered by community.",
   persianLabel: "فارسی",
   persianHint: "Persian site",

@@ -8,6 +8,7 @@ import Mentors from "./pages/Mentors";
 import NotFound from "./pages/NotFound";
 import Resources from "./pages/Resources";
 
+const SurveyPage = lazy(() => import("./member-survey/SurveyPage"));
 const WorkshopsPage = lazy(() => import("./workshops/WorkshopsPage"));
 const ResumeWorkshopPage = lazy(() => import("./workshops/resume/ResumeWorkshopPage"));
 
@@ -33,6 +34,14 @@ export default function PersianRoutes() {
         element={
           <Suspense fallback={null}>
             <ResumeWorkshopPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/join"
+        element={
+          <Suspense fallback={null}>
+            <SurveyPage locale="fa" />
           </Suspense>
         }
       />

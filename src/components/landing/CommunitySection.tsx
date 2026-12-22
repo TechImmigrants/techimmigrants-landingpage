@@ -1,5 +1,7 @@
-import { MessageCircle, Youtube, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MapPin, MessageCircle, Youtube, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { persianCommunityStats } from "@/content/communityData";
 
 export function CommunitySection() {
   return (
@@ -28,7 +30,7 @@ export function CommunitySection() {
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Users className="h-4 w-4" />
-              <span>+۲۰۰۰ عضو فعال</span>
+              <span>بیش از {persianCommunityStats.telegramGroupMembers} عضو</span>
             </div>
             <Button size="lg" className="w-full gap-2 transition-transform hover:scale-[1.02]" asChild>
               <a
@@ -55,7 +57,7 @@ export function CommunitySection() {
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Youtube className="h-4 w-4" />
-              <span>+۵۰ ویدیو منتشر شده</span>
+              <span>بیش از {persianCommunityStats.youtubeVideos} ویدیو منتشر شده</span>
             </div>
             <Button size="lg" variant="outline" className="w-full gap-2 transition-transform hover:scale-[1.02]" asChild>
               <a
@@ -68,6 +70,21 @@ export function CommunitySection() {
               </a>
             </Button>
           </div>
+        </div>
+
+        <div className="mt-6 max-w-4xl mx-auto bg-card rounded-2xl p-8 border border-border shadow-sm flex flex-col md:flex-row md:items-center gap-6">
+          <div className="flex-1">
+            <h3 className="text-xl font-bold text-foreground mb-3">کجای دنیاییم؟</h3>
+            <p className="text-muted-foreground">
+              توی ۲ دقیقه بگو کجایی و چی کمکت می‌کنه، تا دعوت‌ها و پیشنهادهای مرتبط‌تری برای اعضا بیاریم.
+            </p>
+          </div>
+          <Button size="lg" className="gap-2" asChild>
+            <Link to="/join">
+              <MapPin className="h-5 w-5" />
+              شرکت در نظرسنجی
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

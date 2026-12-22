@@ -1,11 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { MentorsSection } from "@/components/landing/MentorsSection";
+import { mentors } from "@/data/mentors";
 
 export default function Mentors() {
+  if (mentors.length === 0) return <Navigate to="/" replace />;
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
