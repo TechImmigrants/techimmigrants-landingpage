@@ -22,6 +22,21 @@ const COUNTRY_FLAGS: Record<string, string> = {
   "Sweden": "🇸🇪",
   "USA": "🇺🇸",
   "Australia": "🇦🇺",
+  "Finland": "🇫🇮",
+  "Austria": "🇦🇹",
+  "Spain": "🇪🇸",
+  "Portugal": "🇵🇹",
+  "France": "🇫🇷",
+  "Italy": "🇮🇹",
+  "Denmark": "🇩🇰",
+  "Estonia": "🇪🇪",
+  "Belgium": "🇧🇪",
+  "Ireland": "🇮🇪",
+  "Isle of Man": "🇮🇲",
+  "Japan": "🇯🇵",
+  "Thailand": "🇹🇭",
+  "Malaysia": "🇲🇾",
+  "Hong Kong": "🇭🇰",
 };
 
 // Role icons mapping
@@ -57,7 +72,7 @@ export function VideoFilters({
   onTimeRangeChange,
 }: VideoFiltersProps) {
   // Get unique countries from data
-  const countries = [...new Set(videos.map((v) => v.country))];
+  const countries = [...new Set(videos.map((v) => v.country).filter(Boolean))];
 
   const timeRangeOptions: { value: "all" | "3months" | "6months"; label: string }[] = [
     { value: "all", label: "همه" },

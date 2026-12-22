@@ -10,7 +10,6 @@ The English institutional homepage is served at `/`. The Persian community site,
 - Vite
 - Tailwind CSS
 - shadcn/ui
-- Supabase (video data)
 
 ## Development
 
@@ -18,16 +17,19 @@ The English institutional homepage is served at `/`. The Persian community site,
 # Install dependencies
 npm install
 
-# Copy environment variables
-cp .env.example .env
-# Fill in your Supabase credentials in .env
-
 # Start dev server
 npm run dev
 ```
 
+## Content
+
+Blog posts and interviews are files in this repository, built into the site. Publishing a change means committing it and deploying.
+
+- **Blog posts:** add a numbered Markdown file to `blog/`. See [blog/README.md](blog/README.md) for the format.
+- **Interviews:** add an entry at the top of `src/data/interviews.json`, which is ordered newest first. `role` is one of the roles in `src/data/videos.ts`; use `null` for `role` or `country` when it is not known.
+
+`npm test` checks the format of both.
+
 ## Deployment
 
 Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
-
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in Cloudflare Pages dashboard.

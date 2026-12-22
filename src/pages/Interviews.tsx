@@ -7,6 +7,7 @@ import { VideoCard } from "@/components/landing/VideoCard";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
+import { LoadError } from "@/components/LoadError";
 import { ArrowRight } from "lucide-react";
 
 export default function Interviews() {
@@ -46,7 +47,7 @@ export default function Interviews() {
       }
       return true;
     });
-  }, [selectedCountry, selectedRole, selectedTimeRange]);
+  }, [videos, selectedCountry, selectedRole, selectedTimeRange]);
 
   const sortedVideos = useMemo(() => {
     return [...filteredVideos].sort((a, b) => {
@@ -79,32 +80,44 @@ export default function Interviews() {
             </p>
           </div>
 
-          <div className="bg-card rounded-xl p-4 mb-8 border border-border">
-            <VideoFilters
-              videos={videos}
-              selectedCountry={selectedCountry}
-              selectedRole={selectedRole}
-              selectedTimeRange={selectedTimeRange}
-              onCountryChange={setSelectedCountry}
-              onRoleChange={setSelectedRole}
-              onTimeRangeChange={setSelectedTimeRange}
-            />
-          </div>
-
-          <div className="text-sm text-muted-foreground mb-6">
-            {sortedVideos.length} مصاحبه یافت شد
-          </div>
-
-          {sortedVideos.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {sortedVideos.map((video) => (
-                <VideoCard key={video.id} video={video} />
-              ))}
+          {loading && (
+            <div className="text-center py-12" aria-live="polite">
+              <p className="text-muted-foreground">در حال بارگذاری...</p>
             </div>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">هیچ مصاحبه‌ای یافت نشد.</p>
-            </div>
+          )}
+
+          {error && <LoadError title="مصاحبه‌ها بارگذاری نشدند" />}
+
+          {!loading && !error && (
+            <>
+              <div className="bg-card rounded-xl p-4 mb-8 border border-border">
+                <VideoFilters
+                  videos={videos}
+                  selectedCountry={selectedCountry}
+                  selectedRole={selectedRole}
+                  selectedTimeRange={selectedTimeRange}
+                  onCountryChange={setSelectedCountry}
+                  onRoleChange={setSelectedRole}
+                  onTimeRangeChange={setSelectedTimeRange}
+                />
+              </div>
+
+              <div className="text-sm text-muted-foreground mb-6">
+                {sortedVideos.length} مصاحبه یافت شد
+              </div>
+
+              {sortedVideos.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {sortedVideos.map((video) => (
+                    <VideoCard key={video.id} video={video} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground">هیچ مصاحبه‌ای با این فیلترها یافت نشد.</p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>

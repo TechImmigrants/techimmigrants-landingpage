@@ -37,8 +37,8 @@ export interface Video {
   id: string;
   title: string;
   guestName: string;
-  guestRole: GuestRole;
-  country: string;
+  guestRole: GuestRole | null;
+  country: string | null;
   youtubeId: string;
   recordedAt: string;
   shortDescription: string;
@@ -64,6 +64,20 @@ export const COUNTRY_LABELS: Record<string, string> = {
   "australia": "استرالیا",
   "Finland": "فنلاند",
   "finland": "فنلاند",
+  "Austria": "اتریش",
+  "Spain": "اسپانیا",
+  "Portugal": "پرتغال",
+  "France": "فرانسه",
+  "Italy": "ایتالیا",
+  "Denmark": "دانمارک",
+  "Estonia": "استونی",
+  "Belgium": "بلژیک",
+  "Ireland": "ایرلند",
+  "Isle of Man": "جزیره من",
+  "Japan": "ژاپن",
+  "Thailand": "تایلند",
+  "Malaysia": "مالزی",
+  "Hong Kong": "هنگ‌کنگ",
 };
 
 export const videos: Video[] = [];

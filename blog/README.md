@@ -20,4 +20,16 @@ Practical tips on interviews, resumes, job market, and immigration — from real
 
 Have a blog post idea? Open an issue or submit a PR with a new `.md` file in this folder. Follow the naming convention: `{number}-{slug}.md`.
 
+Start each file with these fields, one per line (`cover_image` is optional):
+
+```
+---
+slug: my-post
+title: عنوان مقاله
+excerpt: خلاصه‌ای کوتاه برای فهرست مقالات
+tags: مصاحبه, رزومه
+published_at: 2026-05-15
+---
+```
+
 Posts added here will also be published on the [website](https://techimmigrants.com/fa/blog).

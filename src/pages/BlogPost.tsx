@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
+import { LoadError } from "@/components/LoadError";
 import { useBlogPost } from "@/hooks/useBlogPosts";
 import { renderMarkdown } from "@/lib/markdown";
 import {
@@ -62,7 +63,9 @@ export default function BlogPost() {
             </div>
           )}
 
-          {error && (
+          {error && <LoadError title="مقاله بارگذاری نشد" />}
+
+          {!loading && !error && !post && (
             <div className="text-center py-16">
               <p className="text-destructive text-lg mb-4">مقاله یافت نشد</p>
               <Button variant="outline" asChild>
