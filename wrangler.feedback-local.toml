@@ -1,0 +1,9 @@
+# Local feedback database only. Production settings live in the Cloudflare dashboard;
+# don't rename this to wrangler.toml, because Pages would use it instead of them.
+name = "ti-feedback-local"
+compatibility_date = "2026-08-01"
+
+[[d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "FEEDBACK_DB"
+database_id = "FEEDBACK_DB"
