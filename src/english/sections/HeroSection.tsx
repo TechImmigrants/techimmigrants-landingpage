@@ -4,7 +4,7 @@ import { LiveDot } from "../components/LiveDot";
 import { heroContent } from "../content/hero";
 import type { HeroContent } from "../content/hero";
 import { platforms as defaultPlatforms, type Platform } from "../content/platforms";
-import { currentMonth, currentYearMonth } from "../reportingPeriod";
+import { statsMonth, statsYearMonth } from "../reportingPeriod";
 import { cx } from "../lib/cx";
 
 interface HeroSectionProps {
@@ -20,7 +20,7 @@ export function HeroSection({
   className,
   content = heroContent,
   locale = "en",
-  month = currentMonth,
+  month = statsMonth,
 }: HeroSectionProps = {}) {
   const { status, headingLead, headingRest, headingEmphasis, lead, actions, trust, board } =
     content;
@@ -67,7 +67,7 @@ export function HeroSection({
         board={board}
         channels={channels}
         month={month}
-        yearMonth={currentYearMonth}
+        yearMonth={statsYearMonth}
       />
     </section>
   );

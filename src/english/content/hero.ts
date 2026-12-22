@@ -24,7 +24,7 @@ export interface HeroContent {
 }
 
 export const heroContent: HeroContent = {
-  status: `${communityStats.crossPlatformReach} people across ${spellNumber(channelCount).toLowerCase()} channels`,
+  status: `${communityStats.crossPlatformReach} followers across ${spellNumber(channelCount).toLowerCase()} channels`,
   headingLead: `${spellNumber(years)} years of Persian speakers in tech`,
   headingRest: "helping each other",
   headingEmphasis: "move forward.",

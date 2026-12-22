@@ -1,7 +1,7 @@
 import { HeroSection } from "@/english/sections/HeroSection";
 import { TopicTicker } from "@/english/sections/TopicTicker";
 import {
-  persianCurrentMonth,
+  persianStatsMonth,
   persianHeroContent,
   persianPlatforms,
   persianTickerTopics,
@@ -15,7 +15,7 @@ export function PersianFirstView() {
         className="ti-theme ti-theme--fa"
         content={persianHeroContent}
         locale="fa"
-        month={persianCurrentMonth}
+        month={persianStatsMonth}
       />
       <TopicTicker
         className="ti-theme ti-theme--fa"

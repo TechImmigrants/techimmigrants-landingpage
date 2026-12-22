@@ -13,10 +13,11 @@ import { ResultBars } from "./ResultBars";
 import { MIN_GROUP, MIN_TOTAL, type ResultField, type SurveyResults } from "./results";
 
 const reach = [
-  ["Telegram members", communityStats.telegramMembers],
+  ["Telegram followers", communityStats.telegramMembers],
   ["YouTube subscribers", communityStats.youtubeSubscribers],
   ["X followers", communityStats.xFollowers],
   ["LinkedIn followers", communityStats.linkedinFollowers],
+  ["Instagram followers", communityStats.instagramFollowers],
   ["YouTube watch hours", communityStats.watchHours],
 ];
 

@@ -15,7 +15,7 @@ const years = communityYears();
 export const impactHeading = {
   eyebrow: "Community reach",
   title: `${spellNumber(years)} years, ${spellNumber(channelCount).toLowerCase()} channels, one community.`,
-  lead: "Every number below links to the place it came from. Check any of them.",
+  lead: "Follower, subscriber and view counts are public. Open a channel to check them.",
   topline: ["Trust over time", "Reach with depth", "Built by members"],
 } as const;
 
@@ -29,13 +29,13 @@ export const impactStats: ImpactStat[] = [
   {
     value: communityStats.crossPlatformReach,
     label: "cross-platform reach",
-    detail: "Followers and subscribers across community channels.",
+    detail: "Followers on Telegram, YouTube, X, LinkedIn and Instagram combined.",
     emphasis: true,
   },
   {
     value: communityStats.telegramMembers,
     label: "Telegram reach",
-    detail: "The community's daily conversation and support layer.",
+    detail: "Group and channel combined, for daily conversation and support.",
     platform: "telegram",
   },
   {
@@ -71,4 +71,4 @@ export const impactStats: ImpactStat[] = [
 ];
 
 export const impactNote = (month: string) =>
-  `Page viewed ${month}. Figures are approximate and sourced from the Tech Immigrants contributor brief. Cross-platform reach combines followers and subscribers; audiences may overlap.`;
+  `Follower, subscriber and view counts are from ${month}. All figures are approximate. People who follow more than one channel are counted once for each.`;

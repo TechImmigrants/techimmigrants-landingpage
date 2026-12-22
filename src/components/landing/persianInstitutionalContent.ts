@@ -1,8 +1,11 @@
 import {
   communityStats,
+  persianCommunityStats,
   persianCommunityTagline,
   socialProfiles,
+  statsCountedOn,
 } from "@/content/communityData";
+import { mentors } from "@/data/mentors";
 import type { HeroContent } from "@/english/content/hero";
 import type { NavItem } from "@/english/content/navigation";
 import type { Platform } from "@/english/content/platforms";
@@ -16,14 +19,14 @@ export const persianInstitutionalBrand = {
 
 export const persianInstitutionalNavigation: readonly NavItem[] = [
   { label: "مصاحبه‌ها", href: "/fa/#interviews" },
-  { label: "منتورها", href: "/fa/#mentors" },
+  ...(mentors.length > 0 ? [{ label: "منتورها", href: "/fa/#mentors" }] : []),
   { label: "بلاگ", href: "/fa/blog" },
   { label: "منابع", href: "/fa/#resources" },
   { label: "جامعه", href: "/fa/#community" },
 ];
 
 export const persianHeroContent: HeroContent = {
-  status: "بیش از ۵۴ هزار نفر در شش کانال",
+  status: `بیش از ${persianCommunityStats.crossPlatformReach} دنبال‌کننده در شش کانال`,
   headingLead: "تجربه‌های مهاجرت در دنیای تکنولوژی،",
   headingRest: "از زبان",
   headingEmphasis: "ایرانیان مهاجر",
@@ -53,7 +56,7 @@ export const persianPlatforms: readonly Platform[] = [
     id: "telegram",
     name: "تلگرام",
     metric: communityStats.telegramMembers,
-    metricLabel: "عضو",
+    metricLabel: "گروه و کانال",
     ...socialProfiles.telegram,
     href: socialProfiles.telegram.url,
   },
@@ -84,6 +87,8 @@ export const persianPlatforms: readonly Platform[] = [
   {
     id: "instagram",
     name: "اینستاگرام",
+    metric: communityStats.instagramFollowers,
+    metricLabel: "دنبال‌کننده",
     ...socialProfiles.instagram,
     href: socialProfiles.instagram.url,
   },
@@ -107,8 +112,8 @@ export const persianTickerTopics = [
   "کارگاه‌ها",
 ] as const;
 
-export const persianCurrentMonth = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {
+export const persianStatsMonth = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {
   month: "long",
   year: "numeric",
   timeZone: "UTC",
-}).format(new Date());
+}).format(statsCountedOn);

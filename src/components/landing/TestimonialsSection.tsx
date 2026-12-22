@@ -3,6 +3,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Quote } from "lucide-react";
 
 export function TestimonialsSection() {
+  if (testimonials.length === 0) return null;
+
   return (
     <section id="testimonials" className="py-16 bg-background">
       <div className="container mx-auto px-4">

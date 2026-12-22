@@ -1,4 +1,5 @@
 import {
+  communityDescription,
   persianCommunityTagline,
   socialProfiles,
   telegramChannelProfile,
@@ -121,8 +122,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     locale: "en",
     direction: "ltr",
     brandName: "Tech Immigrants",
-    description:
-      "A volunteer-run community of 54K+ Persian speakers in tech. Real experience on CVs, interviews, visas, relocation, and life after the move.",
+    description: communityDescription,
     footerNote: "Powered by community.",
     promise: "Powered by community.",
     liveLabel: "Live",

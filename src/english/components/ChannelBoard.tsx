@@ -2,7 +2,7 @@ import { heroContent } from "../content/hero";
 import type { HeroContent } from "../content/hero";
 import { platforms } from "../content/platforms";
 import type { Platform } from "../content/platforms";
-import { currentMonth, currentYearMonth } from "../reportingPeriod";
+import { statsMonth, statsYearMonth } from "../reportingPeriod";
 import { ChannelRow } from "./ChannelRow";
 import { LiveDot } from "./LiveDot";
 import { MetricValue } from "./MetricValue";
@@ -17,8 +17,8 @@ interface ChannelBoardProps {
 export function ChannelBoard({
   board = heroContent.board,
   channels = platforms,
-  month = currentMonth,
-  yearMonth = currentYearMonth,
+  month = statsMonth,
+  yearMonth = statsYearMonth,
 }: ChannelBoardProps) {
 
   return (

@@ -1,4 +1,5 @@
-export const COMMUNITY_FOUNDED_YEAR = 2020;
+/** The day the YouTube channel was created. */
+export const COMMUNITY_FOUNDED_ON = new Date("2020-11-04T00:00:00Z");
 
 export const persianCommunityTagline = "جامعه‌ای فراتر از مرزها";
 
@@ -19,21 +20,41 @@ export const telegramChannelProfile = {
   handle: "@Tech_Immigrants",
 } as const;
 
+/**
+ * Update the date and every figure below together, then the copies that code
+ * cannot reach: index.html and public/og-image-en.jpg.
+ */
+export const statsCountedOn = new Date("2026-12-22T00:00:00Z");
+
 export const communityStats = {
-  crossPlatformReach: "54K+",
-  telegramMembers: "25K+",
-  youtubeSubscribers: "10K+",
-  youtubeViews: "350K+",
+  crossPlatformReach: "64K+",
+  /** Group and channel combined. */
+  telegramMembers: "26K+",
+  youtubeSubscribers: "10.7K",
+  youtubeViews: "425K+",
+  /** Only visible in YouTube Studio. Not updated since August 2026. */
   watchHours: "70K+",
-  xFollowers: "10K+",
-  linkedinFollowers: "9K+",
+  xFollowers: "10.7K",
+  linkedinFollowers: "9.4K",
+  instagramFollowers: "7.4K",
   conversationsStudied: "~200K",
 } as const;
+
+export const persianCommunityStats = {
+  crossPlatformReach: "۶۴ هزار",
+  telegramGroupMembers: "۱۷ هزار",
+  youtubeVideos: "۲۴۰",
+} as const;
+
+export const communityDescription = `A volunteer-run community for Persian speakers in tech, with ${communityStats.crossPlatformReach} followers. Real experience on CVs, interviews, visas, relocation, and life after the move.`;
 
 export const persianSiteUrl = "/fa/";
 
 export function communityYears(now: Date = new Date()) {
-  return Math.max(1, now.getUTCFullYear() - COMMUNITY_FOUNDED_YEAR);
+  const anniversary = new Date(COMMUNITY_FOUNDED_ON);
+  anniversary.setUTCFullYear(now.getUTCFullYear());
+  const years = now.getUTCFullYear() - COMMUNITY_FOUNDED_ON.getUTCFullYear();
+  return Math.max(1, now < anniversary ? years - 1 : years);
 }
 
 export const channelCount = Object.keys(socialProfiles).length;

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, MessageCircle, Youtube, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { persianCommunityStats } from "@/content/communityData";
 
 export function CommunitySection() {
   return (
@@ -29,7 +30,7 @@ export function CommunitySection() {
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Users className="h-4 w-4" />
-              <span>+۲۰۰۰ عضو فعال</span>
+              <span>بیش از {persianCommunityStats.telegramGroupMembers} عضو</span>
             </div>
             <Button size="lg" className="w-full gap-2 transition-transform hover:scale-[1.02]" asChild>
               <a
@@ -56,7 +57,7 @@ export function CommunitySection() {
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Youtube className="h-4 w-4" />
-              <span>+۵۰ ویدیو منتشر شده</span>
+              <span>بیش از {persianCommunityStats.youtubeVideos} ویدیو منتشر شده</span>
             </div>
             <Button size="lg" variant="outline" className="w-full gap-2 transition-transform hover:scale-[1.02]" asChild>
               <a

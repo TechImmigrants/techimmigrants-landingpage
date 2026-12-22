@@ -1,7 +1,7 @@
 import { Reveal } from "../components/Reveal";
 import { StatCard } from "../components/StatCard";
 import { impactHeading, impactNote, impactStats } from "../content/metrics";
-import { currentMonth } from "../reportingPeriod";
+import { statsMonth } from "../reportingPeriod";
 
 export function ImpactSection() {
   return (
@@ -30,7 +30,7 @@ export function ImpactSection() {
         </dl>
 
         <Reveal as="p" className="ti-impact__note">
-          {impactNote(currentMonth)}
+          {impactNote(statsMonth)}
         </Reveal>
       </div>
     </section>
