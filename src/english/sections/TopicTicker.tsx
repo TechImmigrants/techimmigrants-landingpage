@@ -9,8 +9,8 @@ interface TopicTickerProps {
 function TickerGroup({ topics }: { topics: readonly string[] }) {
   return (
     <div className="ti-ticker__group">
-      {topics.map((topic) => (
-        <span className="ti-ticker__item" key={topic}>
+      {topics.map((topic, index) => (
+        <span className="ti-ticker__item" key={index}>
           {topic}
           <i aria-hidden="true" />
         </span>

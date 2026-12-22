@@ -7,6 +7,9 @@ import {
   persianTickerTopics,
 } from "./persianInstitutionalContent";
 
+// Listed twice so that one loop is wider than the strip on large screens.
+const tickerTopics = [...persianTickerTopics, ...persianTickerTopics];
+
 export function PersianFirstView() {
   return (
     <>
@@ -19,7 +22,7 @@ export function PersianFirstView() {
       />
       <TopicTicker
         className="ti-theme ti-theme--fa"
-        topics={persianTickerTopics}
+        topics={tickerTopics}
       />
     </>
   );

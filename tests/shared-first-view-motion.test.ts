@@ -27,7 +27,7 @@ test("liquid glass paints blur on its surface so nested overlays retain backdrop
 
   assert.match(
     liquidGlass,
-    /\.ti-liquid-glass::before \{[\s\S]*backdrop-filter:\s*blur\(var\(--ti-liquid-blur\)\)/,
+    /\.ti-liquid-glass::before \{[\s\S]*backdrop-filter:\s*blur\(18px\)/,
   );
   assert.match(
     liquidGlass,
@@ -36,13 +36,15 @@ test("liquid glass paints blur on its surface so nested overlays retain backdrop
   assert.doesNotMatch(baseSurface, /backdrop-filter/);
 });
 
-test("the header liquid glass remains transparent enough to reveal the page", () => {
+test("the header liquid glass stays solid enough to read over dark sections", () => {
   const header = source("src/english/styles/components/header.css");
 
-  assert.match(header, /--ti-liquid-start:\s*rgb\(var\(--light-rgb\) \/ 0\.3\)/);
-  assert.match(header, /--ti-liquid-end:\s*rgb\(var\(--light-rgb\) \/ 0\.1\)/);
-  assert.match(header, /--ti-liquid-blur:\s*18px/);
-  assert.doesNotMatch(header, /rgb\(var\(--light-rgb\) \/ 0\.52\)/);
+  for (const edge of ["start", "end"]) {
+    const opacity = header.match(
+      new RegExp(`--ti-liquid-${edge}:\\s*rgb\\(var\\(--light-rgb\\) / ([\\d.]+)\\)`),
+    )?.[1];
+    assert.ok(Number(opacity) >= 0.88, `--ti-liquid-${edge} is ${opacity}`);
+  }
 });
 
 test("button sheen follows the reading direction", () => {
@@ -101,14 +103,10 @@ test("the mobile menu reuses liquid glass and aligns with the header edge", () =
   const mobileNav = source("src/english/styles/components/mobile-nav.css");
 
   assert.match(component, /className="ti-mobile-nav__panel ti-liquid-glass"/);
-  assert.match(
-    header,
-    /\.ti-header \{[\s\S]*--ti-liquid-start:\s*rgb\(var\(--light-rgb\) \/ 0\.3\)/,
-  );
   assert.doesNotMatch(header, /:is\(\.ti-header, \.ti-mobile-nav__panel\)/);
   assert.match(mobileNav, /top:\s*calc\(100% \+ 1\.6rem\)/);
   assert.match(mobileNav, /inset-inline-end:\s*-0\.625rem/);
-  assert.match(mobileNav, /--ti-liquid-blur:\s*30px/);
+  assert.match(mobileNav, /backdrop-filter:\s*blur\(30px\)/);
   assert.match(mobileNav, /--ti-liquid-start:\s*rgb\(var\(--light-rgb\) \/ 0\.86\)/);
   assert.match(mobileNav, /--ti-liquid-end:\s*rgb\(var\(--light-rgb\) \/ 0\.7\)/);
   assert.match(headerControls, /padding-inline-start:\s*0\.75rem/);

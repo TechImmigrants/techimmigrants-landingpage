@@ -22,8 +22,6 @@
 .ti-mobile-nav nav {
   --ti-liquid-start: rgb(var(--light-rgb) / 0.86);
   --ti-liquid-end: rgb(var(--light-rgb) / 0.7);
-  --ti-liquid-blur: 30px;
-  --ti-liquid-saturation: 175%;
   --ti-liquid-border: rgb(var(--light-rgb) / 0.9);
 
   position: absolute;
@@ -35,7 +33,13 @@
   gap: 0.15rem;
   padding: 0.5rem;
   border-radius: var(--radius-md);
-  animation: ti-rise 220ms var(--ease-out) both;
+  /* Not "both": a filled animation stays applied and disables the backdrop blur. */
+  animation: ti-rise 220ms var(--ease-out) backwards;
+}
+
+.ti-mobile-nav nav::before {
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
 }
 
 .ti-mobile-nav nav a {

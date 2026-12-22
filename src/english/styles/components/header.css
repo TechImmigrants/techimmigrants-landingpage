@@ -1,8 +1,6 @@
 .ti-header {
-  --ti-liquid-start: rgb(var(--light-rgb) / 0.3);
-  --ti-liquid-end: rgb(var(--light-rgb) / 0.1);
-  --ti-liquid-blur: 18px;
-  --ti-liquid-saturation: 190%;
+  --ti-liquid-start: rgb(var(--light-rgb) / 0.92);
+  --ti-liquid-end: rgb(var(--light-rgb) / 0.88);
   --ti-liquid-sheen: rgb(var(--sky-rgb) / 0.18);
   --ti-liquid-border: rgb(var(--light-rgb) / 0.62);
   --ti-liquid-shadow: 0 14px 38px rgb(var(--ink-rgb) / 0.075);
@@ -20,6 +18,11 @@
   margin-inline: auto;
   padding: 0.6rem 0.7rem 0.6rem 1rem;
   border-radius: 1.25rem;
+}
+
+.ti-header::before {
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
 }
 
 .ti-header--standalone {

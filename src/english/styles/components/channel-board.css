@@ -1,8 +1,6 @@
 .ti-board {
   --ti-liquid-start: rgb(var(--light-rgb) / 0.82);
   --ti-liquid-end: rgb(var(--light-rgb) / 0.58);
-  --ti-liquid-blur: 20px;
-  --ti-liquid-saturation: 155%;
   --ti-liquid-sheen: rgb(var(--sky-rgb) / 0.11);
   --ti-liquid-shadow: var(--elevation-floating);
   --ti-liquid-rim: rgb(var(--light-rgb) / 0.88);
@@ -12,6 +10,11 @@
   flex-direction: column;
   padding: 0.8rem;
   border-radius: var(--radius-xl);
+}
+
+.ti-board::before {
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
 }
 
 .ti-board__head {

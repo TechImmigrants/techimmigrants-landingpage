@@ -41,9 +41,14 @@
   background: var(--action-warm);
 }
 
-.ti-ticker.ti-theme--fa .ti-ticker__track {
+/* The strip itself must be ltr, or the track overflows to the left and leaves it empty. */
+.ti-ticker.ti-theme--fa {
   direction: ltr;
+}
+
+.ti-ticker.ti-theme--fa .ti-ticker__track {
   animation-name: ti-marquee-rtl;
+  animation-duration: 68s;
 }
 
 .ti-ticker.ti-theme--fa .ti-ticker__item {

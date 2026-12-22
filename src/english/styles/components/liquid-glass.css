@@ -1,8 +1,6 @@
 .ti-liquid-glass {
   --ti-liquid-start: rgb(var(--light-rgb) / 0.72);
   --ti-liquid-end: rgb(var(--light-rgb) / 0.5);
-  --ti-liquid-blur: 18px;
-  --ti-liquid-saturation: 165%;
   --ti-liquid-sheen: rgb(var(--sky-rgb) / 0.15);
   --ti-liquid-border: var(--border-glass);
   --ti-liquid-shadow: var(--elevation-floating);
@@ -15,6 +13,8 @@
     inset 0 1px 0 var(--ti-liquid-rim);
 }
 
+/* Keep blur amounts as plain values: Safari on macOS 14 ignores backdrop-filter
+   when they come from custom properties (WebKit bug 297620). */
 .ti-liquid-glass::before {
   position: absolute;
   z-index: 0;
@@ -22,8 +22,8 @@
   content: "";
   border-radius: inherit;
   background: linear-gradient(135deg, var(--ti-liquid-start), var(--ti-liquid-end));
-  -webkit-backdrop-filter: blur(var(--ti-liquid-blur)) saturate(var(--ti-liquid-saturation));
-  backdrop-filter: blur(var(--ti-liquid-blur)) saturate(var(--ti-liquid-saturation));
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
   pointer-events: none;
 }
 
