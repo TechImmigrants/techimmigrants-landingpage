@@ -47,7 +47,7 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
         locale === "fa" && "ti-theme--fa",
         "relative select-none overflow-hidden bg-[#0b2942]",
         "bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:3rem_3rem]",
-        "pt-[clamp(3rem,5vw,4.5rem)] text-start text-base leading-[1.6] text-white antialiased [font-family:var(--font-sans)]",
+        "pt-[clamp(3rem,5vw,4.5rem)] text-start text-base leading-[1.6] !text-white antialiased [font-family:var(--font-sans)]",
         "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-[#e8a33d] before:via-[#0b84c6] before:to-transparent before:content-['']",
         `community-footer--${locale}`,
       )}

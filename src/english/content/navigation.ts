@@ -9,3 +9,9 @@ export const pageNavigation: NavItem[] = [
   { label: "Community reach", href: "#reach" },
   { label: "Join", href: "#community" },
 ];
+
+/** The same links for pages other than the homepage. */
+export const homeNavigation: NavItem[] = pageNavigation.map((item) => ({
+  ...item,
+  href: `/${item.href}`,
+}));

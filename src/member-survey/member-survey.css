@@ -1,0 +1,415 @@
+.ti-survey-page .ti-header--standalone {
+  margin-top: 0;
+}
+
+.ti-survey {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.ti-survey__intro {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.ti-survey h1 {
+  max-width: none;
+  font-size: var(--size-2xl);
+  line-height: 1.15;
+}
+
+.ti-theme--fa .ti-survey :is(h1, h2, h3, .ti-eyebrow) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ti-theme--fa .ti-survey h1 {
+  line-height: 1.45;
+}
+
+.ti-theme--fa .ti-survey .ti-eyebrow {
+  font-size: var(--size-xs);
+}
+
+.ti-survey__benefits {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.ti-survey__benefits h2 {
+  font-size: var(--size-md);
+}
+
+.ti-survey__benefits ul {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-survey__benefits li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ti-survey__benefits strong {
+  font-size: var(--size-base);
+  font-weight: 650;
+}
+
+.ti-survey__benefits span {
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}
+
+.ti-survey__form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.ti-survey__group {
+  display: grid;
+  gap: var(--space-8);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+
+.ti-survey__group h2 {
+  font-size: var(--size-lg);
+  line-height: 1.35;
+}
+
+.ti-survey__group-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ti-survey__group-head p,
+.ti-survey__send > p {
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}
+
+.ti-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ti-field legend,
+.ti-field__label {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 0;
+  font-size: var(--size-base);
+  font-weight: 600;
+}
+
+/* A legend sits outside the fieldset's grid, so it needs its own spacing. */
+.ti-field legend {
+  margin-bottom: var(--space-3);
+}
+
+.ti-field small {
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+  font-weight: 400;
+}
+
+.ti-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--neutral-400);
+  border-radius: var(--radius-xs);
+  background: var(--neutral-0);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.ti-input:disabled {
+  border-color: var(--neutral-200);
+  background: var(--neutral-50);
+}
+
+.ti-input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.ti-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ti-choice {
+  position: relative;
+  display: inline-flex;
+}
+
+.ti-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.ti-choice span {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-xs);
+  background: var(--neutral-0);
+  font-size: var(--size-base);
+  line-height: 1.4;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.ti-choice input:hover + span {
+  border-color: var(--blue-500);
+}
+
+.ti-choice input:checked + span {
+  border-color: var(--blue-700);
+  background: var(--blue-700);
+  color: var(--neutral-0);
+}
+
+.ti-choice input:focus-visible + span {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+.ti-choice input:disabled {
+  cursor: not-allowed;
+}
+
+.ti-choice input:disabled + span {
+  border-color: var(--neutral-200);
+  background: var(--neutral-50);
+  color: var(--neutral-500);
+}
+
+.ti-survey__pair {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ti-consent {
+  display: grid;
+  align-items: start;
+  gap: 0.75rem;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  cursor: pointer;
+  font-size: var(--size-base);
+}
+
+.ti-consent input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--blue-700);
+}
+
+.ti-field__error {
+  color: #b3261e;
+  font-size: var(--size-base);
+  font-weight: 500;
+}
+
+.ti-survey__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ti-survey__send {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.ti-survey button.ti-button {
+  border: 0;
+  font-size: var(--size-base);
+}
+
+.ti-survey button.ti-button--quiet {
+  border: 1px solid var(--border-strong);
+}
+
+.ti-survey button.ti-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ti-survey__thanks {
+  display: grid;
+  max-width: 52rem;
+  min-height: 45vh;
+  grid-column: 1 / -1;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.ti-survey__thanks h1:focus {
+  outline: none;
+}
+
+.ti-survey__share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.ti-survey__pending {
+  color: var(--text-secondary);
+}
+
+.ti-survey__results,
+.ti-audience__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.ti-bars {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.ti-bars ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-bars li {
+  display: grid;
+  gap: 0.35rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: var(--size-base);
+}
+
+.ti-bars strong {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-bars i {
+  height: 0.5rem;
+  min-width: 0.25rem;
+  grid-column: 1 / -1;
+  border-radius: 0.2rem;
+  background: var(--blue-500);
+}
+
+@media (max-width: 900px) {
+  .ti-survey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ti-survey__intro {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .ti-survey__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 16px stops iOS from zooming the page when a field is focused. */
+  .ti-input {
+    font-size: 1rem;
+  }
+}
+
+/* Partner page */
+
+.ti-audience {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.ti-audience__head {
+  display: grid;
+  max-width: 46rem;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.ti-audience__head h1 {
+  font-size: var(--size-3xl);
+}
+
+.ti-audience__reach {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+.ti-audience__reach div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.ti-audience__reach dt {
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}
+
+.ti-audience__reach dd {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-audience section > h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--size-xl);
+}
+
+.ti-audience__reach + .ti-audience__note {
+  margin-top: var(--space-5);
+}
+
+.ti-audience__note {
+  max-width: 44rem;
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}

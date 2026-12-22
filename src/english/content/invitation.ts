@@ -1,6 +1,6 @@
 import { siteLinks } from "./site";
 
-export type InvitationKind = "telegram" | "youtube";
+export type InvitationKind = "survey" | "telegram" | "youtube";
 
 export interface InvitationCard {
   id: InvitationKind;
@@ -17,6 +17,12 @@ export const invitationHeading = {
 } as const;
 
 export const invitationCards: InvitationCard[] = [
+  {
+    id: "survey",
+    overline: "Member survey, 2 minutes",
+    title: "Tell us where you are",
+    href: "/join",
+  },
   {
     id: "telegram",
     overline: "Real-time community",

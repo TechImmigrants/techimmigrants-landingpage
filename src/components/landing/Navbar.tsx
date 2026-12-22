@@ -5,7 +5,7 @@ import {
   persianInstitutionalNavigation,
 } from "./persianInstitutionalContent";
 
-export function Navbar() {
+export function Navbar({ englishHref = "/" }: { englishHref?: string }) {
   return (
     <SiteHeader
       ariaLabel="ناوبری سایت"
@@ -15,7 +15,7 @@ export function Navbar() {
       language={{
         direction: "ltr",
         hint: null,
-        href: "/",
+        href: englishHref,
         label: "English",
         locale: "en",
       }}

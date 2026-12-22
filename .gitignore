@@ -29,3 +29,6 @@ dist-ssr
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Local Cloudflare state (includes the local survey database)
+.wrangler

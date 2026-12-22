@@ -1,4 +1,5 @@
-import { MessageCircle, Youtube, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MapPin, MessageCircle, Youtube, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CommunitySection() {
@@ -68,6 +69,21 @@ export function CommunitySection() {
               </a>
             </Button>
           </div>
+        </div>
+
+        <div className="mt-6 max-w-4xl mx-auto bg-card rounded-2xl p-8 border border-border shadow-sm flex flex-col md:flex-row md:items-center gap-6">
+          <div className="flex-1">
+            <h3 className="text-xl font-bold text-foreground mb-3">کجای دنیاییم؟</h3>
+            <p className="text-muted-foreground">
+              توی ۲ دقیقه بگو کجایی و چی کمکت می‌کنه، تا دعوت‌ها و پیشنهادهای مرتبط‌تری برای اعضا بیاریم.
+            </p>
+          </div>
+          <Button size="lg" className="gap-2" asChild>
+            <Link to="/join">
+              <MapPin className="h-5 w-5" />
+              شرکت در نظرسنجی
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
