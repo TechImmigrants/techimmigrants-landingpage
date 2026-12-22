@@ -12,33 +12,43 @@ type GitHubRepo = {
   forks_count: number;
 }
 
+/** Shown when the GitHub API is unavailable. Counted on 22 December 2026. */
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
-    id: 1,
+    id: 1229805967,
     name: "cv-builder",
     html_url: "https://github.com/TechImmigrants/cv-builder",
     description: "AI-powered CV builder for tech professionals. Paste a job description, get a tailored resume.",
     language: "TypeScript",
-    stargazers_count: 44,
-    forks_count: 11
+    stargazers_count: 18,
+    forks_count: 14
   },
   {
-    id: 2,
+    id: 504307173,
     name: "awesome-tech-immigration",
     html_url: "https://github.com/TechImmigrants/awesome-tech-immigration",
     description: "Curated resources for tech immigration — resumes, interview prep, visa guides, and job boards.",
     language: null,
-    stargazers_count: 44,
-    forks_count: 0
+    stargazers_count: 9,
+    forks_count: 13
   },
   {
-    id: 3,
+    id: 1121257199,
     name: "techimmigrants-landingpage",
     html_url: "https://github.com/TechImmigrants/techimmigrants-landingpage",
     description: "Tech Immigrants website — where tech careers cross borders.",
     language: "TypeScript",
-    stargazers_count: 33,
-    forks_count: 11
+    stargazers_count: 5,
+    forks_count: 6
+  },
+  {
+    id: 1242194891,
+    name: "ti-helper-bot",
+    html_url: "https://github.com/TechImmigrants/ti-helper-bot",
+    description: "Telegram bot for Tech Immigrants community — join approval, moderation, analytics, and cross-platform publishing",
+    language: "Python",
+    stargazers_count: 4,
+    forks_count: 2
   }
 ];
 
@@ -154,9 +164,9 @@ const GithubSection = () => {
       <section className="py-20 px-4 bg-background">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">Build with us on GitHub</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">با ما در گیت‌هاب بسازید</h2>
             <p className="text-muted-foreground">
-              {retryCount > 0 ? `Retrying... (${retryCount}/${MAX_RETRIES})` : 'Loading repositories...'}
+              {retryCount > 0 ? `تلاش دوباره... (${retryCount}/${MAX_RETRIES})` : 'در حال بارگذاری پروژه‌ها...'}
             </p>
           </div>
         </div>
@@ -168,13 +178,13 @@ const GithubSection = () => {
     return (
       <section className="py-20 px-4 bg-background">
         <div className="container mx-auto max-w-6xl text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">Build with us on GitHub</h2>
-          <p className="text-red-500 mb-4">Error: {error}</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">با ما در گیت‌هاب بسازید</h2>
+          <p className="text-red-500 mb-4">پروژه‌ها بارگذاری نشدن.</p>
           <button 
             onClick={() => window.location.reload()} 
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md"
           >
-            <RefreshCw size={16} /> Retry
+            <RefreshCw size={16} /> تلاش دوباره
           </button>
         </div>
       </section>
@@ -187,18 +197,16 @@ const GithubSection = () => {
 
         <div className="text-center mb-12">
           <h2 className="max-w-2xl mx-auto text-3xl md:text-5xl font-bold mb-4 text-foreground">
-            Build with us on GitHub
+            با ما در گیت‌هاب بسازید
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Join our community of developers building transparent, collaborative, and freely accessible technology. 
-            Every contribution from code to documentation helps make open source stronger for everyone.
+            به برنامه‌نویس‌های جامعه ما بپیوندید که با هم ابزارهای رایگان و متن‌باز می‌سازن. هر مشارکتی، از کد تا مستندات، به بهتر شدن این پروژه‌ها کمک می‌کنه.
           </p>
         </div>
 
-        <div className="bg-primary/5 border-l-4 border-primary rounded-r-lg p-6 mb-12">
+        <div className="bg-primary/5 border-s-4 border-primary rounded-e-lg p-6 mb-12">
           <p className="text-foreground/80 font-medium">
-            <strong className="text-primary">New to open source?</strong> Check the "good first issue" or "help wanted" labels in each repository 
-            for beginner-friendly tasks. Every contribution matters!
+            <strong className="text-primary">تازه با متن‌باز آشنا شدید؟</strong> توی هر پروژه دنبال برچسب‌های <bdi>good first issue</bdi> یا <bdi>help wanted</bdi> بگردید تا کارهای مناسب شروع رو پیدا کنید.
           </p>
         </div>
 
@@ -219,8 +227,8 @@ const GithubSection = () => {
                 </a>
               </h3>
               
-              <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed">
-                {repo.description || 'No description provided'}
+              <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed" dir="auto">
+                {repo.description || 'توضیحی ثبت نشده'}
               </p>
               
               <div className="flex items-center justify-between mb-4">
@@ -252,7 +260,7 @@ const GithubSection = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full text-center bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary/90 transition-colors"
               >
-                <Handshake size={16} /> Contribute Now
+                <Handshake size={16} /> مشارکت در پروژه
               </a>
             </div>
           ))}
@@ -265,10 +273,10 @@ const GithubSection = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-secondary text-secondary-foreground px-8 py-3 rounded-lg text-lg font-semibold hover:bg-secondary/90 transition-colors shadow-md"
           >
-            <Star size={18} /> Follow us on GitHub
+            <Star size={18} /> ما را در گیت‌هاب دنبال کنید
           </a>
           <p className="text-sm text-muted-foreground mt-4">
-            <BookOpen size={14} className="inline mr-1" /> Check each repo's <code className="bg-muted/20 px-1 py-0.5 rounded text-md">CONTRIBUTING.md</code> for detailed contribution guidelines
+            <BookOpen size={14} className="inline mr-1" /> راهنمای کامل مشارکت توی فایل <code className="bg-muted/20 px-1 py-0.5 rounded text-md">CONTRIBUTING.md</code> هر پروژه هست
           </p>
         </div>
       </div>

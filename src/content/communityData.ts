@@ -22,7 +22,7 @@ export const telegramChannelProfile = {
 
 /**
  * Update the date and every figure below together, then the copies that code
- * cannot reach: index.html and public/og-image-en.jpg.
+ * cannot reach: index.html, fa/index.html and public/og-image-en.jpg.
  */
 export const statsCountedOn = new Date("2026-12-22T00:00:00Z");
 

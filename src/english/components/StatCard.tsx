@@ -27,7 +27,7 @@ export function StatCard({ stat, index }: StatCardProps) {
           <a
             className="ti-stat__link"
             href={platform.href}
-            aria-label={`Open ${platform.name}`}
+            aria-label={stat.linkLabel ?? `Open ${platform.name}`}
             {...externalLinkProps(platform.href)}
           >
             <PlatformIcon platform={platform.id} />

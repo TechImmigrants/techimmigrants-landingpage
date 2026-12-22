@@ -63,3 +63,8 @@
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
 }
+
+/* Keeps the plus sign after the number: 64K+, not +64K. */
+.ti-theme--fa .ti-serif {
+  unicode-bidi: plaintext;
+}

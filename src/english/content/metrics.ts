@@ -8,6 +8,19 @@ export interface ImpactStat {
   detail: string;
   emphasis?: boolean;
   platform?: PlatformId;
+  /** Read by screen readers on the platform link. */
+  linkLabel?: string;
+}
+
+export interface ImpactContent {
+  heading: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    topline: readonly string[];
+  };
+  stats: readonly ImpactStat[];
+  note: (month: string) => string;
 }
 
 const years = communityYears();
@@ -72,3 +85,9 @@ export const impactStats: ImpactStat[] = [
 
 export const impactNote = (month: string) =>
   `Follower, subscriber and view counts are from ${month}. All figures are approximate. People who follow more than one channel are counted once for each.`;
+
+export const impactContent: ImpactContent = {
+  heading: impactHeading,
+  stats: impactStats,
+  note: impactNote,
+};

@@ -37,6 +37,25 @@ test("Persian and English show the same total", () => {
   assert.equal(parseInt(persianDigits, 10), parseInt(communityStats.crossPlatformReach, 10));
 });
 
+test("the static Persian page repeats the current Persian total", () => {
+  const html = source("fa/index.html");
+  const total = `بیش از ${persianCommunityStats.crossPlatformReach} دنبال‌کننده`;
+  assert.equal(html.split(total).length - 1, 2);
+});
+
+test("the Persian homepage shows every figure the English one does", () => {
+  const figures = (path: string) =>
+    [...source(path).matchAll(/value: communityStats\.(\w+)/g)].map(([, name]) => name);
+
+  const english = figures("src/english/content/metrics.ts");
+  assert.ok(english.length > 0);
+  assert.deepEqual(
+    figures("src/components/landing/persianInstitutionalContent.ts"),
+    english,
+  );
+  assert.match(source("src/pages/Index.tsx"), /<PersianImpact \/>/);
+});
+
 test("no placeholder people or links are published", () => {
   for (const path of ["mentors", "testimonials", "resources"]) {
     assert.doesNotMatch(
