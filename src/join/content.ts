@@ -30,9 +30,6 @@ const en = {
   thanks: {
     title: "You're on the list.",
     body: "We'll email you when there's a newsletter, event or opportunity. If you had already signed up, nothing changes.",
-    confirmTitle: "One step left: confirm your email.",
-    confirmBody:
-      "Open the link in the email we just sent you. If you don't see it, check your spam folder. If you had already confirmed, you're all set.",
     telegram: "Join the Telegram group",
   },
 };
@@ -74,9 +71,6 @@ const fa: JoinContent = {
   thanks: {
     title: "عضو شدی.",
     body: "هر وقت خبرنامه، رویداد یا فرصتی باشه، بهت ایمیل می‌زنیم. اگه قبلاً عضو شده بودی، چیزی عوض نمی‌شه.",
-    confirmTitle: "یه قدم مونده: ایمیلت رو تأیید کن.",
-    confirmBody:
-      "لینک توی ایمیلی که الان برات فرستادیم رو بزن. اگه پیداش نکردی، پوشه‌ی اسپم رو هم ببین. اگه قبلاً تأییدش کرده بودی، همه‌چی آماده‌ست.",
     telegram: "گروه تلگرام",
   },
 };

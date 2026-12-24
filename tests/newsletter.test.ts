@@ -27,13 +27,13 @@ function database(...migrations: string[]) {
 const current = () => database("0003_newsletter_signups", "0004_newsletter_sync");
 
 /** Signs up with Kit replaced by a stand-in, and waits for the background work. */
-async function join(body: object, env: object, kitStatus = 201) {
+async function join(body: object, env: object, kitStatus = 201, kitState = "active") {
   const calls: { path: string; body: unknown }[] = [];
   const background: Promise<unknown>[] = [];
   const original = { fetch: globalThis.fetch, error: console.error };
   globalThis.fetch = (async (url: string, init: RequestInit) => {
     calls.push({ path: new URL(url).pathname, body: JSON.parse(init.body as string) });
-    return new Response("{}", { status: kitStatus });
+    return Response.json({ subscriber: { state: kitState } }, { status: kitStatus });
   }) as never;
   console.error = () => {};
   try {
@@ -52,29 +52,37 @@ async function join(body: object, env: object, kitStatus = 201) {
   }
 }
 
-test("passes a signup to Kit as unconfirmed, with its language and country", async () => {
+test("a signup is on the Kit list right away, with its language and country", async () => {
   const { binding, rows } = current();
   const { reply, calls } = await join(signup, { SURVEY_DB: binding, ...kit });
 
-  assert.deepEqual(reply, { ok: true, confirm: true });
+  assert.deepEqual(reply, { ok: true });
   assert.deepEqual(calls, [
     {
       path: "/v4/subscribers",
       body: {
         email_address: "sara@example.com",
-        state: "inactive",
+        state: "active",
         fields: { language: "fa", country: "FI" },
       },
     },
-    { path: "/v4/forms/42/subscribers", body: { email_address: "sara@example.com" } },
   ]);
   assert.ok(rows()[0].synced_on);
+});
+
+test("someone who had unsubscribed is asked by Kit to confirm", async () => {
+  const { binding } = current();
+  const { calls } = await join(signup, { SURVEY_DB: binding, ...kit }, 200, "cancelled");
+  assert.deepEqual(calls[1], {
+    path: "/v4/forms/42/subscribers",
+    body: { email_address: "sara@example.com" },
+  });
 });
 
 test("signups collected before Kit, or refused by it, go along with the next one", async () => {
   const { binding, rows } = current();
   const early = await join(signup, { SURVEY_DB: binding });
-  assert.deepEqual(early.reply, { ok: true, confirm: false });
+  assert.deepEqual(early.reply, { ok: true });
   assert.equal(early.calls.length, 0);
 
   const env = { SURVEY_DB: binding, ...kit };
@@ -94,7 +102,7 @@ test("signing up again reaches Kit at most once a day", async () => {
   assert.equal((await join(signup, env)).calls.length, 0);
 
   sqlite.exec("update newsletter_signups set synced_on = '2026-01-01'");
-  assert.equal((await join(signup, env)).calls.length, 2);
+  assert.equal((await join(signup, env)).calls.length, 1);
 });
 
 test("a signup is still saved if the Kit migration hasn't run", async () => {

@@ -3,7 +3,7 @@
 export interface KitEnv {
   /** Kit > Settings > Developer. Keep it secret. */
   KIT_API_KEY?: string;
-  /** A Kit form with "Auto-confirm new subscribers" off, so Kit asks people to confirm. */
+  /** A Kit form with "Auto-confirm new subscribers" off. Only used to win back people who unsubscribed. */
   KIT_FORM_ID?: string;
 }
 
@@ -27,14 +27,21 @@ async function call(env: KitEnv, path: string, body: unknown) {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Kit answered ${response.status} to ${path}`);
+  return response.json();
 }
 
 async function addToKit(env: KitEnv, { email, locale, country }: Signup) {
   const fields = country ? { language: locale, country } : { language: locale };
-  // "inactive" plus a form that asks for confirmation is how Kit does double opt-in
-  // for API signups. Without it, anyone could subscribe someone else's address.
-  await call(env, "/subscribers", { email_address: email, state: "inactive", fields });
-  await call(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: email });
+  const { subscriber } = (await call(env, "/subscribers", {
+    email_address: email,
+    state: "active",
+    fields,
+  })) as { subscriber: { state: string } };
+  // Kit doesn't change the state of someone it already knows. A person who had
+  // unsubscribed has to confirm by email, which adding them to the form sends.
+  if (subscriber.state !== "active") {
+    await call(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: email });
+  }
 }
 
 /**
@@ -44,8 +51,8 @@ async function addToKit(env: KitEnv, { email, locale, country }: Signup) {
 export async function syncToKit(db: D1Database, env: KitEnv, email: string) {
   const today = new Date().toISOString().slice(0, 10);
   try {
-    // Someone who signs up again may have unsubscribed or lost the confirmation
-    // email. Once a day at most, so the form can't be used to flood an inbox.
+    // Someone who signs up again may have unsubscribed. Once a day at most, so the
+    // form can't be used to flood an inbox.
     await db
       .prepare("update newsletter_signups set synced_on = null where email = ? and synced_on < ?")
       .bind(email, today)

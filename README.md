@@ -81,7 +81,7 @@ npx wrangler pages dev
 - `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
-Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected and aren't confirmed.
+Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected.
 
 First-time setup, before deploying the page:
 
@@ -101,15 +101,15 @@ npx wrangler pages dev
 
 ## Newsletter
 
-[Kit](https://kit.com) asks new signups to confirm their address and sends the emails. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, are sent along with later ones.
+[Kit](https://kit.com) sends the emails. New signups are on the list right away; only someone who had unsubscribed gets an email from Kit asking them to confirm. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, are sent along with later ones.
 
-Kit is the record of who confirmed or unsubscribed. Never send to the addresses in the database without checking them against Kit.
+Kit is the record of who is subscribed. Never send to the addresses in the database without checking them against Kit.
 
 First-time setup:
 
 1. In Kit, verify the sending domain and set the postal address that appears in every email.
 2. Under Send > Email Templates, create an HTML template, paste in `email/newsletter-fa.html`, and make it the default.
-3. Create a form. In its confirmation email settings, keep the email on and **Auto-confirm new subscribers off**. Write that email in Persian and English, because one form serves both pages. The number in the form's address is `KIT_FORM_ID`.
+3. Create a form. In its confirmation email settings, keep the email on and **Auto-confirm new subscribers off**. Kit only sends it to people who had unsubscribed. Write it in Persian and English, because one form serves both pages. The number in the form's address is `KIT_FORM_ID`.
 4. Create a v4 API key in Kit's developer settings and add the fields that signups fill in:
 
    ```sh
@@ -127,7 +127,7 @@ First-time setup:
    npx wrangler pages secret put KIT_FORM_ID --project-name techimmigrants-landingpage
    ```
 
-6. Sign up with your own address. Check that the confirmation email arrives, and that Kit shows you as unconfirmed until you open the link.
+6. Sign up with your own address. Check that Kit shows you as confirmed, and that no confirmation email arrives.
 
 Signups still waiting for Kit:
 

@@ -57,8 +57,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUnti
     console.error("signup write failed", error);
     return json({ error: "unavailable" }, 503);
   }
-  // Kit then emails a confirmation link, and the page tells people to open it.
-  const confirm = kitReady(env);
-  if (confirm) waitUntil(syncToKit(env.SURVEY_DB, env, email));
-  return json({ ok: true, confirm }, 201);
+  if (kitReady(env)) waitUntil(syncToKit(env.SURVEY_DB, env, email));
+  return json({ ok: true }, 201);
 };
