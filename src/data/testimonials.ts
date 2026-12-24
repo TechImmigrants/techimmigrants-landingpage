@@ -8,7 +8,8 @@ export interface Testimonial {
 }
 
 // Real quotes only, used with permission. The homepage section stays hidden
-// while this list is empty. These are spoken in public/home/film.mp4.
+// while this list is empty. Farhad and Mohammad say these in public/home/intro.mp4,
+// and Reza in an earlier cut of that film.
 export const testimonials: Testimonial[] = [
   {
     id: "farhad",

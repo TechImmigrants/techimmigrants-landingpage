@@ -52,15 +52,15 @@ test("every picture and film the Persian homepage names is in the site", () => {
   const files = [
     ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
     ...testimonials.map((person) => person.avatar),
-    "/home/film.mp4",
-    "/home/film-poster.jpg",
-    "/home/film.fa.vtt",
+    "/home/intro.mp4",
+    "/home/intro-poster.jpg",
+    "/home/intro.fa.vtt",
     "/og-image-fa.jpg",
   ];
   for (const file of files) assert.ok(existsSync(projectFile(`public${file}`)), file);
 
   // Cloudflare Pages refuses files over 25 MB.
-  assert.ok(statSync(projectFile("public/home/film.mp4")).size < 10_000_000);
+  assert.ok(statSync(projectFile("public/home/intro.mp4")).size < 10_000_000);
 });
 
 test("the interview and country counts on the Persian homepage are true", () => {
