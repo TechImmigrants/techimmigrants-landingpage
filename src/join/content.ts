@@ -1,3 +1,5 @@
+import { checklistPath } from "../resume-checklist/content.ts";
+
 export type JoinLocale = "en" | "fa";
 
 const en = {
@@ -31,12 +33,20 @@ const en = {
   },
 };
 
-export type JoinContent = typeof en;
+export type JoinContent = typeof en & {
+  /** What new members get right away. Only exists in Persian. */
+  gift?: { promise: string; link: string; href: string };
+};
 
 const fa: JoinContent = {
   pageTitle: "عضو شو | تک ایمیگرنتس",
   title: "عضو تک ایمیگرنتس شو",
   lead: "خبرنامه، رویدادها و فرصت‌ها رو با ایمیل بگیر.",
+  gift: {
+    promise: "همین که عضو بشی، چک‌لیست رزومه رو هم می‌گیری.",
+    link: "چک‌لیست رزومه رو باز کن",
+    href: checklistPath,
+  },
   email: "ایمیل",
   country: "توی کدوم کشور زندگی می‌کنی؟",
   optional: "اختیاری",

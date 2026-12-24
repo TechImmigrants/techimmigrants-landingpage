@@ -11,6 +11,7 @@ import Projects from "./pages/Projects";
 import Resources from "./pages/Resources";
 
 const JoinPage = lazy(() => import("./join/JoinPage"));
+const ResumeChecklistPage = lazy(() => import("./resume-checklist/ResumeChecklistPage"));
 const SurveyPage = lazy(() => import("./member-survey/SurveyPage"));
 const WorkshopsPage = lazy(() => import("./workshops/WorkshopsPage"));
 const ResumeWorkshopPage = lazy(() => import("./workshops/resume/ResumeWorkshopPage"));
@@ -47,6 +48,14 @@ export default function PersianRoutes() {
         element={
           <Suspense fallback={null}>
             <JoinPage locale="fa" />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/resume-checklist"
+        element={
+          <Suspense fallback={null}>
+            <ResumeChecklistPage />
           </Suspense>
         }
       />
