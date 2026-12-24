@@ -3,6 +3,7 @@
 // Needs a D1 binding named FEEDBACK_DB (see README, "Feedback form").
 
 import { parseFeedback } from "../../src/feedback/schema.ts";
+import { readLimited } from "../_shared/readLimited.ts";
 
 interface Env {
   FEEDBACK_DB?: D1Database;
@@ -13,27 +14,6 @@ const MAX_BODY_BYTES = 16 * 1024;
 
 const json = (body: unknown, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-
-/** Reads the body as text, or returns null as soon as it exceeds the limit. */
-async function readLimited(request: Request, limit: number): Promise<string | null> {
-  if (Number(request.headers.get("Content-Length")) > limit) return null;
-  if (!request.body) return "";
-
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder();
-  let size = 0;
-  let text = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) return text + decoder.decode();
-    size += value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      return null;
-    }
-    text += decoder.decode(value, { stream: true });
-  }
-}
 
 export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {

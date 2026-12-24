@@ -27,7 +27,7 @@ export const telegramChannelProfile = {
 export const statsCountedOn = new Date("2026-12-22T00:00:00Z");
 
 export const communityStats = {
-  crossPlatformReach: "64K+",
+  crossPlatformReach: "65K",
   /** Group and channel combined. */
   telegramMembers: "26K+",
   youtubeSubscribers: "10.7K",
@@ -41,14 +41,16 @@ export const communityStats = {
 } as const;
 
 export const persianCommunityStats = {
-  crossPlatformReach: "۶۴ هزار",
+  crossPlatformReach: "۶۵ هزار",
   telegramGroupMembers: "۱۷ هزار",
   youtubeVideos: "۲۴۰",
 } as const;
 
 export const communityDescription = `A volunteer-run community for Persian speakers in tech, with ${communityStats.crossPlatformReach} followers. Real experience on CVs, interviews, visas, relocation, and life after the move.`;
 
+/** Each language has its own homepage address. functions/_middleware.ts sends "/" to the Persian one. */
 export const persianSiteUrl = "/fa/";
+export const englishSiteUrl = "/en/";
 
 export function communityYears(now: Date = new Date()) {
   const anniversary = new Date(COMMUNITY_FOUNDED_ON);

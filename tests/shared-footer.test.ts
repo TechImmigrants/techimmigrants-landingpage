@@ -48,7 +48,7 @@ test("the Persian footer keeps the English footer destinations and uses Persian 
   assert.deepEqual(persian.language, {
     label: "English",
     hint: "وب‌سایت انگلیسی",
-    href: "/",
+    href: "/en/",
     locale: "en",
     direction: "ltr",
   });

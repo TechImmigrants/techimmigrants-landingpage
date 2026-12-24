@@ -7,23 +7,74 @@
 // not a concrete static asset, ensuring direct navigation and browser
 // refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
 //
+// It also sends the two addresses we share, `/` and `/join`, to their Persian
+// pages. The English pages have addresses of their own under `/en/`, so the
+// language switch never loops back.
+//
 // Behaviour:
+//   - `/` and `/join`              → redirect to `/fa/` and `/fa/join`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
-//   - Everything else              → pass through so the English root
+//   - Everything else              → pass through so the English
 //                                    entry and its static assets are served.
+//   - Missing files in `/assets/`  → 404, never stored. Pages would answer
+//                                    with the HTML page, which browsers then
+//                                    keep in place of the script.
+
+import { persianSiteUrl } from "../src/content/communityData.ts";
+import { joinPath, joinShortPath } from "../src/join/content.ts";
 
 interface Env {
   ASSETS: Fetcher;
 }
 
 const STATIC_ASSET = /\.[a-zA-Z0-9]+$/;
+const BUILD_FILES = "/assets/";
+
+/** The build puts no HTML in `/assets/`, so HTML there is the page Pages falls back to. */
+const isFallbackPage = (response: Response) =>
+  response.headers.get("Content-Type")?.startsWith("text/html") ?? false;
+
+const serveBuildFile: PagesFunction<Env> = async (context) => {
+  const response = await context.next();
+  // "Not modified" has no content type, and also confirms a stored copy of the
+  // fallback page, so look at the file itself.
+  const file =
+    response.status === 304
+      ? await context.env.ASSETS.fetch(context.request.url, { method: "HEAD" })
+      : response;
+  if (!isFallbackPage(file)) return response;
+
+  return new Response("Not found", {
+    status: 404,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
+  });
+};
+
+const PERSIAN_PAGES: Record<string, string> = {
+  "/": persianSiteUrl,
+  [joinShortPath]: joinPath.fa,
+  [`${joinShortPath}/`]: joinPath.fa,
+};
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
 
+  if (url.pathname.startsWith(BUILD_FILES)) {
+    return serveBuildFile(context);
+  }
+
   if (STATIC_ASSET.test(url.pathname)) {
     return context.next();
+  }
+
+  const persianPage = PERSIAN_PAGES[url.pathname];
+  if (persianPage) {
+    // Temporary, so browsers don't remember it if the address changes later.
+    return new Response(null, {
+      status: 302,
+      headers: { Location: persianPage + url.search },
+    });
   }
 
   if (url.pathname === "/fa" || url.pathname.startsWith("/fa/")) {

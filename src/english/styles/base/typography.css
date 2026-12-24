@@ -64,7 +64,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Keeps the plus sign after the number: 64K+, not +64K. */
+/* Keeps the plus sign after the number: 26K+, not +26K. */
 .ti-theme--fa .ti-serif {
   unicode-bidi: plaintext;
 }

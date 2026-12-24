@@ -196,9 +196,9 @@ const GithubSection = () => {
       <div className="container mx-auto max-w-6xl">
 
         <div className="text-center mb-12">
-          <h2 className="max-w-2xl mx-auto text-3xl md:text-5xl font-bold mb-4 text-foreground">
+          <h1 className="max-w-2xl mx-auto text-3xl md:text-5xl font-bold mb-4 text-foreground">
             با ما در گیت‌هاب بسازید
-          </h2>
+          </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             به برنامه‌نویس‌های جامعه ما بپیوندید که با هم ابزارهای رایگان و متن‌باز می‌سازن. هر مشارکتی، از کد تا مستندات، به بهتر شدن این پروژه‌ها کمک می‌کنه.
           </p>

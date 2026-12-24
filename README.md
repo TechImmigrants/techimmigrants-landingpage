@@ -2,7 +2,7 @@
 
 Website for the [Tech Immigrants](https://techimmigrants.com) community — a volunteer-driven community sharing real immigration and tech career experiences from Iranians working in the tech industry worldwide.
 
-The English institutional homepage is served at `/`. The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`.
+The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`. The English homepage is served at `/en/`. `techimmigrants.com` itself redirects to `/fa/`, because most members read Persian.
 
 ## Tech Stack
 
@@ -32,7 +32,9 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/` and `/join` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
+
+A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
 Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
 
@@ -44,9 +46,15 @@ npx wrangler pages deploy --branch main
 
 `wrangler.toml` connects both databases on every production deploy, so change bindings there, not in the Cloudflare dashboard. Preview deploys (any other `--branch`) have no databases: both forms show an error there. Use the local steps below to test them.
 
+## Persian homepage
+
+`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.
+
+The next live comes from `src/data/youtube-events.json` and disappears once it starts. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
+
 ## Member survey
 
-- `/fa/join` and `/join`: the survey, in Persian and English
+- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
 - `/audience`: totals for partners, shared by link and kept out of search results
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
@@ -66,9 +74,70 @@ npx wrangler d1 execute SURVEY_DB --local --file migrations/0001_member_survey.s
 npx wrangler pages dev
 ```
 
+## Sign-up page
+
+- `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/join`: the short address to share. It redirects to `/fa/join`.
+- `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
+- `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
+
+Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected and aren't confirmed.
+
+First-time setup, before deploying the page:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --file migrations/0003_newsletter_signups.sql
+```
+
+When the consent text in `src/join/content.ts` changes, update `CONSENT_VERSION` in `src/join/schema.ts` too.
+
+Run it locally, including the database:
+
+```sh
+npm run build
+npx wrangler d1 execute SURVEY_DB --local --file migrations/0003_newsletter_signups.sql
+npx wrangler pages dev
+```
+
+## Newsletter
+
+[Kit](https://kit.com) asks new signups to confirm their address and sends the emails. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, are sent along with later ones.
+
+Kit is the record of who confirmed or unsubscribed. Never send to the addresses in the database without checking them against Kit.
+
+First-time setup:
+
+1. In Kit, verify the sending domain and set the postal address that appears in every email.
+2. Under Send > Email Templates, create an HTML template, paste in `email/newsletter-fa.html`, and make it the default.
+3. Create a form. In its confirmation email settings, keep the email on and **Auto-confirm new subscribers off**. Write that email in Persian and English, because one form serves both pages. The number in the form's address is `KIT_FORM_ID`.
+4. Create a v4 API key in Kit's developer settings and add the fields that signups fill in:
+
+   ```sh
+   read -rs KIT_API_KEY
+   for label in language country; do
+     curl -sS https://api.kit.com/v4/custom_fields -H "X-Kit-Api-Key: $KIT_API_KEY" -H "Content-Type: application/json" -d "{\"label\":\"$label\"}"
+   done
+   ```
+
+5. Add the new column, save both settings, and redeploy:
+
+   ```sh
+   npx wrangler d1 execute ti-member-survey --remote --file migrations/0004_newsletter_sync.sql
+   npx wrangler pages secret put KIT_API_KEY --project-name techimmigrants-landingpage
+   npx wrangler pages secret put KIT_FORM_ID --project-name techimmigrants-landingpage
+   ```
+
+6. Sign up with your own address. Check that the confirmation email arrives, and that Kit shows you as unconfirmed until you open the link.
+
+Signups still waiting for Kit:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "select count(*) from newsletter_signups where synced_on is null"
+```
+
 ## Feedback form
 
-The form on the Persian homepage posts to `/api/feedback` (`functions/api/feedback.ts`), which saves the rating, message and referral in a Cloudflare D1 database bound as `FEEDBACK_DB`. Until that binding exists, the form shows an error and keeps the visitor's text.
+The form on `/fa/community` posts to `/api/feedback` (`functions/api/feedback.ts`), which saves the rating, message and referral in a Cloudflare D1 database bound as `FEEDBACK_DB`. Until that binding exists, the form shows an error and keeps the visitor's text.
 
 First-time setup:
 

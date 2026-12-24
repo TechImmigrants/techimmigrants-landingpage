@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
+import { testimonials } from "../src/data/testimonials.ts";
+import { joinPath } from "../src/join/content.ts";
+import { atLeast, joinHref, topics, videoImage } from "../src/persian-home/content.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
 
@@ -9,48 +12,63 @@ function source(path: string) {
   return existsSync(file) ? readFileSync(file, "utf8") : "";
 }
 
-test("the Persian homepage replaces only its header and first view", () => {
+test("the Persian homepage opens with the film and ends with the invitation to join", () => {
   const index = source("src/pages/Index.tsx");
-  const firstViewPosition = index.indexOf("<PersianFirstView />");
-  const interviewsPosition = index.indexOf("<InterviewsSection />");
+  const order = [...index.matchAll(/^ +<([A-Z]\w+) \/>/gm)].map(([, name]) => name);
 
-  assert.match(index, /import \{ PersianFirstView \}/);
-  assert.match(index, /<Navbar \/>/);
-  assert.ok(firstViewPosition >= 0);
-  assert.ok(interviewsPosition > firstViewPosition);
-  assert.doesNotMatch(index, /<Hero \/>/);
-  assert.match(index, /<MentorsSection \/>/);
-  assert.match(index, /<TestimonialsSection \/>/);
-  assert.match(index, /<CommunitySection \/>/);
-  assert.match(index, /<ResourcesSection \/>/);
+  assert.deepEqual(order, [
+    "Navbar",
+    "FilmHero",
+    "TopicPicker",
+    "Stories",
+    "NextLive",
+    "TestimonialsSection",
+    "JoinBand",
+    "Footer",
+  ]);
+  assert.equal(joinHref, joinPath.fa);
 });
 
-test("the Persian first view reuses the English institutional UI primitives", () => {
-  const firstView = source("src/components/landing/PersianFirstView.tsx");
+test("every section that left the Persian homepage has a page and a working old link", () => {
+  const index = source("src/pages/Index.tsx");
+  const routes = source("src/PersianRoutes.tsx");
+  const navigation = source("src/components/landing/persianInstitutionalContent.ts");
+  const community = source("src/pages/Community.tsx");
 
-  assert.match(firstView, /<HeroSection/);
-  assert.match(firstView, /<TopicTicker/);
-  assert.match(firstView, /className="ti-theme ti-theme--fa"/);
-  assert.match(firstView, /locale="fa"/);
+  for (const page of ["interviews", "resources", "projects", "community"]) {
+    assert.match(routes, new RegExp(`path="/${page}"`));
+    assert.match(navigation, new RegExp(`href: "/fa/${page}"`));
+  }
+  assert.doesNotMatch(navigation, /\/fa\/#/);
+  for (const anchor of ["interviews", "resources", "community", "reach", "feedback", "donation"]) {
+    assert.match(index, new RegExp(`"#${anchor}": "/`));
+  }
+  for (const section of ["CommunitySection", "PersianImpact", "DonationSection", "FeedbackSection"]) {
+    assert.match(community, new RegExp(`<${section} />`));
+  }
 });
 
-test("the Persian first view uses the supplied community copy and localized channels", () => {
-  const content = source("src/components/landing/persianInstitutionalContent.ts");
+test("every picture and film the Persian homepage names is in the site", () => {
+  const files = [
+    ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
+    ...testimonials.map((person) => person.avatar),
+    "/home/film.mp4",
+    "/home/film-poster.jpg",
+    "/home/film.fa.vtt",
+    "/og-image-fa.jpg",
+  ];
+  for (const file of files) assert.ok(existsSync(projectFile(`public${file}`)), file);
 
-  assert.match(
-    content,
-    /تجربه‌های مهاجرت در دنیای تکنولوژی،.*از زبان.*ایرانیان مهاجر/s,
-  );
-  assert.doesNotMatch(content, /headingEmphasis: "ایرانی‌های مهاجر"/);
-  assert.match(
-    content,
-    /تک ایمیگرنتس یک جامعه داوطلبانه است که با مصاحبه از ایرانیان شاغل در صنعت تکنولوژی در کشورهای مختلف، تجربیات واقعی مهاجرت و کار رو با شما به اشتراک می‌ذاره\./,
-  );
-  assert.match(content, /name: "تلگرام"/);
-  assert.match(content, /name: "یوتیوب"/);
-  assert.match(content, /name: "لینکدین"/);
-  assert.match(content, /name: "اینستاگرام"/);
-  assert.match(content, /name: "گیت‌هاب"/);
+  // Cloudflare Pages refuses files over 25 MB.
+  assert.ok(statSync(projectFile("public/home/film.mp4")).size < 10_000_000);
+});
+
+test("the interview and country counts on the Persian homepage are true", () => {
+  const interviews = JSON.parse(source("src/data/interviews.json"));
+  const countries = new Set(interviews.flatMap(({ country }) => country ?? []));
+
+  assert.ok(interviews.length >= atLeast.interviews);
+  assert.ok(countries.size >= atLeast.countries);
 });
 
 test("the Persian navbar uses the shared glass header without the legacy menu", () => {

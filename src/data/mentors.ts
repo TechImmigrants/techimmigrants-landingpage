@@ -13,6 +13,6 @@ export interface Mentor {
   youtubeVideoId?: string;
 }
 
-// Real people only. The homepage section, its menu link and /fa/mentors stay
-// hidden while this list is empty.
+// Real people only. The menu link and /fa/mentors stay hidden
+// while this list is empty.
 export const mentors: Mentor[] = [];

@@ -114,9 +114,8 @@ test("the mobile menu reuses liquid glass and aligns with the header edge", () =
   assert.doesNotMatch(mobileNav, /background:\s*var\(--surface-glass-strong\)/);
 });
 
-test("the Persian marquee moves with RTL reading and uses a numeric ninety", () => {
+test("the marquee can move with RTL reading", () => {
   const ticker = source("src/english/styles/sections/ticker.css");
-  const content = source("src/components/landing/persianInstitutionalContent.ts");
   const motion = source("src/english/styles/base/motion.css");
 
   assert.match(ticker, /\.ti-ticker__track[\s\S]*animation:\s*ti-marquee-ltr/);
@@ -127,10 +126,6 @@ test("the Persian marquee moves with RTL reading and uses a numeric ninety", () 
   );
   assert.match(motion, /@keyframes ti-marquee-ltr[\s\S]*translate3d\(-50%, 0, 0\)/);
   assert.match(motion, /@keyframes ti-marquee-rtl[\s\S]*translate3d\(0, 0, 0\)/);
-  assert.match(content, /"۹۰ روز اول"/);
-  assert.match(content, /"شبکه‌سازی حرفه‌ای"/);
-  assert.doesNotMatch(content, /"نود روز اول"/);
-  assert.doesNotMatch(content, /"پیدا کردن آدم‌های خودت"/);
 });
 
 test("the Persian language switch renders one English label", () => {

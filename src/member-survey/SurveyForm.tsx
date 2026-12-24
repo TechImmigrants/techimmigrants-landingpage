@@ -1,7 +1,7 @@
-import { useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { sendAnswers } from "./api";
 import { surveyContent, type SurveyLocale } from "./content";
-import { commonCountries, countryName, sortedCountries } from "./countries";
+import { CountryOptions } from "./CountryOptions";
 import {
   COUNTRY_UNDISCLOSED,
   MAX_HELP,
@@ -24,7 +24,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   const t = surveyContent[locale];
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const countries = useMemo(() => sortedCountries(locale), [locale]);
 
   const [country, setCountry] = useState("");
   const [single, setSingle] = useState<Partial<Record<SingleField, string>>>({});
@@ -180,22 +179,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
               {countryText.placeholder}
             </option>
             <option value={COUNTRY_UNDISCLOSED}>{countryText.undisclosed}</option>
-            <optgroup label={countryText.common}>
-              {commonCountries.map((code) => (
-                <option key={code} value={code}>
-                  {countryName(code, locale, countryText.undisclosed)}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label={countryText.all}>
-              {countries
-                .filter(({ code }) => !commonCountries.includes(code))
-                .map(({ code, name }) => (
-                  <option key={code} value={code}>
-                    {name}
-                  </option>
-                ))}
-            </optgroup>
+            <CountryOptions locale={locale} common={countryText.common} all={countryText.all} />
           </select>
           {errorText("country")}
         </div>

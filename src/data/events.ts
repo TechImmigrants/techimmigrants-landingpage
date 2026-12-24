@@ -1,21 +1,6 @@
-import { GuestRole } from "./videos";
 import youtubeEvents from "./youtube-events.json";
 
-export type EventPlatform = "YouTube Live" | "Instagram Live" | "Other";
-
-export interface LiveEvent {
-  id: string;
-  title: string;
-  guestName: string;
-  country: string;
-  guestRole: GuestRole;
-  datetime: string;
-  platform: EventPlatform;
-  youtubeOrEventUrl?: string;
-  thumbnailUrl?: string;
-  description: string;
-}
-
+/** An entry in youtube-events.json, which scripts/fetch-upcoming-lives.mjs writes. */
 interface YouTubeEvent {
   videoId: string;
   title: string;
@@ -23,26 +8,14 @@ interface YouTubeEvent {
   scheduledStart: string | null;
   thumbnailUrl: string | null;
   youtubeUrl: string;
+  /** Added by hand when people register somewhere other than YouTube. */
+  registrationUrl?: string;
 }
 
-function toLiveEvent(yt: YouTubeEvent): LiveEvent {
-  return {
-    id: yt.videoId,
-    title: yt.title,
-    guestName: "",
-    country: "",
-    guestRole: "Backend",
-    datetime: yt.scheduledStart || "",
-    platform: "YouTube Live",
-    youtubeOrEventUrl: yt.youtubeUrl,
-    thumbnailUrl: yt.thumbnailUrl ?? undefined,
-    description: yt.description,
-  };
-}
+export type LiveEvent = YouTubeEvent & { scheduledStart: string };
 
+/** Lives that haven't started yet, the next one first. */
 export const events: LiveEvent[] = (youtubeEvents as YouTubeEvent[])
-  .filter((e) => e.scheduledStart && new Date(e.scheduledStart) > new Date())
-  .map(toLiveEvent)
-  .sort(
-    (a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime()
-  );
+  .filter((event): event is LiveEvent => event.scheduledStart !== null)
+  .filter((event) => new Date(event.scheduledStart) > new Date())
+  .sort((a, b) => new Date(a.scheduledStart).getTime() - new Date(b.scheduledStart).getTime());

@@ -1,3 +1,5 @@
+import { englishSiteUrl } from "../../content/communityData.ts";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -13,5 +15,5 @@ export const pageNavigation: NavItem[] = [
 /** The same links for pages other than the homepage. */
 export const homeNavigation: NavItem[] = pageNavigation.map((item) => ({
   ...item,
-  href: `/${item.href}`,
+  href: `${englishSiteUrl}${item.href}`,
 }));

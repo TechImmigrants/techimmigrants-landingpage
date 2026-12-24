@@ -21,7 +21,7 @@ export const invitationCards: InvitationCard[] = [
     id: "survey",
     overline: "Member survey, 2 minutes",
     title: "Tell us where you are",
-    href: "/join",
+    href: "/survey",
   },
   {
     id: "telegram",

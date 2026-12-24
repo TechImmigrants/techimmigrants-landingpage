@@ -1,6 +1,8 @@
 import {
   communityDescription,
+  englishSiteUrl,
   persianCommunityTagline,
+  persianSiteUrl,
   socialProfiles,
   telegramChannelProfile,
 } from "../../content/communityData.ts";
@@ -133,7 +135,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     language: {
       label: "فارسی",
       hint: "Persian site",
-      href: "/fa/",
+      href: persianSiteUrl,
       locale: "fa",
       direction: "rtl",
     },
@@ -155,7 +157,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     language: {
       label: "English",
       hint: "وب‌سایت انگلیسی",
-      href: "/",
+      href: englishSiteUrl,
       locale: "en",
       direction: "ltr",
     },
