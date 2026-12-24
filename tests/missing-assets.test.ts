@@ -61,7 +61,7 @@ test("an existing build file is passed on unchanged", async () => {
 
 test("page addresses still open the app", async () => {
   for (const [path, entry] of [
-    ["/", "/"],
+    ["/en/", "/en/"],
     ["/survey", "/survey"],
     ["/fa/join", "/fa/index.html"],
     ["/fa/blog/some-post", "/fa/index.html"],

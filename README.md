@@ -2,7 +2,7 @@
 
 Website for the [Tech Immigrants](https://techimmigrants.com) community — a volunteer-driven community sharing real immigration and tech career experiences from Iranians working in the tech industry worldwide.
 
-The English institutional homepage is served at `/`. The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`.
+The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`. The English homepage is served at `/en/`. `techimmigrants.com` itself redirects to `/fa/`, because most members read Persian.
 
 ## Tech Stack
 
@@ -32,7 +32,7 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/` and `/join` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
 
 A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
@@ -54,7 +54,7 @@ The next live comes from `src/data/youtube-events.json` and disappears once it s
 
 ## Member survey
 
-- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page there links to it.
+- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
 - `/audience`: totals for partners, shared by link and kept out of search results
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
@@ -76,7 +76,8 @@ npx wrangler pages dev
 
 ## Sign-up page
 
-- `/fa/join` and `/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/join`: the short address to share. It redirects to `/fa/join`.
 - `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 

@@ -147,14 +147,16 @@ test("the form treats only a confirmed save as success", async (t) => {
 });
 
 test("signup and survey each have their own address in both languages", () => {
-  assert.deepEqual(joinPath, { en: "/join", fa: "/fa/join" });
+  assert.deepEqual(joinPath, { en: "/en/join", fa: "/fa/join" });
   assert.deepEqual(surveyPath, { en: "/survey", fa: "/fa/survey" });
 
-  for (const file of ["src/english/EnglishRoutes.tsx", "src/PersianRoutes.tsx"]) {
-    const routes = projectFile(file);
-    assert.match(routes, /path="\/join"[^]*?<JoinPage /, file);
-    assert.match(routes, /path="\/survey"[^]*?<SurveyPage /, file);
-  }
+  const english = projectFile("src/english/EnglishRoutes.tsx");
+  assert.match(english, /path="\/en\/join"[^]*?<JoinPage locale="en"/);
+  assert.match(english, /path="\/survey"[^]*?<SurveyPage locale="en"/);
+  // Persian routes are relative to the /fa base path.
+  const persian = projectFile("src/PersianRoutes.tsx");
+  assert.match(persian, /path="\/join"[^]*?<JoinPage locale="fa"/);
+  assert.match(persian, /path="\/survey"[^]*?<SurveyPage locale="fa"/);
 });
 
 test("homepage survey cards lead to the survey", () => {

@@ -7,14 +7,22 @@
 // not a concrete static asset, ensuring direct navigation and browser
 // refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
 //
+// It also sends the two addresses we share, `/` and `/join`, to their Persian
+// pages. The English pages have addresses of their own under `/en/`, so the
+// language switch never loops back.
+//
 // Behaviour:
+//   - `/` and `/join`              → redirect to `/fa/` and `/fa/join`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
-//   - Everything else              → pass through so the English root
+//   - Everything else              → pass through so the English
 //                                    entry and its static assets are served.
 //   - Missing files in `/assets/`  → 404, never stored. Pages would answer
 //                                    with the HTML page, which browsers then
 //                                    keep in place of the script.
+
+import { persianSiteUrl } from "../src/content/communityData.ts";
+import { joinPath, joinShortPath } from "../src/join/content.ts";
 
 interface Env {
   ASSETS: Fetcher;
@@ -43,6 +51,12 @@ const serveBuildFile: PagesFunction<Env> = async (context) => {
   });
 };
 
+const PERSIAN_PAGES: Record<string, string> = {
+  "/": persianSiteUrl,
+  [joinShortPath]: joinPath.fa,
+  [`${joinShortPath}/`]: joinPath.fa,
+};
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
 
@@ -52,6 +66,15 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   if (STATIC_ASSET.test(url.pathname)) {
     return context.next();
+  }
+
+  const persianPage = PERSIAN_PAGES[url.pathname];
+  if (persianPage) {
+    // Temporary, so browsers don't remember it if the address changes later.
+    return new Response(null, {
+      status: 302,
+      headers: { Location: persianPage + url.search },
+    });
   }
 
   if (url.pathname === "/fa" || url.pathname.startsWith("/fa/")) {

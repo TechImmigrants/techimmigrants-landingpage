@@ -1,11 +1,12 @@
 import { SiteHeader } from "@/english/components/SiteHeader";
 import "@/english/styles/index.css";
+import { englishSiteUrl } from "@/content/communityData";
 import {
   persianInstitutionalBrand,
   persianInstitutionalNavigation,
 } from "./persianInstitutionalContent";
 
-export function Navbar({ englishHref = "/" }: { englishHref?: string }) {
+export function Navbar({ englishHref = englishSiteUrl }: { englishHref?: string }) {
   return (
     <SiteHeader
       ariaLabel="ناوبری سایت"

@@ -48,7 +48,9 @@ export const persianCommunityStats = {
 
 export const communityDescription = `A volunteer-run community for Persian speakers in tech, with ${communityStats.crossPlatformReach} followers. Real experience on CVs, interviews, visas, relocation, and life after the move.`;
 
+/** Each language has its own homepage address. functions/_middleware.ts sends "/" to the Persian one. */
 export const persianSiteUrl = "/fa/";
+export const englishSiteUrl = "/en/";
 
 export function communityYears(now: Date = new Date()) {
   const anniversary = new Date(COMMUNITY_FOUNDED_ON);
