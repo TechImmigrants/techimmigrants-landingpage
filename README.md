@@ -52,7 +52,7 @@ The next live comes from `src/data/youtube-events.json` and disappears once it s
 
 ## Member survey
 
-- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page there links to it.
+- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
 - `/audience`: totals for partners, shared by link and kept out of search results
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
@@ -74,7 +74,8 @@ npx wrangler pages dev
 
 ## Sign-up page
 
-- `/fa/join` and `/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/join`: the short address to share. It redirects to `/fa/join` (`functions/_middleware.ts`), so it works on the live site and with `wrangler pages dev`, but not with `npm run dev`.
 - `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
