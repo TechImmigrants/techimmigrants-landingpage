@@ -1,0 +1,99 @@
+<!-- Persian newsletter template for Kit. Paste into Send > Email Templates > New > HTML. See README, "Newsletter". -->
+<style>
+  body {
+    margin: 0;
+    background: #f2f6fa;
+  }
+
+  .ti-mail,
+  .ti-mail p,
+  .ti-mail h1,
+  .ti-mail h2,
+  .ti-mail h3,
+  .ti-mail ul,
+  .ti-mail ol,
+  .ti-mail li,
+  .ti-mail blockquote {
+    direction: rtl;
+    text-align: right;
+    font-family: Vazirmatn, Tahoma, "Segoe UI", Arial, sans-serif;
+  }
+
+  .ti-mail p,
+  .ti-mail li {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #102a43;
+  }
+
+  .ti-mail p {
+    margin: 0 0 18px;
+  }
+
+  .ti-mail h1,
+  .ti-mail h2,
+  .ti-mail h3 {
+    margin: 28px 0 12px;
+    line-height: 1.5;
+    color: #0b2942;
+  }
+
+  .ti-mail h1 {
+    font-size: 26px;
+  }
+
+  .ti-mail h2 {
+    font-size: 21px;
+  }
+
+  .ti-mail h3 {
+    font-size: 18px;
+  }
+
+  .ti-mail ul,
+  .ti-mail ol {
+    margin: 0 0 18px;
+    padding: 0 24px 0 0;
+  }
+
+  .ti-mail blockquote {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #f0f8fd;
+  }
+
+  .ti-mail a {
+    color: #075985;
+  }
+
+  .ti-mail img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+<div dir="rtl" lang="fa" style="background:#f2f6fa;padding:24px 12px;direction:rtl;">
+  <table role="presentation" dir="rtl" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;">
+    <tr>
+      <td align="right" style="padding:0 4px 16px;">
+        <a href="https://techimmigrants.com/fa/" style="font-family:Vazirmatn,Tahoma,'Segoe UI',Arial,sans-serif;font-size:18px;font-weight:bold;color:#0b2942;text-decoration:none;"><img src="https://techimmigrants.com/brand-mark.png" width="36" height="36" alt="" style="width:36px;height:36px;vertical-align:middle;margin-left:10px;border:0;">تک ایمیگرنتس</a>
+      </td>
+    </tr>
+    <tr>
+      <td class="ti-mail" dir="rtl" align="right" style="padding:28px 24px;border:1px solid #d6e1ea;border-radius:16px;background:#ffffff;direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.9;color:#102a43;">
+        {{ message_content }}
+      </td>
+    </tr>
+    <tr>
+      <td dir="rtl" align="right" style="padding:20px 4px;direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.9;color:#47607a;">
+        این ایمیل رو می‌گیری چون عضو خبرنامه‌ی تک ایمیگرنتس شدی.<br>
+        <a href="{{ unsubscribe_url }}" style="color:#075985;">لغو عضویت</a>
+        &nbsp;·&nbsp;
+        <a href="{{ subscriber_preferences_url }}" style="color:#075985;">تغییر مشخصات</a>
+        &nbsp;·&nbsp;
+        <a href="https://t.me/techimmigrants" style="color:#075985;">گروه تلگرام</a><br>
+        <span dir="auto">{{ address }}</span>
+      </td>
+    </tr>
+  </table>
+</div>

@@ -10,20 +10,20 @@ import "./join.css";
 
 export default function JoinPage({ locale }: { locale: JoinLocale }) {
   const t = joinContent[locale];
-  const [joined, setJoined] = useState(false);
+  const [joined, setJoined] = useState<"done" | "confirm" | null>(null);
 
   return (
     <MemberPage locale={locale} paths={joinPath} title={t.pageTitle}>
       <main className="ti-shell ti-survey ti-join">
         {joined ? (
-          <JoinThanks locale={locale} />
+          <JoinThanks locale={locale} confirm={joined === "confirm"} />
         ) : (
           <>
             <div className="ti-join__intro">
               <h1>{t.title}</h1>
               <p className="ti-lead">{t.lead}</p>
             </div>
-            <JoinForm locale={locale} onJoined={() => setJoined(true)} />
+            <JoinForm locale={locale} onJoined={(confirm) => setJoined(confirm ? "confirm" : "done")} />
             <p className="ti-join__survey">
               {t.survey} <a href={surveyPath[locale]}>{t.surveyLink}</a>
             </p>
@@ -34,7 +34,7 @@ export default function JoinPage({ locale }: { locale: JoinLocale }) {
   );
 }
 
-function JoinThanks({ locale }: { locale: JoinLocale }) {
+function JoinThanks({ locale, confirm }: { locale: JoinLocale; confirm: boolean }) {
   const t = joinContent[locale].thanks;
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -46,9 +46,9 @@ function JoinThanks({ locale }: { locale: JoinLocale }) {
   return (
     <div className="ti-survey__thanks">
       <h1 ref={headingRef} tabIndex={-1}>
-        {t.title}
+        {confirm ? t.confirmTitle : t.title}
       </h1>
-      <p className="ti-lead">{t.body}</p>
+      <p className="ti-lead">{confirm ? t.confirmBody : t.body}</p>
       <div className="ti-survey__share">
         <ActionButton href={siteLinks.telegram} platform="telegram">
           {t.telegram}

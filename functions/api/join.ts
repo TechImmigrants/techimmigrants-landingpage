@@ -1,11 +1,13 @@
 // POST /api/join  → stores one signup for the newsletter, events and opportunities.
 //
-// Uses the D1 binding SURVEY_DB (see README, "Sign-up page").
+// Uses the D1 binding SURVEY_DB (see README, "Sign-up page"). Once KIT_API_KEY and
+// KIT_FORM_ID are set, signups also go to Kit (see README, "Newsletter").
 
 import { CONSENT_VERSION, parseSignup } from "../../src/join/schema.ts";
+import { kitReady, syncToKit, type KitEnv } from "../_shared/kit.ts";
 import { readLimited } from "../_shared/readLimited.ts";
 
-interface Env {
+interface Env extends KitEnv {
   SURVEY_DB?: D1Database;
 }
 
@@ -14,7 +16,7 @@ const MAX_BODY_BYTES = 4096;
 const json = (body: unknown, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUntil }) => {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {
     return json({ error: "forbidden" }, 403);
   }
@@ -55,5 +57,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     console.error("signup write failed", error);
     return json({ error: "unavailable" }, 503);
   }
-  return json({ ok: true }, 201);
+  // Kit then emails a confirmation link, and the page tells people to open it.
+  const confirm = kitReady(env);
+  if (confirm) waitUntil(syncToKit(env.SURVEY_DB, env, email));
+  return json({ ok: true, confirm }, 201);
 };

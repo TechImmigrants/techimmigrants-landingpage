@@ -13,7 +13,8 @@ const en = {
   // Update CONSENT_VERSION in schema.ts whenever this text changes, in either language.
   consent:
     "Email me the Tech Immigrants newsletter, events and opportunities. I can stop at any time.",
-  privacy: "We never share or sell your email. To have it deleted, message us on",
+  privacy:
+    "Emails are sent through Kit, and each one has an unsubscribe link. To have your email deleted, message us on",
   linkedin: "LinkedIn",
   submit: "Sign me up",
   submitting: "Sending…",
@@ -27,6 +28,9 @@ const en = {
   thanks: {
     title: "You're on the list.",
     body: "We'll email you when there's a newsletter, event or opportunity. If you had already signed up, nothing changes.",
+    confirmTitle: "One step left: confirm your email.",
+    confirmBody:
+      "Open the link in the email we just sent you. If you don't see it, check your spam folder. If you had already confirmed, you're all set.",
     telegram: "Join the Telegram group",
   },
 };
@@ -45,7 +49,8 @@ const fa: JoinContent = {
   allCountries: "همه‌ی کشورها",
   consent:
     "خبرنامه، رویدادها و فرصت‌های تک ایمیگرنتس رو برام ایمیل کنید. هر وقت بخوام می‌تونم لغوش کنم.",
-  privacy: "ایمیلت رو نه به کسی می‌دیم و نه می‌فروشیم. برای حذفش به ما پیام بده:",
+  privacy: 
+    "ایمیل‌ها با سرویس Kit فرستاده می‌شن و پایین هر کدوم لینک لغو عضویت هست. برای حذف ایمیلت به ما پیام بده:",
   linkedin: "لینکدین",
   submit: "عضو می‌شم",
   submitting: "در حال ارسال…",
@@ -59,6 +64,9 @@ const fa: JoinContent = {
   thanks: {
     title: "عضو شدی.",
     body: "هر وقت خبرنامه، رویداد یا فرصتی باشه، بهت ایمیل می‌زنیم. اگه قبلاً عضو شده بودی، چیزی عوض نمی‌شه.",
+    confirmTitle: "یه قدم مونده: ایمیلت رو تأیید کن.",
+    confirmBody:
+      "لینک توی ایمیلی که الان برات فرستادیم رو بزن. اگه پیداش نکردی، پوشه‌ی اسپم رو هم ببین. اگه قبلاً تأییدش کرده بودی، همه‌چی آماده‌ست.",
     telegram: "گروه تلگرام",
   },
 };

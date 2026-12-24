@@ -77,7 +77,7 @@ npx wrangler pages dev
 - `/fa/join` and `/join`: sign up for the newsletter, events and opportunities, in Persian and English
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
-Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site only collects addresses: it sends no email, and addresses aren't confirmed.
+Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected and aren't confirmed.
 
 First-time setup, before deploying the page:
 
@@ -93,6 +93,42 @@ Run it locally, including the database:
 npm run build
 npx wrangler d1 execute SURVEY_DB --local --file migrations/0003_newsletter_signups.sql
 npx wrangler pages dev
+```
+
+## Newsletter
+
+[Kit](https://kit.com) asks new signups to confirm their address and sends the emails. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, are sent along with later ones.
+
+Kit is the record of who confirmed or unsubscribed. Never send to the addresses in the database without checking them against Kit.
+
+First-time setup:
+
+1. In Kit, verify the sending domain and set the postal address that appears in every email.
+2. Under Send > Email Templates, create an HTML template, paste in `email/newsletter-fa.html`, and make it the default.
+3. Create a form. In its confirmation email settings, keep the email on and **Auto-confirm new subscribers off**. Write that email in Persian and English, because one form serves both pages. The number in the form's address is `KIT_FORM_ID`.
+4. Create a v4 API key in Kit's developer settings and add the fields that signups fill in:
+
+   ```sh
+   read -rs KIT_API_KEY
+   for label in language country; do
+     curl -sS https://api.kit.com/v4/custom_fields -H "X-Kit-Api-Key: $KIT_API_KEY" -H "Content-Type: application/json" -d "{\"label\":\"$label\"}"
+   done
+   ```
+
+5. Add the new column, save both settings, and redeploy:
+
+   ```sh
+   npx wrangler d1 execute ti-member-survey --remote --file migrations/0004_newsletter_sync.sql
+   npx wrangler pages secret put KIT_API_KEY --project-name techimmigrants-landingpage
+   npx wrangler pages secret put KIT_FORM_ID --project-name techimmigrants-landingpage
+   ```
+
+6. Sign up with your own address. Check that the confirmation email arrives, and that Kit shows you as unconfirmed until you open the link.
+
+Signups still waiting for Kit:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "select count(*) from newsletter_signups where synced_on is null"
 ```
 
 ## Feedback form
