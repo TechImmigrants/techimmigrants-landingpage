@@ -80,7 +80,7 @@ export function CommunitySection() {
             </p>
           </div>
           <Button size="lg" className="gap-2" asChild>
-            <Link to="/join">
+            <Link to="/survey">
               <MapPin className="h-5 w-5" />
               شرکت در نظرسنجی
             </Link>

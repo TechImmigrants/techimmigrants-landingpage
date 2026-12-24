@@ -1,0 +1,67 @@
+export type JoinLocale = "en" | "fa";
+
+const en = {
+  pageTitle: "Join us | Tech Immigrants",
+  title: "Join Tech Immigrants",
+  lead: "Get our newsletter, events and opportunities by email.",
+  email: "Email",
+  country: "Which country do you live in?",
+  optional: "Optional",
+  countryPlaceholder: "Choose a country",
+  commonCountries: "Common answers",
+  allCountries: "All countries",
+  // Update CONSENT_VERSION in schema.ts whenever this text changes, in either language.
+  consent:
+    "Email me the Tech Immigrants newsletter, events and opportunities. I can stop at any time.",
+  privacy: "We never share or sell your email. To have it deleted, message us on",
+  linkedin: "LinkedIn",
+  submit: "Sign me up",
+  submitting: "Sending…",
+  errors: {
+    email: "Enter an email like name@example.com",
+    consent: "Tick this box so we can email you",
+    failed: "That didn't work and you're not signed up yet. Please try again in a moment.",
+  },
+  survey: "Got 2 more minutes?",
+  surveyLink: "Answer our member survey",
+  thanks: {
+    title: "You're on the list.",
+    body: "We'll email you when there's a newsletter, event or opportunity. If you had already signed up, nothing changes.",
+    telegram: "Join the Telegram group",
+  },
+};
+
+export type JoinContent = typeof en;
+
+const fa: JoinContent = {
+  pageTitle: "عضو شو | تک ایمیگرنتس",
+  title: "عضو تک ایمیگرنتس شو",
+  lead: "خبرنامه، رویدادها و فرصت‌ها رو با ایمیل بگیر.",
+  email: "ایمیل",
+  country: "توی کدوم کشور زندگی می‌کنی؟",
+  optional: "اختیاری",
+  countryPlaceholder: "یک کشور انتخاب کن",
+  commonCountries: "جواب‌های رایج",
+  allCountries: "همه‌ی کشورها",
+  consent:
+    "خبرنامه، رویدادها و فرصت‌های تک ایمیگرنتس رو برام ایمیل کنید. هر وقت بخوام می‌تونم لغوش کنم.",
+  privacy: "ایمیلت رو نه به کسی می‌دیم و نه می‌فروشیم. برای حذفش به ما پیام بده:",
+  linkedin: "لینکدین",
+  submit: "عضو می‌شم",
+  submitting: "در حال ارسال…",
+  errors: {
+    email: "ایمیل رو مثل name@example.com بنویس",
+    consent: "این گزینه رو بزن تا بتونیم بهت ایمیل بزنیم",
+    failed: "نشد و هنوز عضو نشدی. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
+  },
+  survey: "۲ دقیقه‌ی دیگه هم وقت داری؟",
+  surveyLink: "توی نظرسنجی اعضا شرکت کن",
+  thanks: {
+    title: "عضو شدی.",
+    body: "هر وقت خبرنامه، رویداد یا فرصتی باشه، بهت ایمیل می‌زنیم. اگه قبلاً عضو شده بودی، چیزی عوض نمی‌شه.",
+    telegram: "گروه تلگرام",
+  },
+};
+
+export const joinContent: Record<JoinLocale, JoinContent> = { en, fa };
+export const joinPath: Record<JoinLocale, string> = { en: "/join", fa: "/fa/join" };

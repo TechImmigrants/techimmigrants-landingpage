@@ -319,4 +319,4 @@ const fa: SurveyContent = {
 };
 
 export const surveyContent: Record<SurveyLocale, SurveyContent> = { en, fa };
-export const surveyPath: Record<SurveyLocale, string> = { en: "/join", fa: "/fa/join" };
+export const surveyPath: Record<SurveyLocale, string> = { en: "/survey", fa: "/fa/survey" };

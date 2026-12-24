@@ -1,0 +1,38 @@
+/* The form fields come from member-survey.css. */
+
+.ti-join {
+  max-width: 38rem;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ti-join__intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ti-join .ti-survey__group {
+  gap: var(--space-5);
+}
+
+.ti-join .ti-survey__send [role="alert"]:empty {
+  display: none;
+}
+
+.ti-join :is(.ti-survey__send, .ti-join__survey) a {
+  color: var(--blue-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ti-join__survey {
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}
+
+@media (max-width: 560px) {
+  .ti-join button.ti-button--primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
