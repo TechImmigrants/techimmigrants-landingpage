@@ -13,7 +13,7 @@ export default function EnglishRoutes() {
     <Routes>
       <Route path="/" element={<EnglishHomePage />} />
       <Route
-        path="/join"
+        path="/en/join"
         element={
           <Suspense fallback={null}>
             <JoinPage locale="en" />

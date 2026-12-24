@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 
+import { onRequest } from "../functions/_middleware.ts";
 import { onRequestPost } from "../functions/api/join.ts";
 import { sendSignup } from "../src/join/api.ts";
 import { joinPath } from "../src/join/content.ts";
@@ -147,13 +148,31 @@ test("the form treats only a confirmed save as success", async (t) => {
 });
 
 test("signup and survey each have their own address in both languages", () => {
-  assert.deepEqual(joinPath, { en: "/join", fa: "/fa/join" });
+  assert.deepEqual(joinPath, { en: "/en/join", fa: "/fa/join" });
   assert.deepEqual(surveyPath, { en: "/survey", fa: "/fa/survey" });
 
-  for (const file of ["src/english/EnglishRoutes.tsx", "src/PersianRoutes.tsx"]) {
-    const routes = projectFile(file);
-    assert.match(routes, /path="\/join"[^]*?<JoinPage /, file);
-    assert.match(routes, /path="\/survey"[^]*?<SurveyPage /, file);
+  const english = projectFile("src/english/EnglishRoutes.tsx");
+  assert.match(english, /path="\/en\/join"[^]*?<JoinPage locale="en"/);
+  assert.match(english, /path="\/survey"[^]*?<SurveyPage locale="en"/);
+  // Persian routes are relative to the /fa base path.
+  const persian = projectFile("src/PersianRoutes.tsx");
+  assert.match(persian, /path="\/join"[^]*?<JoinPage locale="fa"/);
+  assert.match(persian, /path="\/survey"[^]*?<SurveyPage locale="fa"/);
+});
+
+test("/join opens the Persian page and neither language page redirects", async () => {
+  const visit = async (path: string) => {
+    const page = async () => new Response("page");
+    const context = { request: new Request(ORIGIN + path), next: page, env: { ASSETS: { fetch: page } } };
+    const response = (await onRequest(context as never)) as unknown as Response;
+    return [response.status, response.headers.get("Location")];
+  };
+
+  assert.deepEqual(await visit("/join"), [302, "/fa/join"]);
+  assert.deepEqual(await visit("/join/"), [302, "/fa/join"]);
+  assert.deepEqual(await visit("/join?utm_source=video"), [302, "/fa/join?utm_source=video"]);
+  for (const path of [joinPath.fa, joinPath.en, "/", "/joined", "/api/join"]) {
+    assert.deepEqual(await visit(path), [200, null], path);
   }
 });
 

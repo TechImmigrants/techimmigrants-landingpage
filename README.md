@@ -46,7 +46,7 @@ npx wrangler pages deploy --branch main
 
 ## Member survey
 
-- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page there links to it.
+- `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
 - `/audience`: totals for partners, shared by link and kept out of search results
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
@@ -68,7 +68,8 @@ npx wrangler pages dev
 
 ## Sign-up page
 
-- `/fa/join` and `/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/join`: the short address to share. It redirects to `/fa/join` (`functions/_middleware.ts`), so it works on the live site and with `wrangler pages dev`, but not with `npm run dev`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
 Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site only collects addresses: it sends no email, and addresses aren't confirmed.

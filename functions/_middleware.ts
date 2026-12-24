@@ -7,11 +7,17 @@
 // not a concrete static asset, ensuring direct navigation and browser
 // refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
 //
+// It also sends the short address `/join` to the Persian sign-up page. The
+// English page has its own address, so the language switch never loops back.
+//
 // Behaviour:
+//   - `/join`                      → redirect to `/fa/join`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
 //   - Everything else              → pass through so the English root
 //                                    entry and its static assets are served.
+
+import { joinPath, joinShortPath } from "../src/join/content.ts";
 
 interface Env {
   ASSETS: Fetcher;
@@ -24,6 +30,14 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   if (STATIC_ASSET.test(url.pathname)) {
     return context.next();
+  }
+
+  if (url.pathname === joinShortPath || url.pathname === `${joinShortPath}/`) {
+    // Temporary, so browsers don't remember it if the address changes later.
+    return new Response(null, {
+      status: 302,
+      headers: { Location: joinPath.fa + url.search },
+    });
   }
 
   if (url.pathname === "/fa" || url.pathname.startsWith("/fa/")) {
