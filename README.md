@@ -34,6 +34,8 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
 
+A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
+
 Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
 
 ```sh

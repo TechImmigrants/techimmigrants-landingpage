@@ -12,15 +12,43 @@
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
 //   - Everything else              → pass through so the English root
 //                                    entry and its static assets are served.
+//   - Missing files in `/assets/`  → 404, never stored. Pages would answer
+//                                    with the HTML page, which browsers then
+//                                    keep in place of the script.
 
 interface Env {
   ASSETS: Fetcher;
 }
 
 const STATIC_ASSET = /\.[a-zA-Z0-9]+$/;
+const BUILD_FILES = "/assets/";
+
+/** The build puts no HTML in `/assets/`, so HTML there is the page Pages falls back to. */
+const isFallbackPage = (response: Response) =>
+  response.headers.get("Content-Type")?.startsWith("text/html") ?? false;
+
+const serveBuildFile: PagesFunction<Env> = async (context) => {
+  const response = await context.next();
+  // "Not modified" has no content type, and also confirms a stored copy of the
+  // fallback page, so look at the file itself.
+  const file =
+    response.status === 304
+      ? await context.env.ASSETS.fetch(context.request.url, { method: "HEAD" })
+      : response;
+  if (!isFallbackPage(file)) return response;
+
+  return new Response("Not found", {
+    status: 404,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
+  });
+};
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
+
+  if (url.pathname.startsWith(BUILD_FILES)) {
+    return serveBuildFile(context);
+  }
 
   if (STATIC_ASSET.test(url.pathname)) {
     return context.next();
