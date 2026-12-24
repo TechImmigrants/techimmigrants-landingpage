@@ -1,0 +1,21 @@
+name = "ti-site-helper"
+main = "index.ts"
+compatibility_date = "2026-05-12"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true
+
+[[ratelimits]]
+name = "JOIN"
+namespace_id = "4001"
+simple = { limit = 40, period = 60 }
+
+[[ratelimits]]
+name = "SYNC"
+namespace_id = "4002"
+simple = { limit = 2, period = 60 }

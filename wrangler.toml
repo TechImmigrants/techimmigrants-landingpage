@@ -14,6 +14,12 @@ binding = "FEEDBACK_DB"
 database_name = "ti-feedback"
 database_id = "fa557359-c449-499b-b83f-a19ccc37dfd1"
 
+# Limits and the newsletter schedule, see workers/site-helper. Deploy that first.
+[[services]]
+binding = "GUARD"
+service = "ti-site-helper"
+
 # Previews get no databases, so unreviewed code can't read or change members' data.
 [env.preview]
 d1_databases = []
+services = []

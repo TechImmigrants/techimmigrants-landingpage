@@ -8,7 +8,7 @@ import { joinContent, type JoinLocale } from "./content";
 
 interface JoinFormProps {
   locale: JoinLocale;
-  onJoined: (confirm: boolean) => void;
+  onJoined: () => void;
 }
 
 type Errors = { email?: string; consent?: string };
@@ -42,7 +42,8 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
     setSending(true);
     try {
       const signup = { email: email.trim(), country: country || null, locale, consent, website };
-      onJoined(await sendSignup(signup));
+      await sendSignup(signup);
+      onJoined();
     } catch {
       setFailed(true);
       setSending(false);
