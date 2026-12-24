@@ -33,7 +33,7 @@ export const persianInstitutionalNavigation: readonly NavItem[] = [
 ];
 
 export const persianHeroContent: HeroContent = {
-  status: `بیش از ${persianCommunityStats.crossPlatformReach} دنبال‌کننده در ${persianChannelCount}`,
+  status: `حدود ${persianCommunityStats.crossPlatformReach} دنبال‌کننده در ${persianChannelCount}`,
   headingLead: "تجربه‌های مهاجرت در دنیای تکنولوژی،",
   headingRest: "از زبان",
   headingEmphasis: "ایرانیان مهاجر",

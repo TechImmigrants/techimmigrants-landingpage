@@ -27,7 +27,7 @@ export const telegramChannelProfile = {
 export const statsCountedOn = new Date("2026-12-22T00:00:00Z");
 
 export const communityStats = {
-  crossPlatformReach: "64K+",
+  crossPlatformReach: "65K",
   /** Group and channel combined. */
   telegramMembers: "26K+",
   youtubeSubscribers: "10.7K",
@@ -41,7 +41,7 @@ export const communityStats = {
 } as const;
 
 export const persianCommunityStats = {
-  crossPlatformReach: "۶۴ هزار",
+  crossPlatformReach: "۶۵ هزار",
   telegramGroupMembers: "۱۷ هزار",
   youtubeVideos: "۲۴۰",
 } as const;

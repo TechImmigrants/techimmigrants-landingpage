@@ -39,7 +39,7 @@ test("Persian and English show the same total", () => {
 
 test("the static Persian page repeats the current Persian total", () => {
   const html = source("fa/index.html");
-  const total = `بیش از ${persianCommunityStats.crossPlatformReach} دنبال‌کننده`;
+  const total = `حدود ${persianCommunityStats.crossPlatformReach} دنبال‌کننده`;
   assert.equal(html.split(total).length - 1, 2);
 });
 
