@@ -79,7 +79,7 @@ test("someone who had unsubscribed is asked by Kit to confirm", async () => {
   });
 });
 
-test("signups collected before Kit, or refused by it, go along with the next one", async () => {
+test("signups collected before Kit, or refused by it, go along with later ones", async () => {
   const { binding, rows } = current();
   const early = await join(signup, { SURVEY_DB: binding });
   assert.deepEqual(early.reply, { ok: true });
@@ -90,8 +90,10 @@ test("signups collected before Kit, or refused by it, go along with the next one
   assert.equal(refused.status, 201);
   assert.ok(rows().every((row) => row.synced_on === null));
 
+  // Each new signup takes one waiting signup along.
   await join({ ...signup, email: "mina@example.com" }, env);
-  assert.equal(rows().length, 3);
+  await join({ ...signup, email: "omid@example.com" }, env);
+  assert.equal(rows().length, 4);
   assert.ok(rows().every((row) => row.synced_on));
 });
 

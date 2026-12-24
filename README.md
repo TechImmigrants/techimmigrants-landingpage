@@ -101,7 +101,15 @@ npx wrangler pages dev
 
 ## Newsletter
 
-[Kit](https://kit.com) sends the emails. New signups are on the list right away; only someone who had unsubscribed gets an email from Kit asking them to confirm. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, are sent along with later ones.
+[Kit](https://kit.com) sends the emails. New signups are on the list right away; only someone who had unsubscribed gets an email from Kit asking them to confirm. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, wait in the database and are sent later.
+
+Kit takes 120 calls a minute, so when many people sign up at once, some wait. The small worker in `workers/site-helper` asks `/api/newsletter-sync` every five minutes to send up to 40 of them. It also limits sign-ups to 40 a minute from one network, which leaves room for people who share a VPN. If the worker is down, signing up still works.
+
+Deploy the worker before the site, and again whenever it changes:
+
+```sh
+npx wrangler deploy --config workers/site-helper/wrangler.toml
+```
 
 Kit is the record of who is subscribed. Never send to the addresses in the database without checking them against Kit.
 
