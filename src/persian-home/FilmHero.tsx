@@ -26,15 +26,15 @@ export function FilmHero() {
         <div className="fa-hero__film">
           <video
             ref={filmRef}
-            src="/home/film.mp4"
-            poster="/home/film-poster.jpg"
+            src="/home/intro.mp4"
+            poster="/home/intro-poster.jpg"
             preload="none"
             playsInline
             controls={started}
             tabIndex={started ? 0 : -1}
             aria-label={hero.film}
           >
-            <track kind="captions" src="/home/film.fa.vtt" srcLang="fa" label="فارسی" />
+            <track kind="captions" src="/home/intro.fa.vtt" srcLang="fa" label="فارسی" />
           </video>
           {started ? null : (
             <button type="button" onClick={play}>
