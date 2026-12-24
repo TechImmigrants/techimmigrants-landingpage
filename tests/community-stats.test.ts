@@ -43,7 +43,7 @@ test("the static Persian page repeats the current Persian total", () => {
   assert.equal(html.split(total).length - 1, 2);
 });
 
-test("the Persian homepage shows every figure the English one does", () => {
+test("the Persian community page shows every figure the English homepage does", () => {
   const figures = (path: string) =>
     [...source(path).matchAll(/value: communityStats\.(\w+)/g)].map(([, name]) => name);
 
@@ -53,7 +53,7 @@ test("the Persian homepage shows every figure the English one does", () => {
     figures("src/components/landing/persianInstitutionalContent.ts"),
     english,
   );
-  assert.match(source("src/pages/Index.tsx"), /<PersianImpact \/>/);
+  assert.match(source("src/pages/Community.tsx"), /<PersianImpact \/>/);
 });
 
 test("no placeholder people or links are published", () => {

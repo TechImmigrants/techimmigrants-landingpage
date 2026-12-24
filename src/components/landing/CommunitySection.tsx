@@ -8,11 +8,11 @@ export function CommunitySection() {
     <section id="community" className="py-16 bg-gradient-to-b from-primary/5 to-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            عضو جامعه ما شوید
-          </h2>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            جامعه‌ی تک ایمیگرنتس
+          </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            در کنار هزاران ایرانی دیگه که در مسیر مهاجرت و کار در صنعت تک هستن قرار بگیرید. سوال بپرسید، تجربه به اشتراک بذارید و از آپدیت‌ها باخبر بشید.
+            کنار هزاران ایرانی دیگه‌ای باش که توی مسیر مهاجرت و کار توی تکنولوژی هستن. سؤال بپرس و تجربه‌ت رو به اشتراک بذار.
           </p>
         </div>
 

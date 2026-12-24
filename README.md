@@ -44,6 +44,12 @@ npx wrangler pages deploy --branch main
 
 `wrangler.toml` connects both databases on every production deploy, so change bindings there, not in the Cloudflare dashboard. Preview deploys (any other `--branch`) have no databases: both forms show an error there. Use the local steps below to test them.
 
+## Persian homepage
+
+`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.
+
+The next live comes from `src/data/youtube-events.json` and disappears once it starts. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
+
 ## Member survey
 
 - `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page there links to it.
@@ -91,7 +97,7 @@ npx wrangler pages dev
 
 ## Feedback form
 
-The form on the Persian homepage posts to `/api/feedback` (`functions/api/feedback.ts`), which saves the rating, message and referral in a Cloudflare D1 database bound as `FEEDBACK_DB`. Until that binding exists, the form shows an error and keeps the visitor's text.
+The form on `/fa/community` posts to `/api/feedback` (`functions/api/feedback.ts`), which saves the rating, message and referral in a Cloudflare D1 database bound as `FEEDBACK_DB`. Until that binding exists, the form shows an error and keeps the visitor's text.
 
 First-time setup:
 

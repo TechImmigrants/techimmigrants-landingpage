@@ -64,7 +64,7 @@ const Resources = () => {
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
             <Button variant="ghost" asChild className="mb-6 gap-1">
-              <a href="/#resources">
+              <a href="/fa/">
                 <ArrowRight className="h-4 w-4" />
                 بازگشت به صفحه اصلی
               </a>

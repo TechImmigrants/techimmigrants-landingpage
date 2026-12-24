@@ -2,10 +2,12 @@ import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Community from "./pages/Community";
 import Index from "./pages/Index";
 import Interviews from "./pages/Interviews";
 import Mentors from "./pages/Mentors";
 import NotFound from "./pages/NotFound";
+import Projects from "./pages/Projects";
 import Resources from "./pages/Resources";
 
 const JoinPage = lazy(() => import("./join/JoinPage"));
@@ -20,6 +22,8 @@ export default function PersianRoutes() {
       <Route path="/interviews" element={<Interviews />} />
       <Route path="/mentors" element={<Mentors />} />
       <Route path="/resources" element={<Resources />} />
+      <Route path="/projects" element={<Projects />} />
+      <Route path="/community" element={<Community />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
       <Route

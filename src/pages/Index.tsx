@@ -1,54 +1,38 @@
-import { useEffect } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/landing/Navbar";
-import { PersianFirstView } from "@/components/landing/PersianFirstView";
-import { PersianImpact } from "@/components/landing/PersianImpact";
-import { InterviewsSection } from "@/components/landing/InterviewsSection";
-import { MentorsSection } from "@/components/landing/MentorsSection";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
-import { CommunitySection } from "@/components/landing/CommunitySection";
-import { ResourcesSection } from "@/components/landing/ResourcesSection";
-import { LiveEventsSection } from "@/components/landing/LiveEventsSection";
-import { FeedbackSection } from "@/components/landing/FeedbackSection";
-import { DonationSection } from "@/components/landing/DonationSection";
 import { Footer } from "@/components/landing/Footer";
-import GithubSection from "@/components/landing/GithubSection";
+import { FilmHero } from "@/persian-home/FilmHero";
+import { TopicPicker } from "@/persian-home/TopicPicker";
+import { Stories } from "@/persian-home/Stories";
+import { NextLive } from "@/persian-home/NextLive";
+import { JoinBand } from "@/persian-home/JoinBand";
+import "@/persian-home/persian-home.css";
+
+/** Sections that used to be on this page. Shared links to them still work. */
+const movedSections: Record<string, string> = {
+  "#interviews": "/interviews",
+  "#resources": "/resources",
+  "#community": "/community",
+  "#reach": "/community#reach",
+  "#feedback": "/community#feedback",
+  "#donation": "/community#donation",
+};
 
 const Index = () => {
-  // The browser looks for the #section before this lazy-loaded page exists. Sections
-  // above it also grow as their data arrives, so hold the position until the visitor acts.
-  useEffect(() => {
-    const section = document.getElementById(window.location.hash.slice(1));
-    if (!section) return;
-
-    const observer = new ResizeObserver(() => section.scrollIntoView());
-    observer.observe(document.body);
-
-    const stop = new AbortController();
-    stop.signal.addEventListener("abort", () => observer.disconnect());
-    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-      window.addEventListener(event, () => stop.abort(), {
-        passive: true,
-        signal: stop.signal,
-      });
-    }
-    return () => stop.abort();
-  }, []);
+  const moved = movedSections[useLocation().hash];
+  if (moved) return <Navigate to={moved} replace />;
 
   return (
-    <div id="top" className="min-h-screen bg-background" dir="rtl">
+    <div id="top" className="ti-theme ti-theme--fa fa-home" dir="rtl">
       <Navbar />
-      <main className="[&_section[id]]:scroll-mt-28">
-        <PersianFirstView />
-        <InterviewsSection />
-        <MentorsSection />
+      <main>
+        <FilmHero />
+        <TopicPicker />
+        <Stories />
+        <NextLive />
         <TestimonialsSection />
-        <PersianImpact />
-        <CommunitySection />
-        <GithubSection/>
-        <ResourcesSection />
-        <LiveEventsSection />
-        <FeedbackSection />
-        <DonationSection />
+        <JoinBand />
       </main>
       <Footer />
     </div>

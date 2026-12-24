@@ -1,0 +1,56 @@
+import { useRef, useState } from "react";
+import { Play } from "lucide-react";
+import { hero } from "./content";
+import { JoinButton } from "./JoinButton";
+
+export function FilmHero() {
+  const filmRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  function play() {
+    setStarted(true);
+    // The play button disappears, so the keyboard position moves to the film.
+    filmRef.current?.focus();
+    // If the browser refuses, its own controls are now visible to try again.
+    filmRef.current?.play().catch(() => undefined);
+  }
+
+  return (
+    <section className="fa-hero ti-surface--inverse">
+      <div className="fa-hero__inner ti-shell--wide">
+        <div className="fa-hero__copy">
+          <h1>{hero.title}</h1>
+          <p className="fa-hero__lead">{hero.lead}</p>
+        </div>
+
+        <div className="fa-hero__film">
+          <video
+            ref={filmRef}
+            src="/home/film.mp4"
+            poster="/home/film-poster.jpg"
+            preload="none"
+            playsInline
+            controls={started}
+            tabIndex={started ? 0 : -1}
+            aria-label={hero.film}
+          >
+            <track kind="captions" src="/home/film.fa.vtt" srcLang="fa" label="فارسی" />
+          </video>
+          {started ? null : (
+            <button type="button" onClick={play}>
+              <span className="fa-hero__play">
+                <Play aria-hidden="true" />
+              </span>
+              {hero.play}
+            </button>
+          )}
+        </div>
+
+        <div className="fa-hero__action">
+          <JoinButton />
+          <small>{hero.note}</small>
+        </div>
+      </div>
+    </section>
+  );
+}
