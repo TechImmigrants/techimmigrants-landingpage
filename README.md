@@ -75,6 +75,7 @@ npx wrangler pages dev
 ## Sign-up page
 
 - `/fa/join` and `/join`: sign up for the newsletter, events and opportunities, in Persian and English
+- `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
 Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected and aren't confirmed.

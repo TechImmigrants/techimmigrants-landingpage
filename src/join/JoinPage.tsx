@@ -22,6 +22,7 @@ export default function JoinPage({ locale }: { locale: JoinLocale }) {
             <div className="ti-join__intro">
               <h1>{t.title}</h1>
               <p className="ti-lead">{t.lead}</p>
+              {t.gift ? <p>{t.gift.promise}</p> : null}
             </div>
             <JoinForm locale={locale} onJoined={(confirm) => setJoined(confirm ? "confirm" : "done")} />
             <p className="ti-join__survey">
@@ -35,7 +36,7 @@ export default function JoinPage({ locale }: { locale: JoinLocale }) {
 }
 
 function JoinThanks({ locale, confirm }: { locale: JoinLocale; confirm: boolean }) {
-  const t = joinContent[locale].thanks;
+  const { gift, thanks: t } = joinContent[locale];
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -50,7 +51,12 @@ function JoinThanks({ locale, confirm }: { locale: JoinLocale; confirm: boolean 
       </h1>
       <p className="ti-lead">{confirm ? t.confirmBody : t.body}</p>
       <div className="ti-survey__share">
-        <ActionButton href={siteLinks.telegram} platform="telegram">
+        {gift ? <ActionButton href={gift.href}>{gift.link}</ActionButton> : null}
+        <ActionButton
+          href={siteLinks.telegram}
+          platform="telegram"
+          variant={gift ? "quiet" : "primary"}
+        >
           {t.telegram}
         </ActionButton>
       </div>
