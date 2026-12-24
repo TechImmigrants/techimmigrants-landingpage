@@ -3,6 +3,7 @@ import { CommunityFooter } from "@/components/community-footer/CommunityFooter";
 import { Navbar } from "@/components/landing/Navbar";
 import { SiteHeader } from "@/english/components/SiteHeader";
 import { homeNavigation } from "@/english/content/navigation";
+import { siteLinks } from "@/english/content/site";
 import { cx } from "@/english/lib/cx";
 import "@/english/styles/index.css";
 
@@ -37,7 +38,7 @@ export function MemberPage({ locale, paths, title, children }: MemberPageProps) 
         <Navbar englishHref={paths.en} />
       ) : (
         <SiteHeader
-          brand={{ href: "/", label: "Tech Immigrants homepage" }}
+          brand={{ href: siteLinks.english, label: "Tech Immigrants homepage" }}
           language={{
             direction: "rtl",
             hint: "Persian",

@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import EnglishHomePage from "./EnglishHomePage";
 import EnglishNotFound from "./EnglishNotFound";
+import { siteLinks } from "./content/site";
 import "./styles/index.css";
 
 const JoinPage = lazy(() => import("@/join/JoinPage"));
@@ -11,7 +12,9 @@ const AudiencePage = lazy(() => import("@/member-survey/AudiencePage"));
 export default function EnglishRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<EnglishHomePage />} />
+      <Route path="/en" element={<EnglishHomePage />} />
+      {/* Only seen with `npm run dev`: the live site sends "/" to the Persian homepage. */}
+      <Route path="/" element={<Navigate to={siteLinks.english} replace />} />
       <Route
         path="/en/join"
         element={

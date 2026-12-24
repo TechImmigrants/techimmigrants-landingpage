@@ -1,6 +1,7 @@
-import { communityDescription, persianSiteUrl, socialProfiles } from "./communityData";
+import { communityDescription, englishSiteUrl, persianSiteUrl, socialProfiles } from "./communityData";
 
 export const siteLinks = {
+  english: englishSiteUrl,
   persian: persianSiteUrl,
   telegram: socialProfiles.telegram.url,
   youtube: socialProfiles.youtube.url,

@@ -7,16 +7,18 @@
 // not a concrete static asset, ensuring direct navigation and browser
 // refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
 //
-// It also sends the short address `/join` to the Persian sign-up page. The
-// English page has its own address, so the language switch never loops back.
+// It also sends the two addresses we share, `/` and `/join`, to their Persian
+// pages. The English pages have addresses of their own under `/en/`, so the
+// language switch never loops back.
 //
 // Behaviour:
-//   - `/join`                      → redirect to `/fa/join`.
+//   - `/` and `/join`              → redirect to `/fa/` and `/fa/join`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
-//   - Everything else              → pass through so the English root
+//   - Everything else              → pass through so the English
 //                                    entry and its static assets are served.
 
+import { persianSiteUrl } from "../src/content/communityData.ts";
 import { joinPath, joinShortPath } from "../src/join/content.ts";
 
 interface Env {
@@ -25,6 +27,12 @@ interface Env {
 
 const STATIC_ASSET = /\.[a-zA-Z0-9]+$/;
 
+const PERSIAN_PAGES: Record<string, string> = {
+  "/": persianSiteUrl,
+  [joinShortPath]: joinPath.fa,
+  [`${joinShortPath}/`]: joinPath.fa,
+};
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
 
@@ -32,11 +40,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return context.next();
   }
 
-  if (url.pathname === joinShortPath || url.pathname === `${joinShortPath}/`) {
+  const persianPage = PERSIAN_PAGES[url.pathname];
+  if (persianPage) {
     // Temporary, so browsers don't remember it if the address changes later.
     return new Response(null, {
       status: 302,
-      headers: { Location: joinPath.fa + url.search },
+      headers: { Location: persianPage + url.search },
     });
   }
 

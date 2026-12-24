@@ -63,7 +63,7 @@ export default function AudiencePage() {
   return (
     <div className="ti" id="top">
       <SiteHeader
-        brand={{ href: "/", label: "Tech Immigrants homepage" }}
+        brand={{ href: siteLinks.english, label: "Tech Immigrants homepage" }}
         navigation={homeNavigation}
       />
       <main className="ti-shell ti-audience">

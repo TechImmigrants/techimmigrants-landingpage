@@ -2,7 +2,7 @@
 
 Website for the [Tech Immigrants](https://techimmigrants.com) community — a volunteer-driven community sharing real immigration and tech career experiences from Iranians working in the tech industry worldwide.
 
-The English institutional homepage is served at `/`. The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`.
+The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`. The English homepage is served at `/en/`. `techimmigrants.com` itself redirects to `/fa/`, because most members read Persian.
 
 ## Tech Stack
 
@@ -32,7 +32,7 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/` and `/join` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
 
 Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
 
@@ -75,7 +75,7 @@ npx wrangler pages dev
 ## Sign-up page
 
 - `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
-- `/join`: the short address to share. It redirects to `/fa/join` (`functions/_middleware.ts`), so it works on the live site and with `wrangler pages dev`, but not with `npm run dev`.
+- `/join`: the short address to share. It redirects to `/fa/join`.
 - `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
 - `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
