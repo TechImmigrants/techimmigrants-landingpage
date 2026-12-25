@@ -26,7 +26,7 @@ npm run dev
 Blog posts and interviews are files in this repository, built into the site. Publishing a change means committing it and deploying.
 
 - **Blog posts:** add a numbered Markdown file to `blog/`, and its address to `src/routing/pages.ts`. Posts are listed on `/fa/resources`. See [blog/README.md](blog/README.md) for the format.
-- **Videos of lives:** add an entry at the top of `src/data/interviews.json`, which is ordered newest first. `role` is one of the roles in `src/data/videos.ts`; use `null` for `role` or `country` when it is not known. The lives page takes the titles people search for from this file.
+- **Videos of lives:** add an entry at the top of `src/data/interviews.json`, which is ordered newest first. `role` is `Student` or one of the names in `jobFields` in `src/routing/redirects.ts`; use `null` for `role` or `country` when it is not known. The lives page takes the titles people search for from this file.
 
 `npm test` checks the format of both.
 
