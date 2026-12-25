@@ -12,7 +12,7 @@ Practical tips on interviews, resumes, job market, and immigration — from real
 
 | # | عنوان / Title | تگ‌ها / Tags | تاریخ / Date |
 |---|---------------|-------------|-------------|
-| 1 | [۹ جوابی که ریکروترهای گوگل انتظار دارند بشنوند](001-interview-answers-recruiters-expect.md) | مصاحبه, رزومه, بازار کار, راهنما | 2026-05-15 |
+| 1 | [۹ جوابی که ریکروترهای گوگل انتظار دارن بشنون](001-interview-answers-recruiters-expect.md) | مصاحبه, رزومه, بازار کار, راهنما | 2026-05-15 |
 
 ---
 
