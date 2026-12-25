@@ -427,18 +427,71 @@
   font-weight: 600;
 }
 
-.fa-lives__invitation {
-  margin-top: 1.5rem;
-}
-
-:is(.fa-lives__empty, .fa-lives__invitation) a {
+.fa-lives__empty a {
   display: inline-block;
   padding-block: 0.5rem;
 }
 
 .fa-lives__note {
-  margin-top: 0.5rem;
+  margin-top: 1.5rem;
   font-size: 0.9375rem;
+}
+
+/* Film of all guests, with the invitation to be the next one */
+
+.fa-lives-film {
+  display: grid;
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  margin-block: 1.5rem;
+  background: var(--surface-accent-soft);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.fa-lives-film__copy p {
+  margin-block: 0.75rem 1.5rem;
+}
+
+.fa-lives-film__video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 16 / 9;
+  background: var(--navy-900);
+}
+
+.fa-lives-film__video.is-tall {
+  width: 100%;
+  max-width: 16rem;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.fa-lives-film__video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fa-lives-film__video button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  border: 0;
+  background: linear-gradient(transparent 45%, rgb(var(--shade-rgb) / 0.88));
+  color: var(--neutral-0);
+  font-weight: 600;
+  gap: 0.75rem;
+  line-height: 3.5rem;
+  text-align: start;
+}
+
+.fa-lives-film__video button:focus-visible {
+  outline-offset: -4px;
 }
 
 @media (max-width: 960px) {
@@ -448,6 +501,10 @@
 }
 
 @media (max-width: 760px) {
+  .fa-lives-film {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .fa-map {
     height: 530px;
     margin-inline: calc(var(--shell-gutter) * -1);

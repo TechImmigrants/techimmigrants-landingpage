@@ -242,7 +242,7 @@ test("the page exists in both languages and people can find it", () => {
   assert.match(projectFile("src/english/EnglishRoutes.tsx"), /path="\/en\/guest"[^]*?<GuestPage locale="en"/);
   // Persian routes and links are relative to the /fa base path.
   assert.match(projectFile("src/PersianRoutes.tsx"), /path="\/guest"[^]*?<GuestPage locale="fa"/);
-  for (const page of ["src/lives/LivesPage.tsx", "src/components/landing/CommunitySection.tsx"]) {
+  for (const page of ["src/lives/LivesFilm.tsx", "src/components/landing/CommunitySection.tsx"]) {
     assert.match(projectFile(page), /<Link [^>]*to="\/guest"/, page);
   }
 });

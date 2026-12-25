@@ -64,6 +64,8 @@ The next live comes from `src/data/youtube-events.json` and stays until two hour
 
 `/fa/lives` shows everyone who joined a live on a map and in a list, with a link to their video. `/lives` is the short address to share, and `?country=NL` opens one country. People can also search the titles of the videos. `src/lives/guests.json` holds the people.
 
+The film between the map and the list is in `public/lives-film`: a wide file for computers, a tall one for phones, a picture for each and the captions. The film says the guest and country counts out loud, so make a new one when the totals have moved on.
+
 After a live, add its title to `src/data/interviews.json`, each guest to `src/lives/guests.json`, and their photo to `public/lives` as a 128×128 WebP named after the `id`. Then update the totals in `src/lives/content.ts`; `npm test` says when they are off. A country that has no guests yet also needs a name in `src/lives/guests.ts` and a shape in `src/lives/world.json`.
 
 ## Partners
