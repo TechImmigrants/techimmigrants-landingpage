@@ -431,7 +431,7 @@
   margin-top: 1.5rem;
 }
 
-.fa-lives__invitation a {
+:is(.fa-lives__empty, .fa-lives__invitation) a {
   display: inline-block;
   padding-block: 0.5rem;
 }

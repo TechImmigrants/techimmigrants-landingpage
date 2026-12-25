@@ -130,6 +130,14 @@ export default function LivesPage() {
             ) : null}
           </div>
 
+          {people.length === 0 ? (
+            <p className="fa-lives__empty">
+              شاید چیزی که می‌خوای توی منابع باشه.{" "}
+              <Link className="fa-home__link" to="/resources">
+                منابع رو ببین
+              </Link>
+            </p>
+          ) : null}
           <ul className="fa-lives__people">
             {cards.map((guest) => (
               <GuestCard key={guest.id} guest={guest} year={year} text={text} />
