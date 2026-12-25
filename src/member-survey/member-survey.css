@@ -89,12 +89,6 @@
   line-height: 1.35;
 }
 
-.ti-survey__group-head {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.ti-survey__group-head p,
 .ti-survey__send > p {
   color: var(--text-secondary);
   font-size: var(--size-base);
@@ -213,13 +207,6 @@
   color: var(--neutral-500);
 }
 
-.ti-survey__pair {
-  display: grid;
-  align-items: start;
-  gap: var(--space-5);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .ti-consent {
   display: grid;
   align-items: start;
@@ -293,8 +280,12 @@
   color: var(--text-secondary);
 }
 
+.ti-survey__results {
+  grid-column: 1 / -1;
+}
+
 .ti-survey__results,
-.ti-audience__grid {
+.ti-bars-grid {
   display: grid;
   gap: clamp(2rem, 4vw, 3rem);
   margin-top: var(--space-5);
@@ -346,70 +337,8 @@
 }
 
 @media (max-width: 560px) {
-  .ti-survey__pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* 16px stops iOS from zooming the page when a field is focused. */
   .ti-input {
     font-size: 1rem;
   }
-}
-
-/* Partner page */
-
-.ti-audience {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.ti-audience__head {
-  display: grid;
-  max-width: 46rem;
-  justify-items: start;
-  gap: var(--space-4);
-}
-
-.ti-audience__head h1 {
-  font-size: var(--size-3xl);
-}
-
-.ti-audience__reach {
-  display: grid;
-  gap: var(--space-5);
-  margin: 0;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-}
-
-.ti-audience__reach div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.ti-audience__reach dt {
-  color: var(--text-secondary);
-  font-size: var(--size-base);
-}
-
-.ti-audience__reach dd {
-  margin: 0;
-  font-size: var(--size-xl);
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
-.ti-audience section > h2 {
-  margin-bottom: var(--space-3);
-  font-size: var(--size-xl);
-}
-
-.ti-audience__reach + .ti-audience__note {
-  margin-top: var(--space-5);
-}
-
-.ti-audience__note {
-  max-width: 44rem;
-  color: var(--text-secondary);
-  font-size: var(--size-base);
 }

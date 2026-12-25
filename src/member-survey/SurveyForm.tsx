@@ -1,11 +1,11 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { sendFailure, type SendFailure } from "@/lib/sendForm";
 import { sendAnswers } from "./api";
 import { surveyContent, type SurveyLocale } from "./content";
 import { CountryOptions } from "./CountryOptions";
 import {
   COUNTRY_UNDISCLOSED,
   MAX_HELP,
-  isEmail,
   multiChoice,
   requiredFields,
   singleChoice,
@@ -28,16 +28,12 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   const [country, setCountry] = useState("");
   const [single, setSingle] = useState<Partial<Record<SingleField, string>>>({});
   const [multi, setMulti] = useState<Record<MultiField, string[]>>({
-    gear: [],
     help: [],
     channels: [],
   });
-  const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
-  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const [sending, setSending] = useState(false);
 
   const clearError = (field: string) =>
@@ -49,10 +45,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
       if (selected.includes(id)) {
         return { ...current, [field]: selected.filter((item) => item !== id) };
       }
-      if (field === "gear") {
-        const kept = id === "none" ? [] : selected.filter((item) => item !== "none");
-        return { ...current, gear: [...kept, id] };
-      }
       return { ...current, [field]: [...selected, id] };
     });
   }
@@ -63,17 +55,13 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
     for (const field of requiredFields) {
       if (field !== "country" && !single[field]) found[field] = t.errors.choose;
     }
-    if (email.trim()) {
-      if (!isEmail(email.trim())) found.email = t.errors.email;
-      else if (!consent) found.consent = t.errors.consent;
-    }
     return found;
   }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (sending) return;
-    setFailed(false);
+    setFailure(null);
 
     const found = validate();
     setErrors(found);
@@ -91,11 +79,12 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         ...single,
         ...multi,
         website,
-        ...(email.trim() ? { email: email.trim(), city, consent } : {}),
       });
       onSent();
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      // A browser may have filled this in, and the server refuses that.
+      setWebsite("");
+      setFailure(sendFailure(error));
       setSending(false);
     }
   }
@@ -191,80 +180,12 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         {choices("role")}
         {choices("experience")}
         {choices("workplace")}
-        {choices("equipment")}
-        {choices("gear")}
       </section>
 
       <section className="ti-survey__group">
         <h2>{t.sections.community}</h2>
         {choices("help")}
         {choices("channels")}
-      </section>
-
-      <section className="ti-survey__group">
-        <div className="ti-survey__group-head">
-          <h2>{t.contact.title}</h2>
-          <p>{t.contact.body}</p>
-        </div>
-        <div className="ti-survey__pair">
-          <div className="ti-field">
-            <label className="ti-field__label" htmlFor={`${uid}-email`}>
-              {t.contact.email}
-              <small>{t.optional}</small>
-            </label>
-            <input
-              className="ti-input"
-              id={`${uid}-email`}
-              name="email"
-              type="email"
-              dir="ltr"
-              autoComplete="email"
-              maxLength={254}
-              value={email}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={describe("email")}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                clearError("email");
-                clearError("consent");
-              }}
-            />
-            {errorText("email")}
-          </div>
-          <div className="ti-field">
-            <label className="ti-field__label" htmlFor={`${uid}-city`}>
-              {t.contact.city}
-              <small>{t.optional}</small>
-            </label>
-            <input
-              className="ti-input"
-              id={`${uid}-city`}
-              name="city"
-              autoComplete="address-level2"
-              maxLength={80}
-              value={city}
-              disabled={!email.trim()}
-              onChange={(event) => setCity(event.target.value)}
-            />
-          </div>
-        </div>
-        <div className="ti-field">
-          <label className="ti-consent">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={consent}
-              aria-invalid={Boolean(errors.consent)}
-              aria-describedby={describe("consent")}
-              onChange={(event) => {
-                setConsent(event.target.checked);
-                clearError("consent");
-              }}
-            />
-            <span>{t.contact.consent}</span>
-          </label>
-          {errorText("consent")}
-        </div>
       </section>
 
       <div className="ti-survey__trap" aria-hidden="true">
@@ -280,7 +201,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
       <div className="ti-survey__send">
         <p>{t.privacy}</p>
         <div role="alert">
-          {failed ? <p className="ti-field__error">{t.errors.failed}</p> : null}
+          {failure ? <p className="ti-field__error">{t.errors[failure]}</p> : null}
           {Object.values(errors).some(Boolean) ? (
             <p className="ti-field__error">{t.errors.summary}</p>
           ) : null}

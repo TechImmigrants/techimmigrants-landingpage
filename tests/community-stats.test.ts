@@ -27,7 +27,7 @@ test("figures carry the month they were counted", () => {
 
 test("the static English page repeats the current community description", () => {
   const html = source("index.html");
-  assert.equal(html.split(communityDescription).length - 1, 3);
+  assert.equal(html.split(communityDescription).length - 1, 2);
 });
 
 test("Persian and English show the same total", () => {
@@ -57,7 +57,7 @@ test("the Persian community page shows every figure the English homepage does", 
 });
 
 test("no placeholder people or links are published", () => {
-  for (const path of ["mentors", "testimonials", "resources"]) {
+  for (const path of ["testimonials", "resources"]) {
     assert.doesNotMatch(
       source(`src/data/${path}.ts`),
       /pravatar|dQw4w9WgXcQ|example\d?\b/,

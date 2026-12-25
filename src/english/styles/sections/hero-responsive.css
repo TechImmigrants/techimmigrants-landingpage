@@ -91,7 +91,7 @@
 
   .ti-hero__trust {
     gap: 0.3rem 0.7rem;
-    font-size: 0.58rem;
+    font-size: var(--size-2xs);
   }
 
   .ti-hero__trust li {

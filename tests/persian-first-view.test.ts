@@ -19,10 +19,10 @@ test("the Persian homepage opens with the film and ends with the invitation to j
   assert.deepEqual(order, [
     "Navbar",
     "FilmHero",
+    "NextLive",
     "TopicPicker",
     "Stories",
     "LivesTeaser",
-    "NextLive",
     "TestimonialsSection",
     "JoinBand",
     "Footer",
@@ -36,13 +36,10 @@ test("every section that left the Persian homepage has a page and a working old 
   const navigation = source("src/components/landing/persianInstitutionalContent.ts");
   const community = source("src/pages/Community.tsx");
 
-  for (const page of ["resources", "projects", "community"]) {
+  for (const page of ["lives", "resources", "community", "guest"]) {
     assert.match(routes, new RegExp(`path="/${page}"`));
     assert.match(navigation, new RegExp(`href: "/fa/${page}"`));
   }
-  // The menu has the lives page, which shows the same videos. The homepage links to this one.
-  assert.match(routes, /path="\/interviews"/);
-  assert.match(source("src/persian-home/TopicPicker.tsx"), /href="\/fa\/interviews"/);
   assert.doesNotMatch(navigation, /\/fa\/#/);
   for (const anchor of ["interviews", "resources", "community", "reach", "feedback", "donation"]) {
     assert.match(index, new RegExp(`"#${anchor}": "/`));
@@ -56,15 +53,15 @@ test("every picture and film the Persian homepage names is in the site", () => {
   const files = [
     ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
     ...testimonials.map((person) => person.avatar),
-    "/home/intro.mp4",
+    "/home/intro-v9.mp4",
     "/home/intro-poster.jpg",
-    "/home/intro.fa.vtt",
+    "/home/intro-v9.fa.vtt",
     "/og-image-fa.jpg",
   ];
   for (const file of files) assert.ok(existsSync(projectFile(`public${file}`)), file);
 
   // Cloudflare Pages refuses files over 25 MB.
-  assert.ok(statSync(projectFile("public/home/intro.mp4")).size < 10_000_000);
+  assert.ok(statSync(projectFile("public/home/intro-v9.mp4")).size < 10_000_000);
 });
 
 test("the interview and country counts on the Persian homepage are true", () => {

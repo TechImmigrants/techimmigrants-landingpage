@@ -29,6 +29,23 @@
   margin-top: var(--shell-top);
 }
 
+/* These pages already leave that space above the header. */
+.ti .ti-header--standalone {
+  margin-top: 0;
+}
+
+.ti-header__join {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1040px) {
+  .ti-header .ti-header__join {
+    display: none;
+  }
+}
+
 @supports (animation-timeline: scroll()) {
   .ti-header {
     animation: ti-header-lift linear both;

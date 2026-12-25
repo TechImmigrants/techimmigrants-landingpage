@@ -85,7 +85,7 @@
   border-radius: var(--radius-pill);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: var(--size-2xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

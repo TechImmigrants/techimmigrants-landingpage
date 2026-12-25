@@ -1,11 +1,19 @@
 .ti-button--primary {
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
   box-shadow: var(--elevation-accent), inset 0 1px 0 rgb(var(--light-rgb) / 0.24);
   color: var(--neutral-0);
 }
 
 .ti-button--primary:hover {
   box-shadow: 0 17px 34px rgb(var(--accent-rgb) / 0.32);
+}
+
+/* Only for joining, so that one colour always means the same thing. */
+.ti-button--join,
+.ti-surface--inverse .ti-button--join {
+  justify-content: center;
+  background: var(--amber-400);
+  color: var(--navy-900);
 }
 
 .ti-button--solid {

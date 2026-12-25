@@ -29,16 +29,18 @@
   text-underline-offset: 0.3em;
 }
 
-.fa-home__join {
-  min-height: 3.4rem;
-  justify-content: center;
-  padding-inline: 2rem;
-  background: var(--amber-400);
-  font-size: 1.125rem;
+.fa-stories .fa-home__link,
+.fa-lives-teaser + .fa-home__link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
-.fa-home .fa-home__join {
-  color: var(--navy-900);
+.fa-home__join,
+.fa-live__button {
+  min-height: 3.4rem;
+  padding-inline: 2rem;
+  font-size: 1.125rem;
 }
 
 /* Headline, film and join button */
@@ -296,6 +298,13 @@
   -webkit-line-clamp: 4;
 }
 
+/* White, because gold is for joining. */
+.fa-live .fa-live__button {
+  justify-content: center;
+  background: var(--neutral-0);
+  color: var(--navy-900);
+}
+
 /* Members */
 
 .fa-members {
@@ -367,7 +376,8 @@
     margin-top: 1.1rem;
   }
 
-  .fa-home__join {
+  .fa-home__join,
+  .fa-live__button {
     display: flex;
     width: 100%;
   }

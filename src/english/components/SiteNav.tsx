@@ -1,4 +1,4 @@
-import { pageNavigation, type NavItem } from "../content/navigation";
+import { currentPage, pageNavigation, type NavItem } from "../content/navigation";
 
 interface SiteNavProps {
   ariaLabel?: string;
@@ -9,7 +9,11 @@ export function SiteNav({ ariaLabel = "Page sections", items = pageNavigation }:
   return (
     <nav className="ti-nav" aria-label={ariaLabel}>
       {items.map((item) => (
-        <a key={item.href} href={item.href}>
+        <a
+          key={item.href}
+          href={item.href}
+          aria-current={currentPage(item, window.location.pathname)}
+        >
           {item.label}
         </a>
       ))}

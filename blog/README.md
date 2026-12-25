@@ -4,7 +4,7 @@
 
 Practical tips on interviews, resumes, job market, and immigration — from real community experience.
 
-**Read online:** [techimmigrants.com/fa/blog](https://techimmigrants.com/fa/blog)
+**Read online:** [techimmigrants.com/fa/resources](https://techimmigrants.com/fa/resources)
 
 ---
 
@@ -12,7 +12,7 @@ Practical tips on interviews, resumes, job market, and immigration — from real
 
 | # | عنوان / Title | تگ‌ها / Tags | تاریخ / Date |
 |---|---------------|-------------|-------------|
-| 1 | [۹ جوابی که ریکروترهای گوگل انتظار دارند بشنوند](001-interview-answers-recruiters-expect.md) | مصاحبه, رزومه, بازار کار, راهنما | 2026-05-15 |
+| 1 | [۹ جوابی که ریکروترهای گوگل انتظار دارن بشنون](001-interview-answers-recruiters-expect.md) | مصاحبه, رزومه, بازار کار, راهنما | 2026-05-15 |
 
 ---
 
@@ -32,4 +32,4 @@ published_at: 2026-05-15
 ---
 ```
 
-Posts added here will also be published on the [website](https://techimmigrants.com/fa/blog).
+Posts added here are also published on the [website](https://techimmigrants.com/fa/resources). Add the address of a new post to `src/routing/pages.ts` too.

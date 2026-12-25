@@ -13,7 +13,9 @@ export function NextLive() {
   const weekday = tehranTime({ weekday: "long" }, start);
   const day = tehranTime({ day: "numeric", month: "long" }, start);
   const time = tehranTime({ hour: "2-digit", minute: "2-digit" }, start);
-  const href = event.registrationUrl ?? event.youtubeUrl;
+  const started = start.getTime() <= Date.now();
+  const registrationUrl = started ? undefined : event.registrationUrl;
+  const href = registrationUrl ?? event.youtubeUrl;
 
   return (
     <section className="fa-live ti-surface--inverse" id="lives" aria-labelledby="live-title">
@@ -23,12 +25,12 @@ export function NextLive() {
         ) : null}
         <div>
           <time dateTime={event.scheduledStart}>
-            {weekday} {day}، ساعت {time} به وقت ایران
+            {weekday} {day}، ساعت {time} به وقت ایران{started ? " شروع شد" : ""}
           </time>
           <h2 id="live-title">{event.title}</h2>
           <p>{event.description}</p>
-          <a className="ti-button fa-home__join" href={href} {...externalLinkProps(href)}>
-            {event.registrationUrl ? "توی لایو ثبت‌نام کن" : "لایو رو توی یوتیوب ببین"}
+          <a className="ti-button fa-live__button" href={href} {...externalLinkProps(href)}>
+            {registrationUrl ? "توی لایو ثبت‌نام کن" : "توی یوتیوب ببین"}
           </a>
         </div>
       </div>

@@ -1,26 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { ActionButton } from "@/english/components/ActionButton";
-import { fetchResults } from "./api";
+import { joinPath } from "@/join/content";
 import { surveyContent, surveyPath, type SurveyLocale } from "./content";
-import { countryName } from "./countries";
-import { ResultBars } from "./ResultBars";
-import type { SurveyResults } from "./results";
+import type { SurveyResults as Results } from "./results";
+import { SurveyResults } from "./SurveyResults";
 
-export function SurveyThanks({ locale }: { locale: SurveyLocale }) {
+export function SurveyThanks({ locale, results }: { locale: SurveyLocale; results: Results | null }) {
   const t = surveyContent[locale];
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [results, setResults] = useState<SurveyResults | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     headingRef.current?.focus();
     window.scrollTo({ top: 0 });
-    fetchResults().then(setResults).catch(() => setResults(null));
   }, []);
 
   const link = `${window.location.origin}${surveyPath[locale]}`;
   const telegram = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(t.thanks.shareText)}`;
-  const { country, role } = results?.breakdowns ?? {};
 
   return (
     <div className="ti-survey__thanks">
@@ -29,7 +25,10 @@ export function SurveyThanks({ locale }: { locale: SurveyLocale }) {
       </h1>
       <p className="ti-lead">{t.thanks.body}</p>
       <div className="ti-survey__share">
-        <ActionButton href={telegram} platform="telegram">
+        <a className="ti-button ti-button--join" href={joinPath[locale]}>
+          {t.thanks.join}
+        </a>
+        <ActionButton href={telegram} platform="telegram" variant="quiet">
           {t.thanks.share}
         </ActionButton>
         <button
@@ -46,28 +45,8 @@ export function SurveyThanks({ locale }: { locale: SurveyLocale }) {
         </button>
       </div>
 
-      {country || role ? (
-        <div className="ti-survey__results">
-          {country ? (
-            <ResultBars
-              title={t.thanks.countries}
-              breakdown={country}
-              label={(id) => countryName(id, locale, t.questions.country.undisclosed)}
-              locale={locale}
-            />
-          ) : null}
-          {role ? (
-            <ResultBars
-              title={t.thanks.roles}
-              breakdown={role}
-              label={(id) => t.questions.role.options[id] ?? id}
-              locale={locale}
-            />
-          ) : null}
-        </div>
-      ) : results && !results.ready ? (
-        <p className="ti-survey__pending">{t.thanks.pending}</p>
-      ) : null}
+      <SurveyResults locale={locale} results={results} />
+      {results && !results.ready ? <p className="ti-survey__pending">{t.thanks.pending}</p> : null}
     </div>
   );
 }

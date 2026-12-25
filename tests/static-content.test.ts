@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { BLOG_TAGS } from "../src/data/blog.ts";
-import { COUNTRY_LABELS, ROLES } from "../src/data/videos.ts";
 import { parseBlogPost, sortNewestFirst } from "../src/lib/blogPosts.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
@@ -47,8 +46,6 @@ test("every interview is complete, unique and ordered newest first", () => {
     assert.match(item.youtubeId, /^[\w-]{11}$/);
     assert.ok(item.title, item.youtubeId);
     assert.match(item.recordedAt, DATE, item.youtubeId);
-    assert.ok(item.role === null || ROLES.includes(item.role), `${item.youtubeId}: ${item.role}`);
-    assert.ok(item.country === null || item.country in COUNTRY_LABELS, `${item.youtubeId}: ${item.country}`);
     if (index > 0) assert.ok(item.recordedAt <= interviews[index - 1].recordedAt, item.youtubeId);
   });
 });

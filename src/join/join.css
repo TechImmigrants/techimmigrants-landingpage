@@ -78,7 +78,7 @@
 }
 
 @media (max-width: 560px) {
-  .ti-join button.ti-button--primary {
+  .ti-join button.ti-button {
     width: 100%;
     justify-content: center;
   }

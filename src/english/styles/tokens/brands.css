@@ -49,7 +49,6 @@
   --brand: var(--brand-github);
 }
 
-:is(.ti, .ti-theme) [data-channel="public"],
-:is(.ti, .ti-theme) [data-channel="workshops"] {
+:is(.ti, .ti-theme) [data-channel="public"] {
   --brand: var(--accent-rgb);
 }

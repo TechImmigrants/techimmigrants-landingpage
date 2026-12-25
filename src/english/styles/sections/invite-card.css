@@ -16,12 +16,12 @@
 
 .ti-invite--primary {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
   box-shadow: var(--elevation-accent);
 }
 
 .ti-invite--primary:hover {
-  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
 }
 
 .ti-invite__hit {
@@ -60,7 +60,7 @@
 .ti-invite__copy small {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: var(--size-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }

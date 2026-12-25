@@ -5,7 +5,6 @@ import {
   persianCommunityTagline,
   statsCountedOn,
 } from "@/content/communityData";
-import { mentors } from "@/data/mentors";
 import type { ImpactContent } from "@/english/content/metrics";
 import type { NavItem } from "@/english/content/navigation";
 
@@ -22,20 +21,18 @@ export const persianInstitutionalBrand = {
 
 export const persianInstitutionalNavigation: readonly NavItem[] = [
   { label: "لایوها", href: "/fa/lives" },
-  ...(mentors.length > 0 ? [{ label: "منتورها", href: "/fa/mentors" }] : []),
-  { label: "بلاگ", href: "/fa/blog" },
-  { label: "منابع", href: "/fa/resources" },
-  { label: "پروژه‌ها", href: "/fa/projects" },
+  { label: "منابع", href: "/fa/resources", covers: "/fa/blog/" },
   { label: "جامعه", href: "/fa/community" },
   { label: "مهمون لایو شو", href: "/fa/guest" },
-  { label: "عضو شو", href: "/fa/join" },
 ];
+
+export const persianInstitutionalJoin: NavItem = { label: "عضو شو", href: "/fa/join" };
 
 export const persianImpactContent: ImpactContent = {
   heading: {
     eyebrow: "آمار جامعه",
     title: `${persianYears}، ${persianChannelCount}، یک جامعه.`,
-    lead: "تعداد دنبال‌کننده‌ها، مشترک‌ها و بازدیدها عمومیه. هر کانال رو باز کنید و خودتون ببینید.",
+    lead: "تعداد دنبال‌کننده‌ها، مشترک‌ها و بازدیدها عمومیه. هر کانال رو باز کن و خودت ببین.",
     topline: ["اعتماد در گذر زمان", "دسترسی همراه با عمق", "ساخته‌شده به دست اعضا"],
   },
   stats: [
@@ -95,7 +92,7 @@ export const persianImpactContent: ImpactContent = {
     },
   ],
   note: (month) =>
-    `آمار دنبال‌کننده‌ها، مشترک‌ها و بازدیدها: ${month}. همه عددها تقریبی هستن و کسی که چند کانال رو دنبال می‌کنه، برای هر کدوم یک بار شمرده شده.`,
+    `آمار دنبال‌کننده‌ها، مشترک‌ها و بازدیدها: ${month}. همه‌ی عددها تقریبی هستن و کسی که چند کانال رو دنبال می‌کنه، برای هر کدوم یک بار شمرده شده.`,
 };
 
 export const persianStatsMonth = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {

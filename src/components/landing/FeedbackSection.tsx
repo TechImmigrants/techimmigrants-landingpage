@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { sendFailure } from "@/lib/sendForm";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
 import { sendFeedback } from "@/feedback/api";
+import { feedbackErrors } from "@/feedback/content";
 import { MAX_MESSAGE, type ReferralId } from "@/feedback/schema";
+
+const persianNumber = new Intl.NumberFormat("fa-IR");
 
 const referralOptions: { value: ReferralId; label: string }[] = [
   { value: "youtube", label: "یوتیوب" },
@@ -24,6 +26,7 @@ export function FeedbackSection() {
   const [referral, setReferral] = useState<ReferralId | "">("");
   const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,16 +40,17 @@ export function FeedbackSection() {
     }
 
     setError("");
+    setSent(false);
     setIsSubmitting(true);
     try {
       await sendFeedback({ rating: rating || null, message, referral: referral || null, website });
-      toast.success("ممنون از بازخوردت! نظرت برای ما خیلی ارزشمنده.");
+      setSent(true);
       setRating(0);
       setFeedback("");
       setReferral("");
     } catch (cause) {
       console.error(cause);
-      setError("پیامت ذخیره نشد. متنت همین‌جا مونده؛ لطفاً چند لحظه دیگه دوباره امتحان کن.");
+      setError(feedbackErrors[sendFailure(cause)]);
     } finally {
       // Cleared either way, so a browser that autofilled it doesn't block a retry.
       setWebsite("");
@@ -60,7 +64,7 @@ export function FeedbackSection() {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              کمک کن این وبسایت بهتر بشه
+              کمک کن این وب‌سایت بهتر بشه
             </h2>
             <p className="text-muted-foreground">
               چی خوب بود؟ چی می‌تونه بهتر بشه؟
@@ -72,10 +76,10 @@ export function FeedbackSection() {
             className="bg-card rounded-xl p-6 border border-border space-y-6"
           >
             {/* Rating */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+            <div role="group" aria-labelledby="feedback-rating">
+              <p id="feedback-rating" className="text-sm font-medium text-foreground mb-2">
                 امتیاز کلی (اختیاری)
-              </label>
+              </p>
               <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -84,14 +88,16 @@ export function FeedbackSection() {
                     onClick={() => setRating(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="p-1 transition-transform hover:scale-110"
+                    className="p-1.5 transition-transform hover:scale-110 motion-reduce:transform-none"
+                    aria-label={`${persianNumber.format(star)} از ${persianNumber.format(5)}`}
+                    aria-pressed={rating === star}
                   >
                     <Star
                       className={cn(
                         "h-8 w-8 transition-colors",
                         (hoverRating || rating) >= star
                           ? "fill-yellow-400 text-yellow-400"
-                          : "text-border"
+                          : "text-muted-foreground/60"
                       )}
                     />
                   </button>
@@ -101,10 +107,14 @@ export function FeedbackSection() {
 
             {/* Feedback Text */}
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+              <label
+                htmlFor="feedback-message"
+                className="block text-sm font-medium text-foreground mb-2"
+              >
                 نظرت چیه؟ چه چیزی رو پیشنهاد می‌کنی؟
               </label>
               <Textarea
+                id="feedback-message"
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
                 placeholder="هر نظر یا پیشنهادی داری اینجا بنویس..."
@@ -117,21 +127,25 @@ export function FeedbackSection() {
 
             {/* Referral Source */}
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+              <label
+                htmlFor="feedback-referral"
+                className="block text-sm font-medium text-foreground mb-2"
+              >
                 از کجا با تک ایمیگرنتس آشنا شدی؟ (اختیاری)
               </label>
-              <Select value={referral} onValueChange={(value) => setReferral(value as ReferralId)}>
-                <SelectTrigger>
-                  <SelectValue placeholder="انتخاب کنید..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {referralOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <select
+                id="feedback-referral"
+                value={referral}
+                onChange={(e) => setReferral(e.target.value as ReferralId | "")}
+                className="h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <option value="">انتخاب کن…</option>
+                {referralOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Honeypot: hidden from people and assistive technology */}
@@ -154,7 +168,11 @@ export function FeedbackSection() {
               </p>
             )}
 
-            <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
+            <p role="status" className="text-sm font-medium text-foreground empty:hidden">
+              {sent ? "ممنون از بازخوردت! نظرت برای ما خیلی ارزشمنده." : ""}
+            </p>
+
+            <Button type="submit" size="lg" className="w-full gap-2" disabled={isSubmitting}>
               <Send className="h-4 w-4" />
               {isSubmitting ? "در حال ارسال..." : "ارسال بازخورد"}
             </Button>

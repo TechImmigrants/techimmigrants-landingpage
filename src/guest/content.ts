@@ -5,7 +5,6 @@ export type GuestLocale = "en" | "fa";
 const persianNumber = new Intl.NumberFormat("fa-IR");
 
 const en = {
-  pageTitle: "Be a guest | Tech Immigrants",
   title: "Be our next live guest",
   lead: `People from more than ${atLeast.countries} countries have shared their story on our lives. If you've moved for a tech job, or you're on your way, yours can help someone too.`,
   facts: [
@@ -38,6 +37,8 @@ const en = {
     link: "Enter an address like linkedin.com/in/yourname",
     topic: "Write a few words about your topic",
     failed: "That didn't work and your request wasn't sent. Please try again in a moment.",
+    unanswered:
+      "We didn't hear back in time, so we can't tell whether we got your request. It's still here, and it's fine to send it again.",
   },
   thanks: {
     title: "We got your request.",
@@ -49,7 +50,6 @@ const en = {
 export type GuestContent = typeof en;
 
 const fa: GuestContent = {
-  pageTitle: "مهمون لایو شو | تک ایمیگرنتس",
   title: "مهمون لایو بعدی ما باش",
   lead: `تا حالا آدم‌هایی از بیش از ${persianNumber.format(atLeast.countries)} کشور توی لایوهای ما داستانشون رو گفتن. اگه با کار توی تکنولوژی مهاجرت کردی یا توی مسیرشی، تجربه‌ی تو هم به درد یکی می‌خوره.`,
   facts: [
@@ -82,6 +82,8 @@ const fa: GuestContent = {
     link: "آدرس رو مثل linkedin.com/in/yourname بنویس",
     topic: "چند کلمه درباره‌ی موضوعت بنویس",
     failed: "نشد و درخواستت فرستاده نشد. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
+    unanswered:
+      "سایت به‌موقع خبر نداد، پس معلوم نیست درخواستت رسیده یا نه. هنوز همین‌جاست و اشکالی نداره دوباره بفرستی.",
   },
   thanks: {
     title: "درخواستت رسید.",
@@ -92,6 +94,4 @@ const fa: GuestContent = {
 
 export const guestContent: Record<GuestLocale, GuestContent> = { en, fa };
 
-/** The short address we share. functions/_middleware.ts sends it to the Persian page. */
-export const guestShortPath = "/guest";
 export const guestPath: Record<GuestLocale, string> = { en: "/en/guest", fa: "/fa/guest" };

@@ -86,7 +86,7 @@ export const closing = {
   lead: "چک‌لیست رزومه رو همین الان بگیر، و خبرنامه، رویدادها و فرصت‌ها رو با ایمیل.",
   facts: [
     `${persianNumber.format(communityYears())} سال کنار هم`,
-    `بیش از ${persianNumber.format(atLeast.interviews)} مصاحبه`,
+    `بیش از ${persianNumber.format(atLeast.interviews)} لایو و وبینار`,
     `تجربه از بیش از ${persianNumber.format(atLeast.countries)} کشور`,
     "کاملاً داوطلبانه",
   ],

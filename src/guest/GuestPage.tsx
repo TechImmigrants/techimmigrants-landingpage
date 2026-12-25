@@ -13,7 +13,7 @@ export default function GuestPage({ locale }: { locale: GuestLocale }) {
   const [sent, setSent] = useState(false);
 
   return (
-    <MemberPage locale={locale} paths={guestPath} title={t.pageTitle}>
+    <MemberPage locale={locale} paths={guestPath}>
       <main className="ti-shell ti-survey ti-join">
         {sent ? (
           <GuestThanks locale={locale} />

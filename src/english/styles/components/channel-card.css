@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-6);
-  grid-column: span 4;
+  grid-column: span 6;
   overflow: hidden;
   padding: var(--space-5);
   border: 1px solid var(--border-subtle);

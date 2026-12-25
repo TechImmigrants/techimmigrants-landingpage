@@ -86,7 +86,14 @@
 .ti-checklist__source ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0 1.25rem;
+}
+
+.ti-checklist__source a {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 .ti-checklist a {

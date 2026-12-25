@@ -3,9 +3,11 @@
 // Needs a D1 binding named FEEDBACK_DB (see README, "Feedback form").
 
 import { parseFeedback } from "../../src/feedback/schema.ts";
+import { overLimit, type GuardEnv } from "../_shared/guard.ts";
 import { readLimited } from "../_shared/readLimited.ts";
+import { visitor } from "../_shared/visitor.ts";
 
-interface Env {
+interface Env extends GuardEnv {
   FEEDBACK_DB?: D1Database;
 }
 
@@ -41,6 +43,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     console.error("feedback not saved: FEEDBACK_DB is not bound");
     return json({ error: "unavailable" }, 503);
   }
+
+  // Counted apart from the other forms, so none uses up another's limit.
+  if (await overLimit(env, "join", `feedback ${visitor(request)}`)) return json({ error: "busy" }, 429);
 
   const { rating, message, referral } = parsed.feedback;
   try {

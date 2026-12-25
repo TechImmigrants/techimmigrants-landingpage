@@ -13,7 +13,7 @@ test("accepts the four required answers on their own", () => {
   assert.equal(result.ok, true);
   if (result.ok) {
     assert.equal(result.contact, null);
-    assert.deepEqual(result.answers.gear, []);
+    assert.deepEqual(result.answers.help, []);
     assert.equal(result.answers.workplace, null);
   }
 });
@@ -27,7 +27,7 @@ test("rejects missing, unknown and malformed answers by field", () => {
   assert.equal(field({ ...valid, country: "ZZ" }), "country");
   assert.equal(field({ ...valid, role: undefined }), "role");
   assert.equal(field({ ...valid, workplace: "moon" }), "workplace");
-  assert.equal(field({ ...valid, gear: "webcam" }), "gear");
+  assert.equal(field({ ...valid, channels: "telegram" }), "channels");
   assert.equal(field({ ...valid, help: ["cv", "jobs", "meetups", "workshops"] }), "help");
   assert.equal(field({ ...valid, email: "nope", consent: true }), "email");
 });
@@ -86,4 +86,16 @@ test("country codes are unique and have a readable name", () => {
   assert.equal(new Set(countryCodes).size, countryCodes.length);
   const names = new Intl.DisplayNames(["en"], { type: "region" });
   for (const code of countryCodes) assert.notEqual(names.of(code), code);
+});
+
+test("a form opened before the equipment questions were removed still saves", () => {
+  const result = parseSubmission({ ...valid, equipment: "self", gear: ["webcam"] });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.deepEqual([("equipment" in result.answers), ("gear" in result.answers)], [false, false]);
+});
+
+test("the survey promises nothing by email, because it doesn't ask for one", () => {
+  for (const text of [surveyContent.en, surveyContent.fa]) {
+    assert.doesNotMatch(JSON.stringify(text), /e-?mail|ایمیل/i);
+  }
 });

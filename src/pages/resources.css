@@ -1,0 +1,78 @@
+.ti-resources {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.8;
+}
+
+.ti-resources :is(header, section) {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.ti-resources :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.ti-resources h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.ti-resources ul {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-resources li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.ti-resources li p {
+  color: var(--text-secondary);
+}
+
+.ti-resources .ti-resources__checklist {
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--blue-100);
+}
+
+.ti-resources__checklist .ti-button {
+  margin-top: 0.5rem;
+}
+
+.ti-resources__link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--text-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 760px) {
+  .ti-resources ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ti-resources__checklist .ti-button {
+    width: 100%;
+  }
+}

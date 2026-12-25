@@ -76,7 +76,7 @@
 .ti-channel-row__metric small {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: var(--size-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }

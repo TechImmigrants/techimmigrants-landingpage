@@ -22,11 +22,11 @@ export function CommunitySection() {
             <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
               <MessageCircle className="h-8 w-8 text-primary" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-3">
+            <h2 className="text-xl font-bold text-foreground mb-3">
               گروه تلگرام
-            </h3>
+            </h2>
             <p className="text-muted-foreground mb-6">
-              جایی برای پرسش و پاسخ، به اشتراک گذاشتن تجربیات و آشنایی با افراد همفکر. هر هفته مطالب مفید و آپدیت درباره مصاحبه‌های جدید منتشر می‌شه.
+              اینجا سؤال می‌پرسی، تجربه‌ت رو می‌گی و با آدم‌های هم‌فکر آشنا می‌شی. هر هفته هم مطالب مفید و خبر مصاحبه‌های جدید رو می‌ذاریم.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Users className="h-4 w-4" />
@@ -39,7 +39,7 @@ export function CommunitySection() {
                 rel="noopener noreferrer"
               >
                 <MessageCircle className="h-5 w-5" />
-                عضویت در گروه تلگرام
+                عضو گروه تلگرام شو
               </a>
             </Button>
           </div>
@@ -49,11 +49,11 @@ export function CommunitySection() {
             <div className="w-16 h-16 bg-destructive/10 rounded-2xl flex items-center justify-center mb-6">
               <Youtube className="h-8 w-8 text-destructive" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-3">
+            <h2 className="text-xl font-bold text-foreground mb-3">
               کانال یوتیوب
-            </h3>
+            </h2>
             <p className="text-muted-foreground mb-6">
-              تمام مصاحبه‌ها در کانال یوتیوب ما منتشر می‌شن. سابسکرایب کنید تا از مصاحبه‌های جدید و لایوها باخبر بشید.
+              همه‌ی مصاحبه‌ها توی کانال یوتیوب ما منتشر می‌شن. سابسکرایب کن تا از مصاحبه‌های جدید و لایوها باخبر بشی.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Youtube className="h-4 w-4" />
@@ -66,7 +66,7 @@ export function CommunitySection() {
                 rel="noopener noreferrer"
               >
                 <Youtube className="h-5 w-5" />
-                مشاهده کانال یوتیوب
+                کانال یوتیوب رو ببین
               </a>
             </Button>
           </div>
@@ -74,7 +74,7 @@ export function CommunitySection() {
 
         <div className="mt-6 max-w-4xl mx-auto bg-card rounded-2xl p-8 border border-border shadow-sm flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-foreground mb-3">کجای دنیاییم؟</h3>
+            <h2 className="text-xl font-bold text-foreground mb-3">بگو چی به دردت می‌خوره</h2>
             <p className="text-muted-foreground">
               توی ۲ دقیقه بگو کجایی و چی کمکت می‌کنه، تا دعوت‌ها و پیشنهادهای مرتبط‌تری برای اعضا بیاریم.
             </p>
@@ -82,14 +82,14 @@ export function CommunitySection() {
           <Button size="lg" className="gap-2" asChild>
             <Link to="/survey">
               <MapPin className="h-5 w-5" />
-              شرکت در نظرسنجی
+              توی نظرسنجی شرکت کن
             </Link>
           </Button>
         </div>
 
         <div className="mt-6 max-w-4xl mx-auto bg-card rounded-2xl p-8 border border-border shadow-sm flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-foreground mb-3">مهمون لایو بعدی باش</h3>
+            <h2 className="text-xl font-bold text-foreground mb-3">مهمون لایو بعدی باش</h2>
             <p className="text-muted-foreground">
               اگه تجربه‌ی مهاجرت یا کار توی تکنولوژی داری، بیا توی لایو برای بقیه تعریفش کن.
             </p>

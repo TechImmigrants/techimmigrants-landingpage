@@ -3,20 +3,23 @@
 //
 // Needs a D1 binding named SURVEY_DB (see README, "Member survey").
 
-import { parseSubmission } from "../../src/member-survey/schema";
+import { parseSubmission } from "../../src/member-survey/schema.ts";
 import {
   buildResults,
   type CountRow,
   type ResultField,
-} from "../../src/member-survey/results";
+} from "../../src/member-survey/results.ts";
+import { overLimit, type GuardEnv } from "../_shared/guard.ts";
+import { readLimited } from "../_shared/readLimited.ts";
+import { visitor } from "../_shared/visitor.ts";
 
-interface Env {
+interface Env extends GuardEnv {
   SURVEY_DB?: D1Database;
 }
 
-const MAX_BODY = 4096;
-const singleFields = ["country", "stage", "role", "experience", "workplace", "equipment"] as const;
-const listFields = ["gear", "help", "channels"] as const;
+const MAX_BODY_BYTES = 4096;
+const singleFields = ["country", "stage", "role", "experience", "workplace"] as const;
+const listFields = ["help", "channels"] as const;
 
 const json = (body: unknown, status = 200, cache = "no-store") =>
   Response.json(body, { status, headers: { "Cache-Control": cache } });
@@ -66,10 +69,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {
     return json({ error: "forbidden" }, 403);
   }
-  if (!env.SURVEY_DB) return json({ error: "unavailable" }, 503);
 
-  const text = await request.text();
-  if (text.length > MAX_BODY) return json({ error: "invalid", field: "body" }, 413);
+  const text = await readLimited(request, MAX_BODY_BYTES);
+  if (text === null) return json({ error: "invalid", field: "body" }, 413);
 
   let body: Record<string, unknown>;
   try {
@@ -81,8 +83,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   const parsed = parseSubmission(body);
   if (parsed.ok === false) return json({ error: "invalid", field: parsed.field }, 400);
 
-  // Hidden field that people never see. Bots fill it in; accept and discard.
-  if (body.website) return json({ ok: true }, 201);
+  // Hidden field that people never see. Refuse instead of pretending to save, so
+  // a browser that autofills it can't make someone's answers vanish silently.
+  if (body.website) return json({ error: "rejected" }, 400);
+
+  if (!env.SURVEY_DB) {
+    console.error("survey answers not saved: SURVEY_DB is not bound");
+    return json({ error: "unavailable" }, 503);
+  }
+
+  // Counted apart from the other forms, so none uses up another's limit.
+  if (await overLimit(env, "join", `survey ${visitor(request)}`)) return json({ error: "busy" }, 429);
 
   const { answers, contact } = parsed;
   const locale = body.locale === "en" ? "en" : "fa";
@@ -92,13 +103,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     env.SURVEY_DB.prepare(
       `insert into survey_responses
          (id, answered_on, locale, country, stage, role, experience,
-          workplace, equipment, gear, help, channels)
-       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          workplace, help, channels)
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).bind(
       crypto.randomUUID(), today, locale,
       answers.country, answers.stage, answers.role, answers.experience,
-      answers.workplace, answers.equipment,
-      JSON.stringify(answers.gear), JSON.stringify(answers.help), JSON.stringify(answers.channels),
+      answers.workplace, JSON.stringify(answers.help), JSON.stringify(answers.channels),
     ),
   ];
   if (contact) {

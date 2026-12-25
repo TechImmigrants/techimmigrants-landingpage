@@ -1,45 +1,33 @@
-// Cloudflare Pages Function: SPA fallback for the /fa/* subpath.
+// Runs for every request. The site is one app with two HTML entries, so Cloudflare Pages
+// alone would answer every address, right or wrong, with a homepage and status 200.
 //
-// Cloudflare Pages' _redirects file does not reliably apply 200-status
-// (rewrite) rules for nested paths when the static bundle is served from
-// a subdirectory of the deployment root (e.g. `/fa/index.html`). This
-// middleware serves the SPA entry point for any `/fa/*` request that is
-// not a concrete static asset, ensuring direct navigation and browser
-// refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
-//
-// It also sends the addresses we share, `/`, `/join`, `/lives` and `/guest`, to their Persian
-// pages. The English pages have addresses of their own under `/en/`, so the
-// language switch never loops back.
-//
-// Behaviour:
-//   - `/`, `/join`, `/lives` and `/guest` → redirect to `/fa/`, `/fa/join`, `/fa/lives` and `/fa/guest`.
-//   - Sections that only exist in Persian, like `/interviews` or
-//     `/blog/some-post`           → redirect to the same address under `/fa/`.
-//   - Paths with a file extension  → pass through to the static asset.
-//   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
-//   - Everything else              → pass through so the English
-//                                    entry and its static assets are served.
-//   - Missing files in `/assets/`  → 404, never stored. Pages would answer
-//                                    with the HTML page, which browsers then
-//                                    keep in place of the script.
+//   - Short, moved and wrong-language addresses → redirect (src/routing/redirects.ts).
+//   - Pages in src/routing/pages.ts → the app, with the title and share card of that page.
+//   - Other addresses               → the app's "not found" page, with status 404.
+//   - `/sitemap.xml`                → the pages that search engines may list.
+//   - Files and `/api/`             → as they are. A missing one is a 404 that is never stored:
+//                                     Pages would answer with an HTML page, which browsers
+//                                     then keep in place of the script or picture.
 
-import { persianSiteUrl } from "../src/content/communityData.ts";
-import { guestPath, guestShortPath } from "../src/guest/content.ts";
-import { joinPath, joinShortPath } from "../src/join/content.ts";
-import { livesPath, livesShortPath } from "../src/lives/content.ts";
+import { resolveAppLocale } from "../src/routing/appLocale.ts";
+import { pageKey, pages } from "../src/routing/pages.ts";
+import { redirectFor } from "../src/routing/redirects.ts";
+import { fillHead, sitemap } from "./_shared/head.ts";
 
 interface Env {
   ASSETS: Fetcher;
 }
 
-const STATIC_ASSET = /\.[a-zA-Z0-9]+$/;
-const BUILD_FILES = "/assets/";
+type Context = Parameters<PagesFunction<Env>>[0];
 
-/** The build puts no HTML in `/assets/`, so HTML there is the page Pages falls back to. */
+const FILE = /\.[a-zA-Z0-9]+$/;
+const NOT_PAGES = /^\/(assets|api)\//;
+
+/** No file we serve is HTML, so HTML at the address of a file is the page Pages falls back to. */
 const isFallbackPage = (response: Response) =>
   response.headers.get("Content-Type")?.startsWith("text/html") ?? false;
 
-const serveBuildFile: PagesFunction<Env> = async (context) => {
+async function serveFile(context: Context) {
   const response = await context.next();
   // "Not modified" has no content type, and also confirms a stored copy of the
   // fallback page, so look at the file itself.
@@ -53,50 +41,41 @@ const serveBuildFile: PagesFunction<Env> = async (context) => {
     status: 404,
     headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
   });
-};
+}
 
-const PERSIAN_PAGES: Record<string, string> = {
-  "/": persianSiteUrl,
-  [joinShortPath]: joinPath.fa,
-  [`${joinShortPath}/`]: joinPath.fa,
-  [livesShortPath]: livesPath,
-  [`${livesShortPath}/`]: livesPath,
-  [guestShortPath]: guestPath.fa,
-  [`${guestShortPath}/`]: guestPath.fa,
-};
+async function servePage({ env, request }: Context, path: string) {
+  const locale = resolveAppLocale(path);
+  const key = pageKey(path);
+  const known = key in pages;
+  const entry = await env.ASSETS.fetch(
+    new URL(locale === "fa" ? "/fa/index.html" : "/en/", request.url),
+  );
+  if (!entry.ok) return entry;
 
-/** Sections without an English version, so their address works without `/fa` too. */
-const PERSIAN_SECTIONS =
-  /^\/(blog|community|interviews|mentors|projects|resources|resume-checklist|workshops)(\/|$)/;
-
-const persianAddress = (path: string) =>
-  PERSIAN_PAGES[path] ?? (PERSIAN_SECTIONS.test(path) ? `/fa${path}` : undefined);
+  const headers = new Headers(entry.headers);
+  // These describe the entry, not the page made from it.
+  for (const name of ["Content-Encoding", "Content-Length", "ETag"]) headers.delete(name);
+  if (!known) headers.set("Cache-Control", "no-store");
+  return new Response(fillHead(await entry.text(), locale, known ? key : undefined), {
+    status: known ? 200 : 404,
+    headers,
+  });
+}
 
 export const onRequest: PagesFunction<Env> = async (context) => {
-  const url = new URL(context.request.url);
+  const { pathname, search } = new URL(context.request.url);
 
-  if (url.pathname.startsWith(BUILD_FILES)) {
-    return serveBuildFile(context);
-  }
-
-  if (STATIC_ASSET.test(url.pathname)) {
-    return context.next();
-  }
-
-  const persianPage = persianAddress(url.pathname);
-  if (persianPage) {
-    // Temporary, so browsers don't remember it if the address changes later.
-    return new Response(null, {
-      status: 302,
-      headers: { Location: persianPage + url.search },
+  if (pathname === "/sitemap.xml") {
+    return new Response(sitemap(), {
+      headers: { "Content-Type": "application/xml; charset=utf-8" },
     });
   }
+  if (FILE.test(pathname) || NOT_PAGES.test(pathname)) return serveFile(context);
 
-  if (url.pathname === "/fa" || url.pathname.startsWith("/fa/")) {
-    return context.env.ASSETS.fetch(
-      new URL("/fa/index.html", context.request.url),
-    );
+  const address = redirectFor(pathname, search);
+  if (address) {
+    // Temporary, so browsers don't remember it if the address changes later.
+    return new Response(null, { status: 302, headers: { Location: address } });
   }
-
-  return context.next();
+  return servePage(context, pathname);
 };

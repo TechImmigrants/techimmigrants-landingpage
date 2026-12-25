@@ -3,6 +3,7 @@ import "@/english/styles/index.css";
 import { englishSiteUrl } from "@/content/communityData";
 import {
   persianInstitutionalBrand,
+  persianInstitutionalJoin,
   persianInstitutionalNavigation,
 } from "./persianInstitutionalContent";
 
@@ -13,6 +14,7 @@ export function Navbar({ englishHref = englishSiteUrl }: { englishHref?: string 
       brand={persianInstitutionalBrand}
       className="ti-theme ti-theme--fa ti-header--standalone"
       direction="rtl"
+      join={persianInstitutionalJoin}
       language={{
         direction: "ltr",
         hint: null,
@@ -24,6 +26,7 @@ export function Navbar({ englishHref = englishSiteUrl }: { englishHref?: string 
       mobileMenuLabel="باز کردن منوی سایت"
       navigation={persianInstitutionalNavigation}
       navigationLabel="بخش‌های سایت"
+      skipLabel="رفتن به متن اصلی"
     />
   );
 }

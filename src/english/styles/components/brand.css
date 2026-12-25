@@ -7,8 +7,8 @@
 
 .ti-brand__mark {
   display: block;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
   border-radius: var(--radius-sm);
   object-fit: cover;
@@ -30,7 +30,7 @@
 }
 
 .ti-brand__copy small {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--size-2xs);
 }
 

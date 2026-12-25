@@ -3,7 +3,6 @@ import { checklistPath } from "../resume-checklist/content.ts";
 export type JoinLocale = "en" | "fa";
 
 const en = {
-  pageTitle: "Join us | Tech Immigrants",
   title: "Join Tech Immigrants",
   lead: "Get our newsletter, events and opportunities by email.",
   email: "Email",
@@ -15,9 +14,6 @@ const en = {
   // Update CONSENT_VERSION in schema.ts whenever this text changes, in either language.
   consent:
     "Email me the Tech Immigrants newsletter, events and opportunities. I can stop at any time.",
-  privacy:
-    "Emails are sent through Kit, and each one has an unsubscribe link. To have your email deleted, message us on",
-  linkedin: "LinkedIn",
   submit: "Sign me up",
   submitting: "Sending…",
   errors: {
@@ -25,6 +21,8 @@ const en = {
     country: "Choose your country from the list",
     consent: "Tick this box so we can email you",
     failed: "That didn't work and you're not signed up yet. Please try again in a moment.",
+    unanswered:
+      "We didn't hear back in time, so we can't tell whether you're signed up. It's fine to send it again.",
   },
   survey: "Got 2 more minutes?",
   surveyLink: "Answer our member survey",
@@ -41,7 +39,6 @@ export type JoinContent = typeof en & {
 };
 
 const fa: JoinContent = {
-  pageTitle: "عضو شو | تک ایمیگرنتس",
   title: "عضو تک ایمیگرنتس شو",
   lead: "خبرنامه، رویدادها و فرصت‌ها رو با ایمیل بگیر.",
   gift: {
@@ -57,9 +54,6 @@ const fa: JoinContent = {
   allCountries: "همه‌ی کشورها",
   consent:
     "خبرنامه، رویدادها و فرصت‌های تک ایمیگرنتس رو برام ایمیل کنید. هر وقت بخوام می‌تونم لغوش کنم.",
-  privacy: 
-    "ایمیل‌ها با سرویس Kit فرستاده می‌شن و پایین هر کدوم لینک لغو عضویت هست. برای حذف ایمیلت به ما پیام بده:",
-  linkedin: "لینکدین",
   submit: "عضو می‌شم",
   submitting: "در حال ارسال…",
   errors: {
@@ -67,6 +61,7 @@ const fa: JoinContent = {
     country: "کشورت رو از لیست انتخاب کن",
     consent: "این گزینه رو بزن تا بتونیم بهت ایمیل بزنیم",
     failed: "نشد و هنوز عضو نشدی. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
+    unanswered: "سایت به‌موقع خبر نداد، پس معلوم نیست عضو شدی یا نه. اشکالی نداره دوباره بفرستی.",
   },
   survey: "۲ دقیقه‌ی دیگه هم وقت داری؟",
   surveyLink: "توی نظرسنجی اعضا شرکت کن",
@@ -78,6 +73,5 @@ const fa: JoinContent = {
 };
 
 export const joinContent: Record<JoinLocale, JoinContent> = { en, fa };
-/** The short address we share. functions/_middleware.ts sends it to the Persian page. */
-export const joinShortPath = "/join";
+
 export const joinPath: Record<JoinLocale, string> = { en: "/en/join", fa: "/fa/join" };

@@ -3,7 +3,8 @@ import type { BrandMarkProps } from "./BrandMark";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { MobileNav } from "./MobileNav";
 import { SiteNav } from "./SiteNav";
-import type { NavItem } from "../content/navigation";
+import { SkipLink } from "./SkipLink";
+import { currentPage, joinLink, type NavItem } from "../content/navigation";
 import { cx } from "../lib/cx";
 
 interface SiteHeaderProps {
@@ -11,6 +12,8 @@ interface SiteHeaderProps {
   brand?: BrandMarkProps;
   className?: string;
   direction?: "ltr" | "rtl";
+  /** The gold button at the end of the menu. */
+  join?: NavItem;
   language?: {
     direction: "ltr" | "rtl";
     hint?: string | null;
@@ -22,6 +25,7 @@ interface SiteHeaderProps {
   mobileMenuLabel?: string;
   navigation?: readonly NavItem[];
   navigationLabel?: string;
+  skipLabel?: string;
 }
 
 export function SiteHeader({
@@ -29,29 +33,42 @@ export function SiteHeader({
   brand,
   className,
   direction,
+  join = joinLink,
   language,
   locale,
   mobileMenuLabel,
   navigation,
   navigationLabel,
+  skipLabel,
 }: SiteHeaderProps = {}) {
   return (
-    <header
-      className={cx("ti-header ti-liquid-glass", className)}
-      aria-label={ariaLabel}
-      dir={direction}
-      lang={locale}
-    >
-      <BrandMark {...brand} />
-      <SiteNav ariaLabel={navigationLabel} items={navigation} />
-      <div className="ti-header__actions">
-        <LanguageSwitch {...language} />
-        <MobileNav
-          ariaLabel={navigationLabel}
-          items={navigation}
-          menuLabel={mobileMenuLabel}
-        />
-      </div>
-    </header>
+    <>
+      <SkipLink label={skipLabel} />
+      <header
+        className={cx("ti-header ti-liquid-glass", className)}
+        aria-label={ariaLabel}
+        dir={direction}
+        lang={locale}
+      >
+        <BrandMark {...brand} />
+        <SiteNav ariaLabel={navigationLabel} items={navigation} />
+        <div className="ti-header__actions">
+          <LanguageSwitch {...language} />
+          <a
+            className="ti-button ti-button--join ti-header__join"
+            href={join.href}
+            aria-current={currentPage(join, window.location.pathname)}
+          >
+            {join.label}
+          </a>
+          <MobileNav
+            ariaLabel={navigationLabel}
+            items={navigation}
+            join={join}
+            menuLabel={mobileMenuLabel}
+          />
+        </div>
+      </header>
+    </>
   );
 }

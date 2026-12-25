@@ -19,6 +19,12 @@ const externalLinkProps = {
 const focusRing =
   "focus-visible:rounded-[0.6rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#8ad4f1]";
 
+const linkClasses = cn(
+  "min-h-11 items-center text-sm text-white/80 no-underline",
+  "transition-colors duration-200 hover:text-white motion-reduce:transition-none",
+  focusRing,
+);
+
 const platformGlyphClasses: Record<FooterPlatformId, string> = {
   telegram: "bg-[#229ed9]/20 text-[#229ed9]",
   youtube: "bg-[#e03e3e]/20 text-[#e03e3e]",
@@ -28,9 +34,14 @@ const platformGlyphClasses: Record<FooterPlatformId, string> = {
   github: "bg-[#d0e0ee]/20 text-[#d0e0ee]",
 };
 
+const copyrightYear = {
+  en: new Intl.DateTimeFormat("en", { year: "numeric" }),
+  fa: new Intl.DateTimeFormat("fa-IR-u-ca-gregory", { year: "numeric" }),
+};
+
 function labelClasses(locale: FooterLocale) {
   return cn(
-    "m-0 text-[0.625rem] font-semibold text-white/65",
+    "m-0 text-xs font-semibold text-white/65",
     locale === "en"
       ? "font-mono uppercase tracking-[0.08em]"
       : "font-sans normal-case tracking-normal",
@@ -57,11 +68,11 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
       <div
         className={cn(
           "community-footer__shell community-footer__inner mx-auto grid w-[calc(100%-2rem)] max-w-[1240px]",
-          "grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-[clamp(2rem,4vw,3.5rem)] pb-[clamp(2.5rem,4vw,3.5rem)]",
-          "max-[1040px]:grid-cols-2 max-[620px]:w-[calc(100%-1.7rem)] max-[620px]:grid-cols-1",
+          "grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,1fr)] gap-[clamp(2rem,4vw,3.5rem)] pb-[clamp(2.5rem,4vw,3.5rem)]",
+          "max-[860px]:grid-cols-2 max-[620px]:w-[calc(100%-1.7rem)] max-[620px]:gap-x-4",
         )}
       >
-        <div className="community-footer__brand grid content-start justify-items-start gap-4">
+        <div className="community-footer__brand grid content-start justify-items-start gap-4 max-[860px]:col-span-2">
           <a
             className={cn(
               "community-footer__identity inline-flex w-max items-center gap-[0.7rem] text-inherit no-underline",
@@ -71,7 +82,7 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
             aria-label={content.backToTopLabel}
           >
             <img
-              className="community-footer__mark block h-[2.6rem] w-[2.6rem] shrink-0 rounded-[0.85rem] object-cover shadow-[0_6px_16px_rgb(3_14_24/0.28),inset_0_0_0_1px_rgb(255_255_255/0.08)]"
+              className="community-footer__mark block h-11 w-11 shrink-0 rounded-[0.85rem] object-cover shadow-[0_6px_16px_rgb(3_14_24/0.28),inset_0_0_0_1px_rgb(255_255_255/0.08)]"
               src="/brand-mark.png"
               alt=""
               width={40}
@@ -80,36 +91,23 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
             <span className="community-footer__identity-copy grid gap-[0.08rem] leading-tight">
               <strong
                 className={cn(
-                  "text-[0.82rem] font-semibold",
+                  "text-sm font-semibold",
                   locale === "en" ? "tracking-[-0.015em]" : "tracking-normal",
                 )}
               >
                 {content.brandName}
               </strong>
-              <small className="text-[0.625rem] text-white/65">{content.promise}</small>
+              <small className="text-xs text-white/65">{content.promise}</small>
             </span>
           </a>
 
-          <p className="community-footer__description-text max-w-96 select-text text-[0.82rem] leading-[1.7] text-white/80">
+          <p className="community-footer__description-text max-w-96 select-text text-sm leading-[1.7] text-white/80">
             {content.description}
           </p>
 
-          <span
-            className={cn(
-              "community-footer__status inline-flex items-center gap-[0.45rem]",
-              labelClasses(locale),
-            )}
-          >
-            <span
-              className="community-footer__live-dot inline-block h-[0.45rem] w-[0.45rem] shrink-0 animate-pulse rounded-full bg-[#34c88a] motion-reduce:animate-none"
-              aria-hidden="true"
-            />
-            {content.liveLabel} · {content.reportingMonth}
-          </span>
-
           <a
             className={cn(
-              "community-footer__language inline-flex min-h-[2.6rem] items-center gap-2 rounded-[0.85rem] border border-white/15 bg-white/[0.045] px-[0.85rem] py-1.5 text-inherit no-underline",
+              "community-footer__language inline-flex min-h-11 items-center gap-2 rounded-[0.85rem] border border-white/15 bg-white/[0.045] px-[0.85rem] py-1.5 text-inherit no-underline",
               "transition duration-200 hover:-translate-y-px hover:border-white/30 motion-reduce:transform-none motion-reduce:transition-none",
               focusRing,
             )}
@@ -117,7 +115,7 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
           >
             <span
               className={cn(
-                "text-[0.82rem] font-semibold",
+                "text-sm font-semibold",
                 locale === "en" && "font-sans",
               )}
               lang={content.language.locale}
@@ -125,7 +123,7 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
             >
               {content.language.label}
             </span>
-            <small className="text-[0.625rem] text-white/65">{content.language.hint}</small>
+            <small className="text-xs text-white/65">{content.language.hint}</small>
             <ArrowUpRight
               className={cn(
                 "h-3 w-3 text-white/65",
@@ -138,18 +136,38 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
         </div>
 
         <nav
-          className="community-footer__column grid content-start gap-[0.85rem]"
+          className="community-footer__column grid content-start gap-1"
+          aria-label={content.siteLabel}
+        >
+          <p className={labelClasses(locale)}>{content.siteLabel}</p>
+          <ul className="m-0 grid list-none p-0">
+            {content.site.map((link) => (
+              <li key={link.href}>
+                <a className={cn(linkClasses, "flex")} href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a className={cn(linkClasses, "flex")} href={content.partners.href}>
+                {content.partners.label}
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <nav
+          className="community-footer__column grid content-start gap-1"
           aria-label={content.channelsLabel}
         >
           <p className={labelClasses(locale)}>{content.channelsLabel}</p>
-          <ul className="m-0 grid list-none gap-[0.55rem] p-0">
+          <ul className="m-0 grid list-none p-0">
             {content.channels.map((channel) => (
               <li key={channel.id}>
                 <a
                   className={cn(
-                    "community-footer__channel grid grid-cols-[1.85rem_auto_minmax(0,1fr)] items-center gap-[0.55rem] text-[0.82rem] text-white/80 no-underline",
-                    "transition-colors duration-200 hover:text-white motion-reduce:transition-none",
-                    focusRing,
+                    linkClasses,
+                    "community-footer__channel grid grid-cols-[1.85rem_auto_minmax(0,1fr)] gap-[0.55rem]",
                   )}
                   href={channel.href}
                   data-platform={channel.platform}
@@ -166,7 +184,7 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
                   <span>{channel.label}</span>
                   <small
                     className={cn(
-                      "overflow-hidden text-ellipsis whitespace-nowrap text-[0.6rem] text-white/65 [font-family:var(--font-mono)]",
+                      "overflow-hidden text-ellipsis whitespace-nowrap text-xs max-[620px]:hidden text-white/65 [font-family:var(--font-mono)]",
                       locale === "fa" ? "text-right" : "text-left",
                     )}
                     dir="ltr"
@@ -183,14 +201,13 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
 
       <div
         className={cn(
-          "community-footer__shell community-footer__base mx-auto flex w-[calc(100%-2rem)] max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-[1.15rem] pb-[1.6rem] text-[0.625rem] text-white/65",
+          "community-footer__shell community-footer__base mx-auto flex w-[calc(100%-2rem)] max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-[1.15rem] pb-[1.6rem] text-xs text-white/65",
           "max-[620px]:w-[calc(100%-1.7rem)] max-[620px]:items-start max-[620px]:justify-start",
           locale === "en" ? "[font-family:var(--font-mono)]" : "font-sans",
         )}
       >
-        <span>{content.footerNote}</span>
         <span>
-          © {new Date().getFullYear()} {content.brandName}
+          © {copyrightYear[locale].format(new Date())} {content.brandName}
         </span>
       </div>
     </footer>

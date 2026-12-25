@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import test from "node:test";
+import interviews from "../src/data/interviews.json" with { type: "json" };
 import { guestTotals, livesTeaser } from "../src/lives/content.ts";
 import {
   countGuests,
@@ -8,6 +9,8 @@ import {
   fields,
   filterGuests,
   guests,
+  liveTitle,
+  matchingTitle,
   livesIn,
   type Country,
 } from "../src/lives/guests.ts";
@@ -88,12 +91,35 @@ test("filters narrow the list and work together", () => {
   assert.equal(filterGuests({ ...everything, text: "no such person" }).length, 0);
 });
 
-test("search ignores Arabic letters, half spaces and Latin digits", () => {
+test("search ignores Arabic letters, half spaces and which digits people type", () => {
   const search = (text: string) => filterGuests({ ...everything, text }).map(({ id }) => id);
 
   assert.ok(search("سحر پاک سرشت").includes("host-sahar"));
   assert.deepEqual(search("هلر جيمي".split(" ").reverse().join(" ")), search("جیمی هلر"));
-  assert.deepEqual(search("2024"), search("۲۰۲۴"));
+  assert.ok(search("2024").length > 0);
+  for (const year of ["۲۰۲۴", "٢٠٢٤"]) assert.deepEqual(search(year), search("2024"));
+  assert.ok(search("المان").length > 0);
+  for (const country of ["آلمان", "ألمان"]) assert.deepEqual(search(country), search("المان"));
+});
+
+test("search finds video titles, and every word has to match", () => {
+  const search = (text: string) => filterGuests({ ...everything, text });
+  const matches = search("چهار پیشنهاد کاری");
+
+  assert.deepEqual(matches.map(({ id }) => id), ["096"]);
+  assert.deepEqual(search("کاری  چهار پیشنهاد"), matches);
+  assert.match(matchingTitle(matches[0].lives[0], "پیشنهاد کاری") ?? "", /چهار پیشنهاد کاری در هلند/);
+  assert.equal(matchingTitle(matches[0].lives[0], ""), undefined);
+  assert.deepEqual(search("بک‌اند آلمان"), search("المان بک اند"));
+  assert.ok(search("بک‌اند آلمان").length < search("آلمان").length);
+});
+
+test("every interview is on a guest's card, except the one nobody could name", () => {
+  const shown = new Set(guests.flatMap(({ lives }) => lives.map(({ youtubeId }) => youtubeId)));
+  const missing = interviews.filter(({ youtubeId }) => !shown.has(youtubeId));
+
+  assert.deepEqual(missing.map(({ youtubeId }) => youtubeId), ["1GCMxh8788A"]);
+  assert.equal(liveTitle({ youtubeId: "HfEvIuUvF2Q", year: 2021 }), undefined);
 });
 
 test("every guest with a known country is on the map once, and clusters don't overlap", () => {

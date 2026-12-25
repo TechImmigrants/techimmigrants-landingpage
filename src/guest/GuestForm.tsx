@@ -8,6 +8,7 @@ import {
 } from "react";
 import { externalLinkProps } from "@/english/lib/externalLink";
 import { siteLinks } from "@/english/content/site";
+import { sendFailure, type SendFailure } from "@/lib/sendForm";
 import { CountryOptions } from "@/member-survey/CountryOptions";
 import { sendGuestRequest } from "./api";
 import { guestContent, type GuestLocale } from "./content";
@@ -36,7 +37,7 @@ export function GuestForm({ locale, onSent }: GuestFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState(empty);
   const [wrong, setWrong] = useState<GuestField | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const [sending, setSending] = useState(false);
 
   function change({ target }: ChangeEvent<Control>) {
@@ -47,11 +48,11 @@ export function GuestForm({ locale, onSent }: GuestFormProps) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (sending) return;
-    setFailed(false);
+    setFailure(null);
 
     const parsed = parseGuestRequest({ ...values, country: values.country || null, locale });
     if (parsed.ok === false) {
-      if (parsed.field === "body") return setFailed(true);
+      if (parsed.field === "body") return setFailure("failed");
       setWrong(parsed.field);
       formRef.current?.querySelector<Control>(`[name="${parsed.field}"]`)?.focus();
       return;
@@ -62,8 +63,10 @@ export function GuestForm({ locale, onSent }: GuestFormProps) {
     try {
       await sendGuestRequest({ ...parsed.request, website: values.website });
       onSent();
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      // A browser may have filled this in, and the server refuses that.
+      setValues((current) => ({ ...current, website: "" }));
+      setFailure(sendFailure(error));
       setSending(false);
     }
   }
@@ -178,7 +181,7 @@ export function GuestForm({ locale, onSent }: GuestFormProps) {
 
         <div className="ti-survey__send">
           <div role="alert">
-            {failed ? <p className="ti-field__error">{t.errors.failed}</p> : null}
+            {failure ? <p className="ti-field__error">{t.errors[failure]}</p> : null}
           </div>
           <button className="ti-button ti-button--primary" type="submit" disabled={sending}>
             {sending ? t.submitting : t.submit}

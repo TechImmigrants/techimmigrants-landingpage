@@ -24,11 +24,9 @@ export const singleChoice = {
   ],
   experience: ["none", "0_2", "3_5", "6_10", "over_10"],
   workplace: ["home", "hybrid", "office", "not_working"],
-  equipment: ["self", "budget", "employer", "team_buyer"],
 } as const;
 
 export const multiChoice = {
-  gear: ["keyboard_mouse", "webcam", "headset", "monitor", "laptop", "desk_chair", "none"],
   help: ["cv", "interviews", "relocation", "jobs", "meetups", "workshops", "discounts"],
   channels: ["telegram", "youtube", "x", "linkedin", "instagram"],
 } as const;
@@ -45,8 +43,6 @@ export interface SurveyAnswers {
   role: string;
   experience: string;
   workplace: string | null;
-  equipment: string | null;
-  gear: string[];
   help: string[];
   channels: string[];
 }
@@ -101,7 +97,6 @@ export function parseSubmission(input: unknown): ParseResult {
     multis[field] = allowed.filter((item) => value.includes(item));
   }
   if (multis.help.length > MAX_HELP) return { ok: false, field: "help" };
-  if (multis.gear.includes("none")) multis.gear = ["none"];
 
   let contact: SurveyContact | null = null;
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -120,7 +115,6 @@ export function parseSubmission(input: unknown): ParseResult {
       role: singles.role!,
       experience: singles.experience!,
       workplace: singles.workplace,
-      equipment: singles.equipment,
       ...multis,
     },
     contact,

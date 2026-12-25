@@ -52,5 +52,4 @@ export const tickerTopics = [
   "First 90 days",
   "Finding your people",
   "Open-source tools",
-  "Workshops",
 ] as const;

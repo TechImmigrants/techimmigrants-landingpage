@@ -5,8 +5,8 @@
 
 .ti-mobile-nav summary {
   display: grid;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -20,8 +20,9 @@
 }
 
 .ti-mobile-nav nav {
-  --ti-liquid-start: rgb(var(--light-rgb) / 0.86);
-  --ti-liquid-end: rgb(var(--light-rgb) / 0.7);
+  /* Nearly solid, because the menu also opens over the film. */
+  --ti-liquid-start: rgb(var(--light-rgb) / 0.98);
+  --ti-liquid-end: rgb(var(--light-rgb) / 0.95);
   --ti-liquid-border: rgb(var(--light-rgb) / 0.9);
 
   position: absolute;
@@ -50,8 +51,18 @@
   transition: background var(--motion-hover);
 }
 
-.ti-mobile-nav nav a:hover {
+.ti-mobile-nav nav a:hover,
+.ti-mobile-nav nav a[aria-current] {
   background: var(--surface-accent-soft);
+}
+
+.ti-mobile-nav nav a[aria-current] {
+  color: var(--text-accent);
+}
+
+.ti-mobile-nav nav .ti-button--join {
+  margin-top: 0.35rem;
+  background: var(--amber-400);
 }
 
 .ti-theme--fa .ti-mobile-nav nav {
