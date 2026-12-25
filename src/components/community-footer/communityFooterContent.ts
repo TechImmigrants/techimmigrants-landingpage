@@ -1,5 +1,6 @@
 import {
   communityDescription,
+  communityYears,
   englishSiteUrl,
   persianCommunityTagline,
   persianSiteUrl,
@@ -28,10 +29,9 @@ export interface CommunityFooterContent {
   direction: FooterDirection;
   brandName: string;
   description: string;
-  footerNote: string;
   promise: string;
-  liveLabel: string;
-  reportingMonth: string;
+  siteLabel: string;
+  site: FooterLink[];
   channelsLabel: string;
   backToTopLabel: string;
   homeHref: string;
@@ -77,7 +77,7 @@ const channelDefinitions: FooterChannelDefinition[] = [
   {
     id: "x",
     platform: "x",
-    labels: { en: "X", fa: "X" },
+    labels: { en: "X", fa: "ایکس" },
     ...socialProfiles.x,
     href: socialProfiles.x.url,
   },
@@ -111,15 +111,7 @@ function footerChannels(locale: FooterLocale): FooterChannel[] {
   }));
 }
 
-function formatReportingMonth(locale: FooterLocale) {
-  const intlLocale = locale === "fa" ? "fa-IR-u-ca-gregory" : "en";
-
-  return new Intl.DateTimeFormat(intlLocale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date());
-}
+const persianNumber = new Intl.NumberFormat("fa-IR");
 
 export const communityFooterContent: Record<FooterLocale, CommunityFooterContent> = {
   en: {
@@ -127,11 +119,16 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     direction: "ltr",
     brandName: "Tech Immigrants",
     description: communityDescription,
-    footerNote: "Powered by community.",
     promise: "Powered by community.",
-    liveLabel: "Live",
-    reportingMonth: formatReportingMonth("en"),
-    channelsLabel: "Community",
+    siteLabel: "Site",
+    site: [
+      { label: "How it works", href: `${englishSiteUrl}#how-it-works` },
+      { label: "Channels", href: `${englishSiteUrl}#community` },
+      { label: "Member survey", href: "/survey" },
+      { label: "Be a guest", href: "/en/guest" },
+      { label: "Join", href: "/en/join" },
+    ],
+    channelsLabel: "Channels",
     backToTopLabel: "Tech Immigrants, back to the top",
     homeHref: "#top",
     language: {
@@ -148,13 +145,18 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
     locale: "fa",
     direction: "rtl",
     brandName: "تک ایمیگرنتس",
-    description:
-      "تک ایمیگرنتس یک جامعه داوطلبانه است که با مصاحبه از ایرانیان شاغل در صنعت تکنولوژی در کشورهای مختلف، تجربیات واقعی مهاجرت و کار رو با شما به اشتراک می‌ذاره.",
-    footerNote: "جامعه ایرانیان شاغل در صنعت تکنولوژی",
+    description: `تک ایمیگرنتس ${persianNumber.format(communityYears())} ساله که داوطلبانه می‌چرخه. توی لایوها، آدم‌ها از کار، مصاحبه و زندگی بعد از مهاجرت می‌گن.`,
     promise: persianCommunityTagline,
-    liveLabel: "فعال",
-    reportingMonth: formatReportingMonth("fa"),
-    channelsLabel: "جامعه",
+    siteLabel: "سایت",
+    site: [
+      { label: "لایوها", href: "/fa/lives" },
+      { label: "منابع", href: "/fa/resources" },
+      { label: "جامعه", href: "/fa/community" },
+      { label: "نظرسنجی اعضا", href: "/fa/survey" },
+      { label: "مهمون لایو شو", href: "/fa/guest" },
+      { label: "عضو شو", href: "/fa/join" },
+    ],
+    channelsLabel: "کانال‌ها",
     backToTopLabel: "تک ایمیگرنتس، بازگشت به بالای صفحه",
     homeHref: "#top",
     language: {

@@ -7,6 +7,9 @@ import {
   socialProfiles,
   telegramChannelProfile,
 } from "../src/content/communityData.ts";
+import { guestPath } from "../src/guest/content.ts";
+import { joinPath } from "../src/join/content.ts";
+import { surveyPath } from "../src/member-survey/content.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
 
@@ -37,11 +40,6 @@ test("the Persian footer keeps the English footer destinations and uses Persian 
     persian.channels.map((channel) => channel.href),
     english.channels.map((channel) => channel.href),
   );
-  assert.equal(
-    persian.description,
-    "تک ایمیگرنتس یک جامعه داوطلبانه است که با مصاحبه از ایرانیان شاغل در صنعت تکنولوژی در کشورهای مختلف، تجربیات واقعی مهاجرت و کار رو با شما به اشتراک می‌ذاره.",
-  );
-  assert.equal(persian.footerNote, "جامعه ایرانیان شاغل در صنعت تکنولوژی");
   assert.equal(persian.homeHref, "#top");
   assert.equal(english.homeHref, "#top");
   assert.equal("workshopsLink" in persian, false);
@@ -56,12 +54,24 @@ test("the Persian footer keeps the English footer destinations and uses Persian 
   assert.equal(socialProfiles.instagram.handle, "@techimmigrant");
 });
 
+test("the footer links to the pages of the site in its own language", () => {
+  const hrefs = (locale: "en" | "fa") => communityFooterContent[locale].site.map(({ href }) => href);
+
+  for (const paths of [surveyPath, guestPath, joinPath]) {
+    assert.ok(hrefs("en").includes(paths.en), paths.en);
+    assert.ok(hrefs("fa").includes(paths.fa), paths.fa);
+  }
+  const routes = readFileSync(projectFile("src/PersianRoutes.tsx"), "utf8");
+  for (const href of hrefs("fa")) assert.ok(routes.includes(`path="${href.replace("/fa", "")}"`), href);
+});
+
 test("the Persian footer localizes platform names", () => {
   const labels = Object.fromEntries(
     communityFooterContent.fa.channels.map((channel) => [channel.id, channel.label]),
   );
 
   assert.equal(labels.youtube, "یوتیوب");
+  assert.equal(labels.x, "ایکس");
   assert.equal(labels.linkedin, "لینکدین");
   assert.equal(labels.instagram, "اینستاگرام");
   assert.equal(labels.github, "گیت‌هاب");
@@ -146,8 +156,6 @@ test("the shared footer uses Tailwind instead of a standalone component styleshe
     "utf8",
   );
   assert.doesNotMatch(component, /community-footer\.css/);
-  assert.match(component, /grid-cols-\[minmax\(0,1\.5fr\)_minmax\(0,1fr\)\]/);
-  assert.doesNotMatch(component, /pageLinksLabel|content\.pageLinks|workshopsLink/);
 });
 
 test("the Persian footer uses Persian typography and keeps handles near their labels", () => {
@@ -161,7 +169,6 @@ test("the Persian footer uses Persian typography and keeps handles near their la
     /locale === "en"\s*\? "\[font-family:var\(--font-mono\)\]"\s*: "font-sans"/s,
   );
   assert.match(component, /locale === "fa" \? "text-right" : "text-left"/);
-  assert.match(component, /content\.footerNote/);
 });
 
 test("the Persian header and footer share one community tagline source", () => {
