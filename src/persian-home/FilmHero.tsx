@@ -27,7 +27,7 @@ export function FilmHero() {
           <video
             ref={filmRef}
             src="/home/intro-v9.mp4"
-            poster="/home/intro-poster.jpg"
+            poster="/home/intro-cover.jpg"
             preload="none"
             playsInline
             controls={started}
