@@ -18,7 +18,6 @@ test("companies can reach the partners page from every page, in their language",
 
 test("both languages offer partners the same things", () => {
   const { en, fa } = partnersContent;
-  assert.equal(fa.ideas.items.length, en.ideas.items.length);
   assert.equal(fa.principles.items.length, en.principles.items.length);
   assert.equal(fa.reach.facts.length, en.reach.facts.length);
   assert.deepEqual(Object.keys(fa.survey.charts), Object.keys(en.survey.charts));

@@ -106,3 +106,45 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* The form fields come from member-survey.css. */
+.ti-partners #request {
+  scroll-margin-top: 7rem;
+}
+
+.ti-partners__pair {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .ti-partners__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ti-partners button.ti-button {
+  border: 0;
+  font-size: var(--size-base);
+}
+
+.ti-partners button.ti-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ti-partners__thanks {
+  display: grid;
+  min-height: 40vh;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.ti-partners__thanks h2 {
+  scroll-margin-top: 8rem;
+}
+
+.ti-partners__thanks h2:focus {
+  outline: none;
+}

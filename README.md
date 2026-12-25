@@ -68,7 +68,27 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 
 ## Partners
 
-`/en/partners` and `/fa/partners` tell companies what we can do together and ask them to email `sahar@techimmigrants.com`. The text is in `src/partners/content.ts`. The survey totals appear there once enough members have answered.
+`/en/partners` and `/fa/partners` tell companies and communities what we can do together, with a form at the end. The text is in `src/partners/content.ts`, and the kinds of partnership, which are also the form's choices, are in `src/partners/schema.ts`. The survey totals appear there once enough members have answered.
+
+`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`). The site sends no email about them and adds nobody to the newsletter.
+
+First-time setup, before deploying the page:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --file migrations/0007_partner_requests.sql
+```
+
+Read the latest requests:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "select * from partner_requests order by id desc limit 20"
+```
+
+To delete someone's request, use its `id`:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "delete from partner_requests where id = 1"
+```
 
 ## Member survey
 
