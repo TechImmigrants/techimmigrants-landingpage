@@ -149,3 +149,28 @@ test("the form treats only a confirmed save as success", async (t) => {
     await assert.rejects(sendFeedback(feedback), /not saved/);
   }
 });
+
+test("limits each network, apart from the other forms", async () => {
+  const { binding, rows } = database();
+  const keys: unknown[] = [];
+  const send = (status: number) => {
+    const request = new Request(URL_, {
+      method: "POST",
+      headers: { Origin: ORIGIN, "CF-Connecting-IP": "192.0.2.1" },
+      body: JSON.stringify(valid),
+    });
+    const GUARD = {
+      fetch: async (_: string, init: RequestInit) => {
+        keys.push(init.body);
+        return new Response(null, { status });
+      },
+    };
+    const context = { env: { FEEDBACK_DB: binding, GUARD }, request };
+    return onRequestPost(context as never) as unknown as Promise<Response>;
+  };
+
+  assert.equal((await send(429)).status, 429);
+  assert.equal(rows().length, 0);
+  assert.equal((await send(204)).status, 201);
+  assert.deepEqual(keys, ["feedback 192.0.2.1", "feedback 192.0.2.1"]);
+});
