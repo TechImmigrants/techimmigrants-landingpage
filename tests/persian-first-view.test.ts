@@ -21,6 +21,7 @@ test("the Persian homepage opens with the film and ends with the invitation to j
     "FilmHero",
     "TopicPicker",
     "Stories",
+    "LivesTeaser",
     "NextLive",
     "TestimonialsSection",
     "JoinBand",
