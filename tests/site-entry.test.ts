@@ -5,6 +5,7 @@ import test from "node:test";
 import { onRequest } from "../functions/_middleware.ts";
 import { englishSiteUrl, persianSiteUrl } from "../src/content/communityData.ts";
 import { homeNavigation } from "../src/english/content/navigation.ts";
+import { guestPath } from "../src/guest/content.ts";
 import { joinPath } from "../src/join/content.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
@@ -65,7 +66,10 @@ test("the shared addresses open Persian pages and nothing else redirects", async
   assert.deepEqual(await visit("/join?utm_source=video"), [302, "/fa/join?utm_source=video"]);
   assert.deepEqual(await visit("/lives"), [302, "/fa/lives"]);
   assert.deepEqual(await visit("/lives/?country=NL"), [302, "/fa/lives?country=NL"]);
+  assert.deepEqual(await visit("/guest"), [302, "/fa/guest"]);
+  assert.deepEqual(await visit("/guest/?utm_source=video"), [302, "/fa/guest?utm_source=video"]);
   for (const path of [
+    guestPath.fa, guestPath.en, "/guests", "/api/guest",
     persianSiteUrl, englishSiteUrl, "/en", joinPath.fa, joinPath.en,
     "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", "/audience", "/joined", "/api/join", "/favicon.ico",
   ]) {

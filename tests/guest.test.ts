@@ -1,0 +1,191 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+
+import { onRequestPost } from "../functions/api/guest.ts";
+import { sendGuestRequest } from "../src/guest/api.ts";
+import { guestPath } from "../src/guest/content.ts";
+import { limits, parseGuestRequest, webAddress } from "../src/guest/schema.ts";
+
+const ORIGIN = "https://techimmigrants.com";
+const valid = {
+  name: "سارا نمونه",
+  email: "a@example.com",
+  role: "Backend developer",
+  topic: "از اپلای تا آفر",
+  country: "NL",
+  link: "linkedin.com/in/example",
+  locale: "fa",
+  website: "",
+};
+
+const projectFile = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+/** The part of D1 the function uses, backed by SQLite and the real migration. */
+function database() {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(projectFile("migrations/0005_guest_requests.sql"));
+  const binding = {
+    prepare: (sql: string) => ({
+      bind: (...values: (string | null)[]) => ({
+        run: async () => sqlite.prepare(sql).run(...values),
+      }),
+    }),
+  };
+  return {
+    binding,
+    rows: () => sqlite.prepare("select * from guest_requests").all().map((row) => ({ ...row })),
+  };
+}
+
+function post(
+  body: unknown,
+  env: Record<string, unknown>,
+  headers: Record<string, string> = { Origin: ORIGIN },
+) {
+  const text = typeof body === "string" ? body : JSON.stringify(body);
+  const request = new Request(`${ORIGIN}/api/guest`, { method: "POST", headers, body: text });
+  return onRequestPost({ env, request } as never) as unknown as Promise<Response>;
+}
+
+test("saves what the person typed and the day, and nothing else", async () => {
+  const { binding, rows } = database();
+  const response = await post(
+    { ...valid, email: " A@Example.com ", name: "  سارا نمونه " },
+    { SURVEY_DB: binding },
+    { Origin: ORIGIN, "CF-Connecting-IP": "192.0.2.1", "User-Agent": "test" },
+  );
+
+  assert.equal(response.status, 201);
+  const [{ received_on, ...row }, ...others] = rows();
+  assert.equal(others.length, 0);
+  assert.deepEqual(row, {
+    id: 1,
+    name: "سارا نمونه",
+    email: "a@example.com",
+    role: "Backend developer",
+    topic: "از اپلای تا آفر",
+    country: "NL",
+    link: "https://linkedin.com/in/example",
+    locale: "fa",
+  });
+  assert.match(received_on as string, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("country and link are optional", async () => {
+  const { binding, rows } = database();
+  const body = { ...valid, country: null, link: "" };
+  assert.equal((await post(body, { SURVEY_DB: binding })).status, 201);
+  assert.equal(rows()[0].country, null);
+  assert.equal(rows()[0].link, null);
+});
+
+test("the longest answers in Persian fit", async () => {
+  const { binding, rows } = database();
+  const fill = (length: number) => "ی".repeat(length);
+  const body = {
+    ...valid,
+    name: fill(limits.name),
+    role: fill(limits.role),
+    topic: fill(limits.topic),
+    link: `https://example.com/${"x".repeat(limits.link - 20)}`,
+  };
+  assert.equal((await post(body, { SURVEY_DB: binding })).status, 201);
+  assert.equal(rows().length, 1);
+});
+
+test("names the first field that is missing, too long or malformed", () => {
+  const field = (input: unknown) => {
+    const result = parseGuestRequest(input);
+    return result.ok === false ? result.field : null;
+  };
+  assert.equal(field(valid), null);
+  assert.equal(field(null), "body");
+  assert.equal(field([]), "body");
+  for (const key of ["name", "role", "topic"] as const) {
+    for (const value of [undefined, 7, "", "   ", "x".repeat(limits[key] + 1)]) {
+      assert.equal(field({ ...valid, [key]: value }), key);
+    }
+  }
+  for (const email of [undefined, "", "nope", "a@b"]) assert.equal(field({ ...valid, email }), "email");
+  for (const country of ["", "ZZ", 7]) assert.equal(field({ ...valid, country }), "country");
+  for (const link of [7, "nope", "not a link", "javascript:alert(1)"]) {
+    assert.equal(field({ ...valid, link }), "link", String(link));
+  }
+});
+
+test("web addresses work without https and only as web addresses", () => {
+  assert.equal(webAddress("www.linkedin.com/in/a"), "https://www.linkedin.com/in/a");
+  assert.equal(webAddress(" http://example.com "), "http://example.com/");
+  for (const text of [
+    "", "example", "javascript:alert(1)", "data:text/html,x", "ftp://example.com",
+    "https://user:pass@example.com", "example.com/a b", `example.com/${"x".repeat(400)}`,
+  ]) {
+    assert.equal(webAddress(text), null, text);
+  }
+});
+
+test("stores nothing from another origin, a bad or oversized body, or a filled honeypot", async () => {
+  const { binding, rows } = database();
+  const status = async (body: unknown, headers?: Record<string, string>) =>
+    (await post(body, { SURVEY_DB: binding }, headers)).status;
+
+  assert.equal(await status(valid, {}), 403);
+  assert.equal(await status(valid, { Origin: "https://evil.example" }), 403);
+  assert.equal(await status("not json"), 400);
+  assert.equal(await status({ ...valid, topic: "" }), 400);
+  assert.equal(await status({ ...valid, padding: "x".repeat(9000) }), 413);
+  assert.equal(await status({ ...valid, website: "https://spam.example" }), 400);
+  assert.deepEqual(rows(), []);
+});
+
+test("slows down one network without using up its sign-up limit", async () => {
+  const { binding, rows } = database();
+  const keys: string[] = [];
+  const guard = (status: number) => ({
+    fetch: async (_url: string, init: RequestInit) => {
+      keys.push(String(init.body));
+      return new Response(null, { status });
+    },
+  });
+  const headers = { Origin: ORIGIN, "CF-Connecting-IP": "2001:db8:1:2:3:4:5:6" };
+
+  assert.equal((await post(valid, { SURVEY_DB: binding, GUARD: guard(429) }, headers)).status, 429);
+  assert.deepEqual(rows(), []);
+  assert.equal((await post(valid, { SURVEY_DB: binding, GUARD: guard(204) }, headers)).status, 201);
+  assert.deepEqual(keys, ["guest 2001:db8:1:2", "guest 2001:db8:1:2"]);
+});
+
+test("reports a failure when the database is missing or refuses the write", async (t) => {
+  t.mock.method(console, "error", () => {});
+  assert.equal((await post(valid, {})).status, 503);
+
+  const failing = {
+    prepare: () => ({ bind: () => ({ run: () => Promise.reject(new Error("D1_ERROR")) }) }),
+  };
+  assert.equal((await post(valid, { SURVEY_DB: failing })).status, 503);
+});
+
+test("the form treats only a confirmed save as success", async (t) => {
+  const request = { ...valid, locale: "fa" } as const;
+  const respond = (status: number) =>
+    t.mock.method(globalThis, "fetch", async () => new Response("{}", { status }));
+
+  respond(201);
+  await sendGuestRequest(request);
+  for (const status of [200, 400, 404, 429, 503]) {
+    respond(status);
+    await assert.rejects(sendGuestRequest(request), /not saved/);
+  }
+});
+
+test("the page exists in both languages and people can find it", () => {
+  assert.deepEqual(guestPath, { en: "/en/guest", fa: "/fa/guest" });
+  assert.match(projectFile("src/english/EnglishRoutes.tsx"), /path="\/en\/guest"[^]*?<GuestPage locale="en"/);
+  // Persian routes and links are relative to the /fa base path.
+  assert.match(projectFile("src/PersianRoutes.tsx"), /path="\/guest"[^]*?<GuestPage locale="fa"/);
+  for (const page of ["src/pages/Interviews.tsx", "src/components/landing/CommunitySection.tsx"]) {
+    assert.match(projectFile(page), /<Link to="\/guest"/, page);
+  }
+});

@@ -7,12 +7,12 @@
 // not a concrete static asset, ensuring direct navigation and browser
 // refresh on React Router subroutes (e.g. `/fa/workshops`) succeed.
 //
-// It also sends the addresses we share, `/`, `/join` and `/lives`, to their Persian
+// It also sends the addresses we share, `/`, `/join`, `/lives` and `/guest`, to their Persian
 // pages. The English pages have addresses of their own under `/en/`, so the
 // language switch never loops back.
 //
 // Behaviour:
-//   - `/`, `/join` and `/lives`    → redirect to `/fa/`, `/fa/join` and `/fa/lives`.
+//   - `/`, `/join`, `/lives` and `/guest` → redirect to `/fa/`, `/fa/join`, `/fa/lives` and `/fa/guest`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
 //   - Everything else              → pass through so the English
@@ -22,6 +22,7 @@
 //                                    keep in place of the script.
 
 import { persianSiteUrl } from "../src/content/communityData.ts";
+import { guestPath, guestShortPath } from "../src/guest/content.ts";
 import { joinPath, joinShortPath } from "../src/join/content.ts";
 import { livesPath, livesShortPath } from "../src/lives/content.ts";
 
@@ -58,6 +59,8 @@ const PERSIAN_PAGES: Record<string, string> = {
   [`${joinShortPath}/`]: joinPath.fa,
   [livesShortPath]: livesPath,
   [`${livesShortPath}/`]: livesPath,
+  [guestShortPath]: guestPath.fa,
+  [`${guestShortPath}/`]: guestPath.fa,
 };
 
 export const onRequest: PagesFunction<Env> = async (context) => {

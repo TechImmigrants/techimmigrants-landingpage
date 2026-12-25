@@ -5,6 +5,7 @@ import EnglishNotFound from "./EnglishNotFound";
 import { siteLinks } from "./content/site";
 import "./styles/index.css";
 
+const GuestPage = lazy(() => import("@/guest/GuestPage"));
 const JoinPage = lazy(() => import("@/join/JoinPage"));
 const SurveyPage = lazy(() => import("@/member-survey/SurveyPage"));
 const AudiencePage = lazy(() => import("@/member-survey/AudiencePage"));
@@ -20,6 +21,14 @@ export default function EnglishRoutes() {
         element={
           <Suspense fallback={null}>
             <JoinPage locale="en" />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/en/guest"
+        element={
+          <Suspense fallback={null}>
+            <GuestPage locale="en" />
           </Suspense>
         }
       />
