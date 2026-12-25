@@ -26,7 +26,7 @@ export function CommunitySection() {
               گروه تلگرام
             </h3>
             <p className="text-muted-foreground mb-6">
-              جایی برای پرسش و پاسخ، به اشتراک گذاشتن تجربیات و آشنایی با افراد همفکر. هر هفته مطالب مفید و آپدیت درباره مصاحبه‌های جدید منتشر می‌شه.
+              اینجا سؤال می‌پرسی، تجربه‌ت رو می‌گی و با آدم‌های هم‌فکر آشنا می‌شی. هر هفته هم مطالب مفید و خبر مصاحبه‌های جدید رو می‌ذاریم.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Users className="h-4 w-4" />
@@ -39,7 +39,7 @@ export function CommunitySection() {
                 rel="noopener noreferrer"
               >
                 <MessageCircle className="h-5 w-5" />
-                عضویت در گروه تلگرام
+                عضو گروه تلگرام شو
               </a>
             </Button>
           </div>
@@ -53,7 +53,7 @@ export function CommunitySection() {
               کانال یوتیوب
             </h3>
             <p className="text-muted-foreground mb-6">
-              تمام مصاحبه‌ها در کانال یوتیوب ما منتشر می‌شن. سابسکرایب کنید تا از مصاحبه‌های جدید و لایوها باخبر بشید.
+              همه‌ی مصاحبه‌ها توی کانال یوتیوب ما منتشر می‌شن. سابسکرایب کن تا از مصاحبه‌های جدید و لایوها باخبر بشی.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Youtube className="h-4 w-4" />
@@ -66,7 +66,7 @@ export function CommunitySection() {
                 rel="noopener noreferrer"
               >
                 <Youtube className="h-5 w-5" />
-                مشاهده کانال یوتیوب
+                کانال یوتیوب رو ببین
               </a>
             </Button>
           </div>
@@ -82,7 +82,7 @@ export function CommunitySection() {
           <Button size="lg" className="gap-2" asChild>
             <Link to="/survey">
               <MapPin className="h-5 w-5" />
-              شرکت در نظرسنجی
+              توی نظرسنجی شرکت کن
             </Link>
           </Button>
         </div>
