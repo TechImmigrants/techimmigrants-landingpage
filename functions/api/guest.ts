@@ -48,12 +48,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   if (await overLimit(env, "join", `guest ${visitor(request)}`)) return json({ error: "busy" }, 429);
 
   const { name, email, role, topic, country, link, locale } = parsed.request;
+  const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
   try {
+    // When our answer gets lost, people send the same request again. Keep one row and
+    // say it is saved. Yesterday counts too, for a retry just after midnight.
     await env.SURVEY_DB.prepare(
       `insert into guest_requests (received_on, name, email, role, topic, country, link, locale)
-       values (?, ?, ?, ?, ?, ?, ?, ?)`,
+       select ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8
+       where not exists (
+         select 1 from guest_requests
+         where received_on >= ?9 and email = ?3 and name = ?2 and role = ?4 and topic = ?5
+           and country is ?6 and link is ?7
+       )`,
     )
-      .bind(new Date().toISOString().slice(0, 10), name, email, role, topic, country, link, locale)
+      .bind(day(0), name, email, role, topic, country, link, locale, day(1))
       .run();
   } catch (error) {
     console.error("guest request write failed", error);

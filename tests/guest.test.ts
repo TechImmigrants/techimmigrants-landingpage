@@ -81,6 +81,27 @@ test("country and link are optional", async () => {
   assert.equal(rows()[0].link, null);
 });
 
+test("sending the same request again keeps one row and still says it is saved", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-25T23:59:00Z") });
+  const { binding, rows } = database();
+  const send = async (changes = {}) =>
+    (await post({ ...valid, country: null, link: "", ...changes }, { SURVEY_DB: binding })).status;
+
+  assert.equal(await send(), 201);
+  assert.equal(await send({ email: "A@example.com " }), 201);
+  t.mock.timers.setTime(Date.parse("2026-12-26T00:01:00Z"));
+  assert.equal(await send(), 201);
+  assert.equal(rows().length, 1);
+
+  // A corrected answer, someone else, or the same request days later is new.
+  const changes = [{ topic: "ویزا" }, { country: "NL" }, { link: "example.com" }, { email: "b@example.com" }];
+  for (const change of changes) assert.equal(await send(change), 201);
+  assert.equal(rows().length, 5);
+  t.mock.timers.setTime(Date.parse("2026-12-29T12:00:00Z"));
+  assert.equal(await send(), 201);
+  assert.equal(rows().length, 6);
+});
+
 test("the longest answers in Persian fit", async () => {
   const { binding, rows } = database();
   const fill = (length: number) => "ی".repeat(length);
