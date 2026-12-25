@@ -107,8 +107,8 @@ test("the mobile menu reuses liquid glass and aligns with the header edge", () =
   assert.match(mobileNav, /top:\s*calc\(100% \+ 1\.6rem\)/);
   assert.match(mobileNav, /inset-inline-end:\s*-0\.625rem/);
   assert.match(mobileNav, /backdrop-filter:\s*blur\(30px\)/);
-  assert.match(mobileNav, /--ti-liquid-start:\s*rgb\(var\(--light-rgb\) \/ 0\.86\)/);
-  assert.match(mobileNav, /--ti-liquid-end:\s*rgb\(var\(--light-rgb\) \/ 0\.7\)/);
+  assert.match(mobileNav, /--ti-liquid-start:\s*rgb\(var\(--light-rgb\) \/ 0\.98\)/);
+  assert.match(mobileNav, /--ti-liquid-end:\s*rgb\(var\(--light-rgb\) \/ 0\.95\)/);
   assert.match(headerControls, /padding-inline-start:\s*0\.75rem/);
   assert.match(headerControls, /padding-inline-end:\s*0\.55rem/);
   assert.doesNotMatch(mobileNav, /background:\s*var\(--surface-glass-strong\)/);

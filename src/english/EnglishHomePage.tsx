@@ -22,10 +22,6 @@ export default function EnglishHomePage() {
 
   return (
     <div className="ti" id="top" ref={pageRef}>
-      <a className="ti-skip" href="#main-content">
-        Skip to the main content
-      </a>
-
       <SiteHeader />
 
       <main id="main-content">

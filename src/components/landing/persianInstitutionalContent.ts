@@ -5,7 +5,6 @@ import {
   persianCommunityTagline,
   statsCountedOn,
 } from "@/content/communityData";
-import { mentors } from "@/data/mentors";
 import type { ImpactContent } from "@/english/content/metrics";
 import type { NavItem } from "@/english/content/navigation";
 
@@ -22,14 +21,12 @@ export const persianInstitutionalBrand = {
 
 export const persianInstitutionalNavigation: readonly NavItem[] = [
   { label: "لایوها", href: "/fa/lives" },
-  ...(mentors.length > 0 ? [{ label: "منتورها", href: "/fa/mentors" }] : []),
-  { label: "بلاگ", href: "/fa/blog" },
-  { label: "منابع", href: "/fa/resources" },
-  { label: "پروژه‌ها", href: "/fa/projects" },
+  { label: "منابع", href: "/fa/resources", covers: "/fa/blog/" },
   { label: "جامعه", href: "/fa/community" },
   { label: "مهمون لایو شو", href: "/fa/guest" },
-  { label: "عضو شو", href: "/fa/join" },
 ];
+
+export const persianInstitutionalJoin: NavItem = { label: "عضو شو", href: "/fa/join" };
 
 export const persianImpactContent: ImpactContent = {
   heading: {

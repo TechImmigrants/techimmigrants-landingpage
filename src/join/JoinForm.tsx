@@ -135,7 +135,7 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
           <div role="alert">
             {failed ? <p className="ti-field__error">{t.errors.failed}</p> : null}
           </div>
-          <button className="ti-button ti-button--primary" type="submit" disabled={sending}>
+          <button className="ti-button ti-button--join" type="submit" disabled={sending}>
             {sending ? t.submitting : t.submit}
           </button>
           <p>

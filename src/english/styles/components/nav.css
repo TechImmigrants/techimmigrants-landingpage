@@ -21,7 +21,12 @@
     color var(--motion-hover);
 }
 
-.ti-nav a:hover {
+.ti-nav a:hover,
+.ti-nav a[aria-current] {
   background: var(--neutral-0);
   color: var(--text-accent);
+}
+
+.ti-nav a[aria-current] {
+  background: var(--surface-accent-soft);
 }

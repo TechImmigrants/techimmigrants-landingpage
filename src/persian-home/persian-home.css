@@ -31,14 +31,8 @@
 
 .fa-home__join {
   min-height: 3.4rem;
-  justify-content: center;
   padding-inline: 2rem;
-  background: var(--amber-400);
   font-size: 1.125rem;
-}
-
-.fa-home .fa-home__join {
-  color: var(--navy-900);
 }
 
 /* Headline, film and join button */
