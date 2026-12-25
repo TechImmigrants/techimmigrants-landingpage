@@ -7,7 +7,7 @@ export function TopicPicker() {
 
   return (
     <section className="fa-home__section ti-shell" aria-labelledby="topics-title">
-      <h2 id="topics-title">الان کجای مسیر گیر کردی؟</h2>
+      <h2 id="topics-title">الان کجای مسیر هستی؟</h2>
 
       <div className="fa-topics__choices" role="group" aria-labelledby="topics-title">
         {topics.map((topic) => (
