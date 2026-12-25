@@ -94,6 +94,4 @@ const fa: GuestContent = {
 
 export const guestContent: Record<GuestLocale, GuestContent> = { en, fa };
 
-/** The short address we share. functions/_middleware.ts sends it to the Persian page. */
-export const guestShortPath = "/guest";
 export const guestPath: Record<GuestLocale, string> = { en: "/en/guest", fa: "/fa/guest" };

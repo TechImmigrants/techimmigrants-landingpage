@@ -79,6 +79,5 @@ const fa: JoinContent = {
 };
 
 export const joinContent: Record<JoinLocale, JoinContent> = { en, fa };
-/** The short address we share. functions/_middleware.ts sends it to the Persian page. */
-export const joinShortPath = "/join";
+
 export const joinPath: Record<JoinLocale, string> = { en: "/en/join", fa: "/fa/join" };

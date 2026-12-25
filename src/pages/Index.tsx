@@ -12,7 +12,7 @@ import "@/persian-home/persian-home.css";
 
 /** Sections that used to be on this page. Shared links to them still work. */
 const movedSections: Record<string, string> = {
-  "#interviews": "/interviews",
+  "#interviews": "/lives",
   "#resources": "/resources",
   "#community": "/community",
   "#reach": "/community#reach",
