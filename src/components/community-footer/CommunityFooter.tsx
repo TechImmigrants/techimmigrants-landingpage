@@ -148,6 +148,11 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
                 </a>
               </li>
             ))}
+            <li>
+              <a className={cn(linkClasses, "flex")} href={content.partners.href}>
+                {content.partners.label}
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -201,15 +206,6 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
           locale === "en" ? "[font-family:var(--font-mono)]" : "font-sans",
         )}
       >
-        <a
-          className={cn(
-            "community-footer__partners py-1 text-sm font-semibold text-white/80 underline underline-offset-4 hover:text-white",
-            focusRing,
-          )}
-          href={content.partners.href}
-        >
-          {content.partners.label}
-        </a>
         <span>
           © {copyrightYear[locale].format(new Date())} {content.brandName}
         </span>

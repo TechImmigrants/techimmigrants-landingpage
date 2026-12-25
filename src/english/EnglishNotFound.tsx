@@ -16,6 +16,9 @@ export default function EnglishNotFound() {
           <li>
             <a href="/en/guest">Be a guest</a>
           </li>
+          <li>
+            <a href="/en/partners">Partner with us</a>
+          </li>
         </ul>
       </main>
     </MemberPage>

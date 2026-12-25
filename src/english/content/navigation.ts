@@ -12,6 +12,7 @@ export const pageNavigation: NavItem[] = [
   { label: "Community reach", href: "#reach" },
   { label: "Channels", href: "#community" },
   { label: "Be a guest", href: "/en/guest" },
+  { label: "Partner with us", href: "/en/partners" },
 ];
 
 /** The same links for pages other than the homepage. */
