@@ -6,6 +6,7 @@ import { CountryOptions } from "./CountryOptions";
 import {
   COUNTRY_UNDISCLOSED,
   MAX_HELP,
+  MAX_ROLE_OTHER,
   multiChoice,
   requiredFields,
   singleChoice,
@@ -27,6 +28,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
 
   const [country, setCountry] = useState("");
   const [single, setSingle] = useState<Partial<Record<SingleField, string>>>({});
+  const [roleOther, setRoleOther] = useState("");
   const [multi, setMulti] = useState<Record<MultiField, string[]>>({
     help: [],
     channels: [],
@@ -78,6 +80,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         country,
         ...single,
         ...multi,
+        roleOther: single.role === "other" ? roleOther : "",
         website,
       });
       onSent();
@@ -136,6 +139,25 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
             );
           })}
         </div>
+        {field === "role" && single.role === "other" ? (
+          <div className="ti-field ti-field--write-in">
+            <label className="ti-field__label" htmlFor={`${uid}-role-other`}>
+              {t.questions.roleOther.label}
+              <small>{t.optional}</small>
+            </label>
+            <input
+              className="ti-input"
+              id={`${uid}-role-other`}
+              name="roleOther"
+              type="text"
+              dir="auto"
+              autoComplete="off"
+              maxLength={MAX_ROLE_OTHER}
+              value={roleOther}
+              onChange={(event) => setRoleOther(event.target.value)}
+            />
+          </div>
+        ) : null}
         {errorText(field)}
       </fieldset>
     );
