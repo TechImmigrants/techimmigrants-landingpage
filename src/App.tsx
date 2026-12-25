@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { PageError } from "./components/PageError";
 import { resolveAppLocale } from "./routing/appLocale";
 import { PageTitle } from "./routing/PageTitle";
+import { ScrollToTop } from "./routing/ScrollToTop";
 
 const EnglishRoutes = lazy(() => import("./english/EnglishRoutes"));
 const PersianRoutes = lazy(() => import("./PersianRoutes"));
@@ -19,6 +20,7 @@ const App = () => {
   return (
     <BrowserRouter basename={isPersian ? "/fa" : undefined}>
       <PageTitle locale={locale} />
+      <ScrollToTop />
       <PageError locale={locale}>
         <Suspense
           fallback={
