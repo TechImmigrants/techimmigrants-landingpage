@@ -1,5 +1,5 @@
 import { Menu } from "lucide-react";
-import type { MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { currentPage, joinLink, pageNavigation, type NavItem } from "../content/navigation";
 
 function close(event: MouseEvent<HTMLAnchorElement>) {
@@ -19,8 +19,28 @@ export function MobileNav({
   join = joinLink,
   menuLabel = "Navigation menu",
 }: MobileNavProps) {
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const onPointerDown = ({ target }: PointerEvent) => {
+      if (!ref.current?.contains(target as Node)) ref.current?.removeAttribute("open");
+    };
+    const onKeyDown = ({ key }: KeyboardEvent) => {
+      if (key !== "Escape" || !ref.current?.open) return;
+      ref.current.open = false;
+      ref.current.querySelector("summary")?.focus();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
   return (
-    <details className="ti-mobile-nav">
+    <details className="ti-mobile-nav" ref={ref}>
       <summary aria-label={menuLabel}>
         <Menu aria-hidden="true" />
       </summary>
