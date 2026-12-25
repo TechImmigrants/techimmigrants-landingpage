@@ -4,7 +4,6 @@ const video = (youtubeId: string, seconds: number) =>
   `https://www.youtube.com/watch?v=${youtubeId}&t=${seconds}s`;
 
 export const intro = {
-  pageTitle: "چک‌لیست رزومه | تک ایمیگرنتس",
   title: "رزومه‌ت رو قبل از فرستادن با این چک‌لیست مرور کن",
   lead: "کسی که رزومه‌ت رو باز می‌کنه، اول فقط چند ثانیه نگاهش می‌کنه. این چک‌لیست کمک می‌کنه توی همون چند ثانیه معلوم بشه چه کاره‌ای و چرا به اون شغل می‌خوری.",
   people:

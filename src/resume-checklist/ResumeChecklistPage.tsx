@@ -10,7 +10,7 @@ const paths = { en: englishSiteUrl, fa: checklistPath };
 
 export default function ResumeChecklistPage() {
   return (
-    <MemberPage locale="fa" paths={paths} title={intro.pageTitle}>
+    <MemberPage locale="fa" paths={paths}>
       <main className="ti-shell ti-checklist">
         <header>
           <h1>{intro.title}</h1>

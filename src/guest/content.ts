@@ -5,7 +5,6 @@ export type GuestLocale = "en" | "fa";
 const persianNumber = new Intl.NumberFormat("fa-IR");
 
 const en = {
-  pageTitle: "Be a guest | Tech Immigrants",
   title: "Be our next live guest",
   lead: `People from more than ${atLeast.countries} countries have shared their story on our lives. If you've moved for a tech job, or you're on your way, yours can help someone too.`,
   facts: [
@@ -49,7 +48,6 @@ const en = {
 export type GuestContent = typeof en;
 
 const fa: GuestContent = {
-  pageTitle: "مهمون لایو شو | تک ایمیگرنتس",
   title: "مهمون لایو بعدی ما باش",
   lead: `تا حالا آدم‌هایی از بیش از ${persianNumber.format(atLeast.countries)} کشور توی لایوهای ما داستانشون رو گفتن. اگه با کار توی تکنولوژی مهاجرت کردی یا توی مسیرشی، تجربه‌ی تو هم به درد یکی می‌خوره.`,
   facts: [

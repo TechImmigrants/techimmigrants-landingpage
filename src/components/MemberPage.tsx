@@ -11,8 +11,6 @@ interface MemberPageProps {
   locale: "en" | "fa";
   /** Address of this page in each language, for the language switch. */
   paths: Record<"en" | "fa", string>;
-  /** Not used: titles are in routing/pages.ts. */
-  title?: string;
   children: ReactNode;
 }
 

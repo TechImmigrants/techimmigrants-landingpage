@@ -3,7 +3,6 @@ import { checklistPath } from "../resume-checklist/content.ts";
 export type JoinLocale = "en" | "fa";
 
 const en = {
-  pageTitle: "Join us | Tech Immigrants",
   title: "Join Tech Immigrants",
   lead: "Get our newsletter, events and opportunities by email.",
   email: "Email",
@@ -41,7 +40,6 @@ export type JoinContent = typeof en & {
 };
 
 const fa: JoinContent = {
-  pageTitle: "عضو شو | تک ایمیگرنتس",
   title: "عضو تک ایمیگرنتس شو",
   lead: "خبرنامه، رویدادها و فرصت‌ها رو با ایمیل بگیر.",
   gift: {

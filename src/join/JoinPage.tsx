@@ -13,7 +13,7 @@ export default function JoinPage({ locale }: { locale: JoinLocale }) {
   const [joined, setJoined] = useState(false);
 
   return (
-    <MemberPage locale={locale} paths={joinPath} title={t.pageTitle}>
+    <MemberPage locale={locale} paths={joinPath}>
       <main className="ti-shell ti-survey ti-join">
         {joined ? (
           <JoinThanks locale={locale} />
