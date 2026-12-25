@@ -46,6 +46,10 @@ npx wrangler pages deploy --branch main
 
 `wrangler.toml` connects both databases on every production deploy, so change bindings there, not in the Cloudflare dashboard. Preview deploys (any other `--branch`) have no databases: both forms show an error there. Use the local steps below to test them.
 
+## Addresses
+
+Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/blog`. English pages are under `/en/`, except `/survey` and `/audience`. The redirects are in `functions/_middleware.ts`; add a new Persian-only section there too.
+
 ## Persian homepage
 
 `/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.

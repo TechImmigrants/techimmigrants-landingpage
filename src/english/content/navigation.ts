@@ -9,11 +9,13 @@ export const pageNavigation: NavItem[] = [
   { label: "How it works", href: "#how-it-works" },
   { label: "The path", href: "#journey" },
   { label: "Community reach", href: "#reach" },
-  { label: "Join", href: "#community" },
+  { label: "Channels", href: "#community" },
+  { label: "Be a guest", href: "/en/guest" },
+  { label: "Join", href: "/en/join" },
 ];
 
 /** The same links for pages other than the homepage. */
 export const homeNavigation: NavItem[] = pageNavigation.map((item) => ({
   ...item,
-  href: `${englishSiteUrl}${item.href}`,
+  href: item.href.startsWith("#") ? `${englishSiteUrl}${item.href}` : item.href,
 }));

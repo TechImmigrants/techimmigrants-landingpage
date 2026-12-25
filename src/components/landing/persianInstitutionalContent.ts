@@ -21,12 +21,14 @@ export const persianInstitutionalBrand = {
 } as const;
 
 export const persianInstitutionalNavigation: readonly NavItem[] = [
-  { label: "مصاحبه‌ها", href: "/fa/interviews" },
+  { label: "لایوها", href: "/fa/lives" },
   ...(mentors.length > 0 ? [{ label: "منتورها", href: "/fa/mentors" }] : []),
   { label: "بلاگ", href: "/fa/blog" },
   { label: "منابع", href: "/fa/resources" },
   { label: "پروژه‌ها", href: "/fa/projects" },
   { label: "جامعه", href: "/fa/community" },
+  { label: "مهمون لایو شو", href: "/fa/guest" },
+  { label: "عضو شو", href: "/fa/join" },
 ];
 
 export const persianImpactContent: ImpactContent = {

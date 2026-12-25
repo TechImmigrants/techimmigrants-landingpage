@@ -13,6 +13,8 @@
 //
 // Behaviour:
 //   - `/`, `/join`, `/lives` and `/guest` → redirect to `/fa/`, `/fa/join`, `/fa/lives` and `/fa/guest`.
+//   - Sections that only exist in Persian, like `/interviews` or
+//     `/blog/some-post`           → redirect to the same address under `/fa/`.
 //   - Paths with a file extension  → pass through to the static asset.
 //   - `/fa/*` (no file extension)  → serve `/fa/index.html` (SPA entry).
 //   - Everything else              → pass through so the English
@@ -63,6 +65,13 @@ const PERSIAN_PAGES: Record<string, string> = {
   [`${guestShortPath}/`]: guestPath.fa,
 };
 
+/** Sections without an English version, so their address works without `/fa` too. */
+const PERSIAN_SECTIONS =
+  /^\/(blog|community|interviews|mentors|projects|resources|resume-checklist|workshops)(\/|$)/;
+
+const persianAddress = (path: string) =>
+  PERSIAN_PAGES[path] ?? (PERSIAN_SECTIONS.test(path) ? `/fa${path}` : undefined);
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
 
@@ -74,7 +83,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return context.next();
   }
 
-  const persianPage = PERSIAN_PAGES[url.pathname];
+  const persianPage = persianAddress(url.pathname);
   if (persianPage) {
     // Temporary, so browsers don't remember it if the address changes later.
     return new Response(null, {
