@@ -52,7 +52,7 @@ test("every section that left the Persian homepage has a page and a working old 
 test("every picture and film the Persian homepage names is in the site", () => {
   const files = [
     ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
-    ...testimonials.map((person) => person.avatar),
+    ...testimonials.flatMap(({ id }) => [".mp4", ".jpg", ".fa.vtt"].map((end) => `/members/${id}${end}`)),
     "/home/intro-v9.mp4",
     "/home/intro-cover.jpg",
     "/home/intro-v9.fa.vtt",

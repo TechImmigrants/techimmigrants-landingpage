@@ -56,7 +56,7 @@ Persian is the main language: `/` opens `/fa/`, and an address without a languag
 
 ## Persian homepage
 
-`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran. The Persian font is in `public/fonts` for the same reason: the page must not wait for Google.
+`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Each member's own video, picture and captions are in `public/members`, cut from the live named next to their quote. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran. The Persian font is in `public/fonts` for the same reason: the page must not wait for Google.
 
 The next live comes from `src/data/youtube-events.json` and stays until two hours after its start. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
 
