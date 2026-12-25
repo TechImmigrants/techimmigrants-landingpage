@@ -58,6 +58,7 @@ const en = {
         other: "Something else",
       },
     } as ChoiceQuestion,
+    roleOther: { label: "What do you do?" },
     experience: {
       label: "How long have you worked in tech?",
       options: {
@@ -182,6 +183,7 @@ const fa: SurveyContent = {
         other: "یه چیز دیگه",
       },
     },
+    roleOther: { label: "کارت چیه؟ همین‌جا بنویس" },
     experience: {
       label: "چند ساله توی صنعت تک کار می‌کنی؟",
       options: {

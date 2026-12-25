@@ -126,6 +126,11 @@
   font-weight: 400;
 }
 
+.ti-field--write-in {
+  max-width: 28rem;
+  margin-top: var(--space-1);
+}
+
 .ti-input {
   width: 100%;
   min-height: 3rem;

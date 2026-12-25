@@ -102,12 +102,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   const statements = [
     env.SURVEY_DB.prepare(
       `insert into survey_responses
-         (id, answered_on, locale, country, stage, role, experience,
+         (id, answered_on, locale, country, stage, role, role_other, experience,
           workplace, help, channels)
-       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).bind(
       crypto.randomUUID(), today, locale,
-      answers.country, answers.stage, answers.role, answers.experience,
+      answers.country, answers.stage, answers.role, answers.roleOther, answers.experience,
       answers.workplace, JSON.stringify(answers.help), JSON.stringify(answers.channels),
     ),
   ];

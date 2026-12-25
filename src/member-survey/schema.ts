@@ -36,11 +36,14 @@ export type MultiField = keyof typeof multiChoice;
 
 export const requiredFields = ["country", "stage", "role", "experience"] as const;
 export const MAX_HELP = 3;
+export const MAX_ROLE_OTHER = 80;
 
 export interface SurveyAnswers {
   country: string;
   stage: string;
   role: string;
+  /** What someone wrote after choosing "Something else", in their own words. */
+  roleOther: string | null;
   experience: string;
   workplace: string | null;
   help: string[];
@@ -98,6 +101,12 @@ export function parseSubmission(input: unknown): ParseResult {
   }
   if (multis.help.length > MAX_HELP) return { ok: false, field: "help" };
 
+  // Kept only with "Something else": the box is hidden for every other role.
+  const written = body.roleOther ?? "";
+  if (typeof written !== "string") return { ok: false, field: "roleOther" };
+  const roleOther =
+    singles.role === "other" ? written.replace(/\s+/g, " ").trim().slice(0, MAX_ROLE_OTHER) : "";
+
   let contact: SurveyContact | null = null;
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (email) {
@@ -113,6 +122,7 @@ export function parseSubmission(input: unknown): ParseResult {
       country: body.country,
       stage: singles.stage!,
       role: singles.role!,
+      roleOther: roleOther || null,
       experience: singles.experience!,
       workplace: singles.workplace,
       ...multis,
