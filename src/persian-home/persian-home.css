@@ -29,6 +29,13 @@
   text-underline-offset: 0.3em;
 }
 
+.fa-stories .fa-home__link,
+.fa-lives-teaser + .fa-home__link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
 .fa-home__join,
 .fa-live__button {
   min-height: 3.4rem;
