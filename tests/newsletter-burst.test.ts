@@ -24,13 +24,16 @@ function site() {
     }),
   };
   const env: Record<string, unknown> = { SURVEY_DB, KIT_API_KEY: "test-key", KIT_FORM_ID: "42" };
-  const kit = { room: Infinity, calls: 0, list: new Set<string>() };
+  const kit = { room: Infinity, calls: 0, tagsAsked: 0, list: new Set<string>() };
 
   async function run(handler: unknown, path: string, headers: object, body?: object) {
     const original = { fetch: globalThis.fetch, error: console.error };
     const background: Promise<unknown>[] = [];
-    globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
       kit.calls++;
+      const { pathname } = new URL(url);
+      if (pathname === "/v4/tags") kit.tagsAsked++;
+      if (pathname.startsWith("/v4/tags")) return Response.json({ tag: { id: 7 } });
       if (kit.list.size >= kit.room) return new Response("Retry later", { status: 429 });
       kit.list.add(JSON.parse(init.body as string).email_address);
       return Response.json({ subscriber: { state: "active" } }, { status: 201 });
@@ -64,11 +67,14 @@ test("everyone who signs up during a rush reaches Kit once it has room again", a
   kit.room = 10;
   for (let n = 0; n < 100; n++) assert.equal(await signUp(`p${n}@example.com`), 201);
   assert.equal(waiting(), 90);
-  // One call per person: a refused call isn't followed by more.
-  assert.equal(kit.calls, 100);
+  // One call for each person refused, and three for the others: a refused call isn't followed by more.
+  assert.equal(kit.calls, 90 + 10 * 3);
 
   kit.room = Infinity;
-  for (let run = 0; run < 3; run++) assert.equal(await sync(), 204);
+  kit.tagsAsked = 0;
+  for (let run = 0; run < 5; run++) assert.equal(await sync(), 204);
+  // Everyone in a run shares the tag that was looked up once.
+  assert.equal(kit.tagsAsked, 5);
   assert.equal(waiting(), 0);
   assert.equal(kit.list.size, 100);
 });

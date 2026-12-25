@@ -18,6 +18,9 @@ const TIMEOUT_MS = 10_000;
 /** Each signup also takes along one that is still waiting, in case the schedule stops. */
 const PER_SIGNUP = 2;
 
+/** Tags carry the country's Persian name, so the list in Kit can be filtered by country. */
+const countryNames = new Intl.DisplayNames(["fa"], { type: "region" });
+
 /** Kit takes 120 calls a minute for the whole site and answers 429 beyond that. */
 class KitBusy extends Error {}
 
@@ -35,7 +38,19 @@ async function call(env: KitEnv, path: string, body: unknown) {
   return response.json();
 }
 
-async function addToKit(env: KitEnv, { email, locale, country }: Signup) {
+/** The id of a country's tag. Kit creates the tag, or returns the one it already has. */
+async function countryTag(env: KitEnv, country: string, known: Map<string, number>) {
+  let id = known.get(country);
+  if (id === undefined) {
+    const name = countryNames.of(country) ?? country;
+    const { tag } = (await call(env, "/tags", { name })) as { tag: { id: number } };
+    id = tag.id;
+    known.set(country, id);
+  }
+  return id;
+}
+
+async function addToKit(env: KitEnv, { email, locale, country }: Signup, tags: Map<string, number>) {
   const fields = country ? { language: locale, country } : { language: locale };
   const { subscriber } = (await call(env, "/subscribers", {
     email_address: email,
@@ -46,6 +61,10 @@ async function addToKit(env: KitEnv, { email, locale, country }: Signup) {
   // unsubscribed has to confirm by email, which adding them to the form sends.
   if (subscriber.state !== "active") {
     await call(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: email });
+  }
+  if (country) {
+    const tag = await countryTag(env, country, tags);
+    await call(env, `/tags/${tag}/subscribers`, { email_address: email });
   }
 }
 
@@ -63,9 +82,10 @@ export async function sendWaiting(db: D1Database, env: KitEnv, limit: number, fi
     .bind(first, limit)
     .all<Signup>();
 
+  const tags = new Map<string, number>();
   for (const signup of results) {
     try {
-      await addToKit(env, signup);
+      await addToKit(env, signup, tags);
       await db
         .prepare("update newsletter_signups set synced_on = ? where email = ?")
         .bind(today, signup.email)
