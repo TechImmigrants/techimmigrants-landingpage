@@ -4,7 +4,7 @@
 
 Practical tips on interviews, resumes, job market, and immigration — from real community experience.
 
-**Read online:** [techimmigrants.com/fa/blog](https://techimmigrants.com/fa/blog)
+**Read online:** [techimmigrants.com/fa/resources](https://techimmigrants.com/fa/resources)
 
 ---
 
@@ -32,4 +32,4 @@ published_at: 2026-05-15
 ---
 ```
 
-Posts added here will also be published on the [website](https://techimmigrants.com/fa/blog).
+Posts added here are also published on the [website](https://techimmigrants.com/fa/resources). Add the address of a new post to `src/routing/pages.ts` too.

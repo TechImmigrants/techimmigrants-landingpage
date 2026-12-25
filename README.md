@@ -2,7 +2,7 @@
 
 Website for the [Tech Immigrants](https://techimmigrants.com) community — a volunteer-driven community sharing real immigration and tech career experiences from Iranians working in the tech industry worldwide.
 
-The Persian community site, including its articles, interviews, resources, and workshops, is served at `/fa/`. The English homepage is served at `/en/`. `techimmigrants.com` itself redirects to `/fa/`, because most members read Persian.
+The Persian community site, including its lives, articles and resources, is served at `/fa/`. The English homepage is served at `/en/`. `techimmigrants.com` itself redirects to `/fa/`, because most members read Persian.
 
 ## Tech Stack
 
@@ -25,16 +25,16 @@ npm run dev
 
 Blog posts and interviews are files in this repository, built into the site. Publishing a change means committing it and deploying.
 
-- **Blog posts:** add a numbered Markdown file to `blog/`. See [blog/README.md](blog/README.md) for the format.
-- **Interviews:** add an entry at the top of `src/data/interviews.json`, which is ordered newest first. `role` is one of the roles in `src/data/videos.ts`; use `null` for `role` or `country` when it is not known.
+- **Blog posts:** add a numbered Markdown file to `blog/`, and its address to `src/routing/pages.ts`. Posts are listed on `/fa/resources`. See [blog/README.md](blog/README.md) for the format.
+- **Videos of lives:** add an entry at the top of `src/data/interviews.json`, which is ordered newest first. `role` is one of the roles in `src/data/videos.ts`; use `null` for `role` or `country` when it is not known. The lives page takes the titles people search for from this file.
 
 `npm test` checks the format of both.
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/`, `/join`, `/lives` and `/guest` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits an English and a Persian HTML entry. `functions/_middleware.ts` runs for every request: it redirects short and moved addresses, gives each page its own title and share card, writes `/sitemap.xml`, and answers unknown addresses with a "not found" page and status 404. `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see all of that.
 
-A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
+A missing file gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
 Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
 
@@ -48,19 +48,23 @@ npx wrangler pages deploy --branch main
 
 ## Addresses
 
-Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/blog`. English pages are under `/en/`, except `/survey`. `/partners` opens the English page, because we share it with companies. The redirects are in `functions/_middleware.ts`; add a new Persian-only section there too.
+Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/resources`. English pages are under `/en/`, except `/survey`. `/partners` opens the English page, because we share it with companies.
+
+`src/routing/pages.ts` lists every page with its title, description and share text. A page that isn't in it answers 404, so add new pages there; `npm test` compares it with the routes and the blog. `src/routing/redirects.ts` has the addresses that moved, for example `/interviews` to `/lives`, and `/blog` and `/projects` to `/resources`.
+
+`/fa/workshops` says that no workshop is open. When one is, write its page and remove `unlisted` from its entry in `pages.ts`.
 
 ## Persian homepage
 
-`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.
+`/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran. The Persian font is in `public/fonts` for the same reason: the page must not wait for Google.
 
-The next live comes from `src/data/youtube-events.json` and disappears once it starts. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
+The next live comes from `src/data/youtube-events.json` and stays until two hours after its start. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
 
 ## Lives and guests
 
-`/fa/lives` shows everyone who joined a live on a map and in a list, with a link to their video. `/lives` is the short address to share, and `?country=NL` opens one country. `src/lives/guests.json` holds the people.
+`/fa/lives` shows everyone who joined a live on a map and in a list, with a link to their video. `/lives` is the short address to share, and `?country=NL` opens one country. People can also search the titles of the videos. `src/lives/guests.json` holds the people.
 
-After a live, add each guest to that file, and their photo to `public/lives` as a 128×128 WebP named after the `id`. Then update the totals in `src/lives/content.ts`; `npm test` says when they are off. A country that has no guests yet also needs a name in `src/lives/guests.ts` and a shape in `src/lives/world.json`.
+After a live, add its title to `src/data/interviews.json`, each guest to `src/lives/guests.json`, and their photo to `public/lives` as a 128×128 WebP named after the `id`. Then update the totals in `src/lives/content.ts`; `npm test` says when they are off. A country that has no guests yet also needs a name in `src/lives/guests.ts` and a shape in `src/lives/world.json`.
 
 ## Partners
 
