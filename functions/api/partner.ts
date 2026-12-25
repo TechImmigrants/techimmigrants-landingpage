@@ -1,0 +1,71 @@
+// POST /api/partner  → stores one request to work with us.
+//
+// Uses the D1 binding SURVEY_DB (see README, "Partners"). Sends nothing.
+
+import { parsePartnerRequest } from "../../src/partners/schema.ts";
+import { overLimit, type GuardEnv } from "../_shared/guard.ts";
+import { readLimited } from "../_shared/readLimited.ts";
+import { visitor } from "../_shared/visitor.ts";
+
+interface Env extends GuardEnv {
+  SURVEY_DB?: D1Database;
+}
+
+// Room for the longest answers in Persian, which takes two bytes a letter.
+const MAX_BODY_BYTES = 8 * 1024;
+
+const json = (body: unknown, status: number) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
+  if (request.headers.get("Origin") !== new URL(request.url).origin) {
+    return json({ error: "forbidden" }, 403);
+  }
+
+  const text = await readLimited(request, MAX_BODY_BYTES);
+  if (text === null) return json({ error: "invalid", field: "body" }, 413);
+
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "invalid", field: "body" }, 400);
+  }
+
+  const parsed = parsePartnerRequest(body);
+  if (parsed.ok === false) return json({ error: "invalid", field: parsed.field }, 400);
+
+  // Hidden field that people never see. Refuse instead of pretending to save, so
+  // a browser that autofills it can't make someone's request vanish silently.
+  if ((body as Record<string, unknown>).website) return json({ error: "rejected" }, 400);
+
+  if (!env.SURVEY_DB) {
+    console.error("partner request not saved: SURVEY_DB is not bound");
+    return json({ error: "unavailable" }, 503);
+  }
+
+  // Counted apart from sign-ups, so no form uses up another's limit.
+  if (await overLimit(env, "join", `partner ${visitor(request)}`)) return json({ error: "busy" }, 429);
+
+  const { kinds, company, name, email, link, message, locale } = parsed.request;
+  const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
+  try {
+    // When our answer gets lost, people send the same request again. Keep one row and
+    // say it is saved. Yesterday counts too, for a retry just after midnight.
+    await env.SURVEY_DB.prepare(
+      `insert into partner_requests (received_on, kinds, company, name, email, link, message, locale)
+       select ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8
+       where not exists (
+         select 1 from partner_requests
+         where received_on >= ?9 and kinds = ?2 and company = ?3 and name = ?4 and email = ?5
+           and link is ?6 and message is ?7
+       )`,
+    )
+      .bind(day(0), kinds.join(","), company, name, email, link, message, locale, day(1))
+      .run();
+  } catch (error) {
+    console.error("partner request write failed", error);
+    return json({ error: "unavailable" }, 503);
+  }
+  return json({ ok: true }, 201);
+};

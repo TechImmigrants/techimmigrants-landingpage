@@ -10,7 +10,9 @@ import { countryName } from "@/member-survey/countries";
 import { ResultBars } from "@/member-survey/ResultBars";
 import { MIN_GROUP, type ResultField, type SurveyResults } from "@/member-survey/results";
 import "@/member-survey/member-survey.css";
-import { partnersContent, partnersEmail, partnersPath, type PartnersLocale } from "./content";
+import { partnersContent, partnersPath, type PartnersLocale } from "./content";
+import { PartnerForm } from "./PartnerForm";
+import { partnershipKinds } from "./schema";
 import "./partners.css";
 
 const followers = {
@@ -24,7 +26,6 @@ const channels = Object.keys(followers) as (keyof typeof followers)[];
 
 export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
   const t = partnersContent[locale];
-  const mailto = `mailto:${partnersEmail}?subject=${encodeURIComponent(t.emailSubject)}`;
 
   return (
     <MemberPage locale={locale} paths={partnersPath}>
@@ -32,7 +33,7 @@ export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
         <header>
           <h1>{t.title}</h1>
           <p className="ti-lead">{t.lead}</p>
-          <ActionButton href={mailto}>{t.email}</ActionButton>
+          <ActionButton href="#request">{t.start}</ActionButton>
         </header>
 
         <section aria-labelledby="partners-reach">
@@ -60,7 +61,7 @@ export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
 
         <section aria-labelledby="partners-ideas">
           <h2 id="partners-ideas">{t.ideas.title}</h2>
-          <ItemList items={t.ideas.items} />
+          <ItemList items={partnershipKinds.map((kind) => t.ideas.items[kind])} />
         </section>
 
         <section aria-labelledby="partners-principles">
@@ -68,15 +69,8 @@ export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
           <ItemList items={t.principles.items} />
         </section>
 
-        <section aria-labelledby="partners-closing">
-          <h2 id="partners-closing">{t.closing.title}</h2>
-          <p>{t.closing.body}</p>
-          <p>
-            {t.emailHint}{" "}
-            <a className="ti-partners__address" href={mailto} dir="ltr">
-              {partnersEmail}
-            </a>
-          </p>
+        <section id="request" aria-labelledby="partners-form">
+          <PartnerForm locale={locale} />
         </section>
       </main>
     </MemberPage>
@@ -85,7 +79,7 @@ export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
 
 function ItemList({ items }: { items: { title: string; body: string }[] }) {
   return (
-    <ul className={cx("ti-partners__items", items.length === 4 && "ti-partners__items--pairs")}>
+    <ul className={cx("ti-partners__items", items.length % 2 === 0 && "ti-partners__items--pairs")}>
       {items.map(({ title, body }) => (
         <li key={title}>
           <h3>{title}</h3>
