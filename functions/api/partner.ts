@@ -4,9 +4,9 @@
 // about each new request through the GUARD binding.
 
 import { partnerNotice } from "../../src/partners/notice.ts";
-import { parsePartnerRequest, type PartnerRequest } from "../../src/partners/schema.ts";
+import { parsePartnerRequest } from "../../src/partners/schema.ts";
 import { overLimit, type GuardEnv } from "../_shared/guard.ts";
-import { notify } from "../_shared/notify.ts";
+import { tellSahar } from "../_shared/notify.ts";
 import { readLimited } from "../_shared/readLimited.ts";
 import { visitor } from "../_shared/visitor.ts";
 
@@ -16,9 +16,6 @@ interface Env extends GuardEnv {
 
 // Room for the longest answers in Persian, which takes two bytes a letter.
 const MAX_BODY_BYTES = 8 * 1024;
-
-/** After this many in a day, new requests are only saved, so nobody can flood the inbox. */
-const NOTICES_A_DAY = 20;
 
 const json = (body: unknown, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -70,22 +67,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUnti
     )
       .bind(day(0), kinds.join(","), company, name, email, link, message, locale, day(1))
       .run();
-    if (meta.changes) waitUntil(tellSahar(db, env, parsed.request, day(0)));
+    if (meta.changes) waitUntil(tellSahar(db, env, "partner_requests", partnerNotice(parsed.request)));
   } catch (error) {
     console.error("partner request write failed", error);
     return json({ error: "unavailable" }, 503);
   }
   return json({ ok: true }, 201);
 };
-
-async function tellSahar(db: D1Database, env: Env, request: PartnerRequest, today: string) {
-  try {
-    const row = await db
-      .prepare("select count(*) as today from partner_requests where received_on = ?")
-      .bind(today)
-      .first<{ today: number }>();
-    if (row && row.today <= NOTICES_A_DAY) await notify(env, partnerNotice(request));
-  } catch (error) {
-    console.error("notice not sent", error);
-  }
-}
