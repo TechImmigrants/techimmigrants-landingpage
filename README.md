@@ -72,7 +72,7 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 
 `/en/partners` and `/fa/partners` tell companies and communities what we can do together, with a form at the end. The text is in `src/partners/content.ts`, and the kinds of partnership, which are also the form's choices, are in `src/partners/schema.ts`. The survey totals appear there once enough members have answered.
 
-`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`), and adds nobody to the newsletter. The worker in `workers/site-helper` then emails Sahar, and replying to that email answers the person who sent the request. After 20 requests in a day, the rest are saved without an email.
+`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`), and adds nobody to the newsletter. The worker in `workers/site-helper` then emails Sahar, and replying to that email answers the person who sent the request. It is addressed to sahar@techimmigrants.com, so Gmail sends the reply from there. After 20 requests in a day, the rest are saved without an email.
 
 First-time setup, before deploying the page. `NOTIFY_TO` is the address that gets the emails, and it must be a verified destination address in Cloudflare Email Routing:
 
