@@ -1,3 +1,4 @@
+import interviews from "../data/interviews.json" with { type: "json" };
 import { inPersian } from "./format.ts";
 import guestList from "./guests.json" with { type: "json" };
 
@@ -98,15 +99,23 @@ export const countGuests = (people: readonly Guest[]) => people.filter(({ host }
 export const livesIn = (guest: Guest, year: string) =>
   guest.lives.filter((live) => !year || live.year === Number(year));
 
+const titles = new Map(interviews.map(({ youtubeId, title }) => [youtubeId, title]));
+
+/** The video's title on YouTube. A few lives aren't in interviews.json and have none. */
+export const liveTitle = ({ youtubeId }: Live) => (youtubeId ? titles.get(youtubeId) : undefined);
+
 /** Makes Arabic letters, half spaces and Latin digits match what people type. */
 const normalize = (text: string) =>
   text
     .toLowerCase()
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")
+    .replace(/آ/g, "ا")
     .replace(/\u200c/g, " ")
     .replace(/\d/g, (digit) => inPersian(Number(digit)))
     .trim();
+
+const wordsOf = (text: string) => normalize(text).split(/\s+/).filter(Boolean);
 
 const searchText = new Map(
   guests.map((guest) => [
@@ -118,7 +127,7 @@ const searchText = new Map(
         guest.company,
         guest.field && fields[guest.field],
         countryName(guest),
-        ...guest.lives.map(({ year }) => year),
+        ...guest.lives.flatMap((live) => [live.year, liveTitle(live)]),
       ]
         .filter(Boolean)
         .join(" "),
@@ -127,12 +136,20 @@ const searchText = new Map(
 );
 
 export function filterGuests({ text, country, year, field }: Filters) {
-  const wanted = normalize(text);
+  const wanted = wordsOf(text);
   return guests.filter(
     (guest) =>
-      (!wanted || searchText.get(guest.id)?.includes(wanted)) &&
+      wanted.every((word) => searchText.get(guest.id)?.includes(word)) &&
       (!country || guest.country === country) &&
       (!field || guest.field === field) &&
       livesIn(guest, year).length > 0,
   );
+}
+
+/** The title, when it is what the search found. It tells people why the guest is listed. */
+export function matchingTitle(live: Live, text: string) {
+  const title = liveTitle(live);
+  if (!title) return undefined;
+  const searched = normalize(title);
+  return wordsOf(text).some((word) => searched.includes(word)) ? title : undefined;
 }

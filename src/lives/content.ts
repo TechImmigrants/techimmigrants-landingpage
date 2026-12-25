@@ -1,3 +1,4 @@
+import { guestPath } from "../guest/content.ts";
 import { inPersian } from "./format.ts";
 
 export const livesPath = "/fa/lives";
@@ -11,9 +12,11 @@ const countryCount = inPersian(guestTotals.countries);
 
 export const livesPage = {
   documentTitle: "همه‌ی لایوها و مهمون‌ها | تک ایمیگرنتس",
+  label: "لایوها",
   title: `${guestCount} مهمون از ${countryCount} کشور`,
   lead: "روی یه کشور بزن تا ببینی کی اونجا زندگی می‌کنه، بعد لایوش رو توی یوتیوب ببین.",
   note: "هر مهمون یک بار شمرده شده و کشورها مال زمان لایو هستن. سحر میزبان لایوهاست و جزو مهمون‌ها حساب نشده.",
+  invitation: { text: "تو هم تجربه‌ای داری؟", link: "مهمون لایو بعدی ما باش", href: guestPath.fa },
 };
 
 /** The countries with the most guests, for the homepage. A test keeps the counts and faces true. */

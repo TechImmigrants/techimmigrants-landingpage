@@ -21,6 +21,7 @@ import {
   guestRole,
   guests,
   livesIn,
+  matchingTitle,
   years,
   type Filters,
   type Guest,
@@ -93,6 +94,7 @@ export default function LivesPage() {
       <Navbar />
       <main>
         <div className="fa-lives__inner ti-shell">
+          <p className="fa-lives__label">{livesPage.label}</p>
           <h1>{livesPage.title}</h1>
           <p className="fa-lives__lead">{livesPage.lead}</p>
 
@@ -107,8 +109,8 @@ export default function LivesPage() {
             <input
               type="search"
               value={typed}
-              placeholder="اسم، شغل یا شرکت"
-              aria-label="جست‌وجوی مهمون"
+              placeholder="اسم، شغل، شرکت یا موضوع"
+              aria-label="جست‌وجوی مهمون یا موضوع"
               onChange={(event) => setTyped(event.target.value)}
             />
             {choiceNames.map((name) => (
@@ -138,7 +140,7 @@ export default function LivesPage() {
 
           <ul className="fa-lives__people">
             {cards.map((guest) => (
-              <GuestCard key={guest.id} guest={guest} year={year} />
+              <GuestCard key={guest.id} guest={guest} year={year} text={text} />
             ))}
           </ul>
           {cards.length < people.length ? (
@@ -146,6 +148,12 @@ export default function LivesPage() {
               نمایش همه‌ی {inPersian(count)} مهمون
             </button>
           ) : null}
+          <p className="fa-lives__invitation">
+            {livesPage.invitation.text}{" "}
+            <a className="fa-home__link" href={livesPage.invitation.href}>
+              {livesPage.invitation.link}
+            </a>
+          </p>
           <p className="fa-lives__note">{livesPage.note}</p>
         </div>
         <JoinBand />
@@ -186,7 +194,7 @@ function FilterSelect({ name, filters, onChange }: FilterSelectProps) {
   );
 }
 
-function GuestCard({ guest, year }: { guest: Guest; year: string }) {
+function GuestCard({ guest, year, text }: { guest: Guest; year: string; text: string }) {
   const lives = livesIn(guest, year);
   const role = guestRole(guest);
 
@@ -212,7 +220,9 @@ function GuestCard({ guest, year }: { guest: Guest; year: string }) {
           {[countryName(guest), guest.role && guest.field && fields[guest.field]].filter(Boolean).join(" · ")}
         </p>
         <p className="fa-guest__lives">
-          {lives.map(({ youtubeId, year: liveYear }, index) => {
+          {lives.map((live, index) => {
+            const { youtubeId, year: liveYear } = live;
+            const title = matchingTitle(live, text);
             const sameYear = lives.filter((live) => live.year === liveYear);
             const number =
               sameYear.length > 1 ? ` (${inPersian(sameYear.indexOf(lives[index]) + 1)})` : "";
@@ -221,11 +231,10 @@ function GuestCard({ guest, year }: { guest: Guest; year: string }) {
                 key={youtubeId}
                 className="fa-home__link"
                 href={videoUrl(youtubeId)}
-                aria-label={`لایو ${inPersian(liveYear)}${number} با ${guestName(guest)}`}
+                aria-label={`${title ?? `لایو ${inPersian(liveYear)}${number}`} با ${guestName(guest)}`}
                 {...externalLinkProps(videoUrl(youtubeId))}
               >
-                لایو {inPersian(liveYear)}
-                {number}
+                {title ? <bdi>{title}</bdi> : `لایو ${inPersian(liveYear)}${number}`}
               </a>
             ) : (
               <span key={index}>{inPersian(liveYear)}، ویدیو خصوصیه</span>
