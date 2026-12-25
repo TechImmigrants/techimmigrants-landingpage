@@ -1,24 +1,26 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { MemberPage } from "@/components/MemberPage";
+import { englishSiteUrl, persianSiteUrl } from "@/content/communityData";
 
-const NotFound = () => {
-  const location = useLocation();
+const paths = { en: englishSiteUrl, fa: persianSiteUrl };
 
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">این صفحه پیدا نشد.</p>
-        <a href="/fa/" className="text-primary underline hover:text-primary/90">
-          برگرد به صفحه‌ی اصلی
-        </a>
-      </div>
-    </div>
+    <MemberPage locale="fa" paths={paths} title="صفحه پیدا نشد | تک ایمیگرنتس">
+      <main className="ti-shell ti-not-found">
+        <h1>این صفحه پیدا نشد</h1>
+        <p className="ti-lead">شاید آدرسش عوض شده یا اشتباه تایپ شده. از یکی از این‌ها ادامه بده:</p>
+        <ul>
+          <li>
+            <a href={persianSiteUrl}>صفحه‌ی اصلی</a>
+          </li>
+          <li>
+            <a href="/fa/lives">لایوها</a>
+          </li>
+          <li>
+            <a href="/fa/resources">منابع</a>
+          </li>
+        </ul>
+      </main>
+    </MemberPage>
   );
-};
-
-export default NotFound;
+}
