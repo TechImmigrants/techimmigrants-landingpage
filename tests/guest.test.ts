@@ -5,6 +5,7 @@ import test from "node:test";
 
 import { onRequestPost } from "../functions/api/guest.ts";
 import { sendGuestRequest } from "../src/guest/api.ts";
+import helper from "../workers/site-helper/index.ts";
 import { guestPath } from "../src/guest/content.ts";
 import { limits, parseGuestRequest, webAddress } from "../src/guest/schema.ts";
 
@@ -29,7 +30,8 @@ function database() {
   const binding = {
     prepare: (sql: string) => ({
       bind: (...values: (string | null)[]) => ({
-        run: async () => sqlite.prepare(sql).run(...values),
+        run: async () => ({ meta: sqlite.prepare(sql).run(...values) }),
+        first: async () => sqlite.prepare(sql).get(...values),
       }),
     }),
   };
@@ -39,14 +41,18 @@ function database() {
   };
 }
 
-function post(
+async function post(
   body: unknown,
   env: Record<string, unknown>,
   headers: Record<string, string> = { Origin: ORIGIN },
 ) {
   const text = typeof body === "string" ? body : JSON.stringify(body);
   const request = new Request(`${ORIGIN}/api/guest`, { method: "POST", headers, body: text });
-  return onRequestPost({ env, request } as never) as unknown as Promise<Response>;
+  const background: Promise<unknown>[] = [];
+  const waitUntil = (work: Promise<unknown>) => background.push(work);
+  const response = (await onRequestPost({ env, request, waitUntil } as never)) as unknown as Response;
+  await Promise.all(background);
+  return response;
 }
 
 test("saves what the person typed and the day, and nothing else", async () => {
@@ -71,6 +77,36 @@ test("saves what the person typed and the day, and nothing else", async () => {
     locale: "fa",
   });
   assert.match(received_on as string, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("Sahar gets one email about a new request and can reply to it", async (t) => {
+  const logged = t.mock.method(console, "error", () => {});
+  const { binding, rows } = database();
+  const emails: Record<string, string>[] = [];
+  const env = {
+    JOIN: { limit: async () => ({ success: true }) },
+    EMAIL: {
+      send: async (email: Record<string, string>) => {
+        if (email.subject.includes("خراب")) throw new Error("E_DELIVERY_FAILED");
+        emails.push(email);
+      },
+    },
+    NOTIFY_TO: "sahar@example.com",
+  };
+  const GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), env as never) };
+
+  for (let n = 0; n < 2; n++) assert.equal((await post(valid, { SURVEY_DB: binding, GUARD })).status, 201);
+  assert.equal(emails.length, 1);
+  const [email] = emails;
+  assert.deepEqual([email.to, email.replyTo], ["sahar@example.com", "a@example.com"]);
+  assert.equal(email.subject, "درخواست مهمونی لایو: سارا نمونه");
+  for (const part of ["Backend developer", "هلند", "https://linkedin.com/in/example", "از اپلای تا آفر"]) {
+    assert.ok(email.text.includes(part), part);
+  }
+
+  // A failed email doesn't lose the request.
+  assert.equal((await post({ ...valid, name: "خراب" }, { SURVEY_DB: binding, GUARD })).status, 201);
+  assert.deepEqual([rows().length, emails.length, logged.mock.callCount()], [2, 1, 1]);
 });
 
 test("country and link are optional", async () => {
@@ -165,8 +201,8 @@ test("slows down one network without using up its sign-up limit", async () => {
   const { binding, rows } = database();
   const keys: string[] = [];
   const guard = (status: number) => ({
-    fetch: async (_url: string, init: RequestInit) => {
-      keys.push(String(init.body));
+    fetch: async (url: string, init: RequestInit) => {
+      if (url.endsWith("/join")) keys.push(String(init.body));
       return new Response(null, { status });
     },
   });

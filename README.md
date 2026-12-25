@@ -148,7 +148,7 @@ npx wrangler pages dev
 - `/guest`: the short address to share. It redirects to `/fa/guest`.
 - `/api/guest`: saves the request (`functions/api/guest.ts`)
 
-Requests are stored in the `guest_requests` table of the survey database (`SURVEY_DB`), apart from the survey answers and the newsletter. The site sends no email about them and adds nobody to the newsletter.
+Requests are stored in the `guest_requests` table of the survey database (`SURVEY_DB`), apart from the survey answers and the newsletter. Sahar gets an email about each one, the same way as for [partners](#partners). Nobody is added to the newsletter.
 
 First-time setup, before deploying the page:
 

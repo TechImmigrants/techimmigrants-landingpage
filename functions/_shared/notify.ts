@@ -11,11 +11,24 @@ export interface Notice {
 }
 
 const TIMEOUT_MS = 10_000;
+/** After this many requests in a day, the rest are only saved, so nobody can flood the inbox. */
+const NOTICES_A_DAY = 20;
 
-/** What this is about is already saved, so a failure is only logged. */
-export async function notify(env: GuardEnv, notice: Notice) {
+/** Call this once the request is in its table. A failure is only logged. */
+export async function tellSahar(
+  db: D1Database,
+  env: GuardEnv,
+  table: "guest_requests" | "partner_requests",
+  notice: Notice,
+) {
   if (!env.GUARD) return;
   try {
+    const row = await db
+      .prepare(`select count(*) as today from ${table} where received_on = ?`)
+      .bind(new Date().toISOString().slice(0, 10))
+      .first<{ today: number }>();
+    if (!row || row.today > NOTICES_A_DAY) return;
+
     const response = await env.GUARD.fetch("https://guard/notify", {
       method: "POST",
       body: JSON.stringify(notice),
