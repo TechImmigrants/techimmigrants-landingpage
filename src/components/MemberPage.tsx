@@ -11,21 +11,17 @@ interface MemberPageProps {
   locale: "en" | "fa";
   /** Address of this page in each language, for the language switch. */
   paths: Record<"en" | "fa", string>;
-  title: string;
+  /** Not used: titles are in routing/pages.ts. */
+  title?: string;
   children: ReactNode;
 }
 
-/** Header, footer and page title for a page that exists in both languages. */
-export function MemberPage({ locale, paths, title, children }: MemberPageProps) {
+/** Header and footer for a page that exists in both languages. */
+export function MemberPage({ locale, paths, children }: MemberPageProps) {
   useEffect(() => {
-    const previous = document.title;
-    document.title = title;
     document.body.classList.add("ti-page-active");
-    return () => {
-      document.title = previous;
-      document.body.classList.remove("ti-page-active");
-    };
-  }, [title]);
+    return () => document.body.classList.remove("ti-page-active");
+  }, []);
 
   return (
     <div

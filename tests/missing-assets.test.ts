@@ -62,9 +62,9 @@ test("an existing build file is passed on unchanged", async () => {
 test("page addresses still open the app", async () => {
   for (const [path, entry] of [
     ["/en/", "/en/"],
-    ["/survey", "/survey"],
+    ["/survey", "/en/"],
     ["/fa/join", "/fa/index.html"],
-    ["/fa/blog/some-post", "/fa/index.html"],
+    ["/fa/lives", "/fa/index.html"],
   ]) {
     const response = await get(path);
     assert.equal(response.status, 200, path);

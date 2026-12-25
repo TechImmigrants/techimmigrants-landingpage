@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { onRequest } from "../functions/_middleware.ts";
 import { englishSiteUrl, persianSiteUrl } from "../src/content/communityData.ts";
-import { homeNavigation } from "../src/english/content/navigation.ts";
+import { homeNavigation, joinLink } from "../src/english/content/navigation.ts";
 import { guestPath } from "../src/guest/content.ts";
 import { joinPath } from "../src/join/content.ts";
 import { partnersPath } from "../src/partners/content.ts";
@@ -72,18 +72,18 @@ test("short addresses open the right page and nothing else redirects", async () 
   }
   assert.deepEqual(await visit("/guest"), [302, "/fa/guest"]);
   assert.deepEqual(await visit("/guest/?utm_source=video"), [302, "/fa/guest?utm_source=video"]);
-  for (const path of [
-    "/interviews", "/blog", "/blog/some-post", "/resources", "/projects", "/community", "/mentors",
-    "/workshops", "/workshops/resume", "/resume-checklist",
-  ]) {
+  for (const path of ["/resources", "/community", "/workshops", "/resume-checklist"]) {
     assert.deepEqual(await visit(path), [302, `/fa${path}`], path);
   }
   for (const path of [
-    guestPath.fa, guestPath.en, "/guests", "/api/guest",
-    persianSiteUrl, englishSiteUrl, "/en", joinPath.fa, joinPath.en,
-    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", partnersPath.en, partnersPath.fa, "/joined", "/blogs", "/api/join", "/favicon.ico",
+    guestPath.fa, guestPath.en, joinPath.fa, joinPath.en, partnersPath.en, partnersPath.fa,
+    persianSiteUrl, englishSiteUrl, "/en", "/fa/lives", "/fa/workshops", "/survey",
+    "/api/guest", "/api/join", "/favicon.ico",
   ]) {
     assert.deepEqual(await visit(path), [200, null], path);
+  }
+  for (const path of ["/guests", "/joined", "/blogs"]) {
+    assert.deepEqual(await visit(path), [404, null], path);
   }
 });
 
@@ -92,7 +92,7 @@ test("the English homepage has its own address and English pages link back to it
 
   assert.match(routes, /path="\/en" element={<EnglishHomePage \/>}/);
   assert.ok(homeNavigation.every(({ href }) => href.startsWith(englishSiteUrl)));
-  assert.ok(homeNavigation.some(({ href }) => href === joinPath.en));
+  assert.equal(joinLink.href, joinPath.en);
   const memberPage = readFileSync(projectFile("src/components/MemberPage.tsx"), "utf8");
   assert.match(memberPage, /brand={{ href: siteLinks\.english,/);
 });

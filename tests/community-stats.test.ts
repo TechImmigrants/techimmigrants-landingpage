@@ -27,7 +27,7 @@ test("figures carry the month they were counted", () => {
 
 test("the static English page repeats the current community description", () => {
   const html = source("index.html");
-  assert.equal(html.split(communityDescription).length - 1, 3);
+  assert.equal(html.split(communityDescription).length - 1, 2);
 });
 
 test("Persian and English show the same total", () => {

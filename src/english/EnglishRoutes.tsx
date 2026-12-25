@@ -1,54 +1,32 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { lazy } from "react";
+import { Route, Routes } from "react-router-dom";
+import { Elsewhere } from "@/routing/Elsewhere";
 import EnglishHomePage from "./EnglishHomePage";
-import EnglishNotFound from "./EnglishNotFound";
-import { siteLinks } from "./content/site";
 import "./styles/index.css";
 
+// Every address here is also in routing/pages.ts, except the last one.
+const EnglishNotFound = lazy(() => import("./EnglishNotFound"));
 const GuestPage = lazy(() => import("@/guest/GuestPage"));
 const JoinPage = lazy(() => import("@/join/JoinPage"));
-const SurveyPage = lazy(() => import("@/member-survey/SurveyPage"));
 const PartnersPage = lazy(() => import("@/partners/PartnersPage"));
+const SurveyPage = lazy(() => import("@/member-survey/SurveyPage"));
 
 export default function EnglishRoutes() {
   return (
     <Routes>
       <Route path="/en" element={<EnglishHomePage />} />
-      {/* Only seen with `npm run dev`: the live site sends "/" to the Persian homepage. */}
-      <Route path="/" element={<Navigate to={siteLinks.english} replace />} />
+      <Route path="/en/guest" element={<GuestPage locale="en" />} />
+      <Route path="/en/join" element={<JoinPage locale="en" />} />
+      <Route path="/en/partners" element={<PartnersPage locale="en" />} />
+      <Route path="/survey" element={<SurveyPage locale="en" />} />
       <Route
-        path="/en/join"
+        path="*"
         element={
-          <Suspense fallback={null}>
-            <JoinPage locale="en" />
-          </Suspense>
+          <Elsewhere>
+            <EnglishNotFound />
+          </Elsewhere>
         }
       />
-      <Route
-        path="/en/guest"
-        element={
-          <Suspense fallback={null}>
-            <GuestPage locale="en" />
-          </Suspense>
-        }
-      />
-      <Route
-        path="/survey"
-        element={
-          <Suspense fallback={null}>
-            <SurveyPage locale="en" />
-          </Suspense>
-        }
-      />
-      <Route
-        path="/en/partners"
-        element={
-          <Suspense fallback={null}>
-            <PartnersPage locale="en" />
-          </Suspense>
-        }
-      />
-      <Route path="*" element={<EnglishNotFound />} />
     </Routes>
   );
 }

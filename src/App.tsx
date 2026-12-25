@@ -1,15 +1,11 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
+import { PageError } from "./components/PageError";
 import { resolveAppLocale } from "./routing/appLocale";
+import { PageTitle } from "./routing/PageTitle";
 
 const EnglishRoutes = lazy(() => import("./english/EnglishRoutes"));
 const PersianRoutes = lazy(() => import("./PersianRoutes"));
-
-const queryClient = new QueryClient();
 
 const App = () => {
   const locale = resolveAppLocale(window.location.pathname);
@@ -21,23 +17,20 @@ const App = () => {
   }, [isPersian, locale]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter basename={isPersian ? "/fa" : undefined}>
-          <Suspense
-            fallback={
-              <div className="min-h-screen bg-background" aria-live="polite">
-                <span className="sr-only">Loading Tech Immigrants</span>
-              </div>
-            }
-          >
-            {isPersian ? <PersianRoutes /> : <EnglishRoutes />}
-          </Suspense>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <BrowserRouter basename={isPersian ? "/fa" : undefined}>
+      <PageTitle locale={locale} />
+      <PageError locale={locale}>
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-background" role="status">
+              <span className="sr-only">{isPersian ? "در حال باز شدن…" : "Loading Tech Immigrants"}</span>
+            </div>
+          }
+        >
+          {isPersian ? <PersianRoutes /> : <EnglishRoutes />}
+        </Suspense>
+      </PageError>
+    </BrowserRouter>
   );
 };
 

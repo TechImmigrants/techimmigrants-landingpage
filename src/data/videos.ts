@@ -21,32 +21,6 @@ export const ROLES: GuestRole[] = [
   "Student",
 ];
 
-export const ROLE_LABELS: Record<GuestRole, string> = {
-  "Backend": "بک‌اند",
-  "Frontend": "فرانت‌اند",
-  "Mobile": "موبایل",
-  "Data": "داده",
-  "Product Manager": "مدیر محصول",
-  "DevOps / SRE": "دواپس",
-  "Designer": "طراح",
-  "Founder": "بنیان‌گذار",
-  "Student": "دانشجو",
-};
-
-export interface Video {
-  id: string;
-  title: string;
-  guestName: string;
-  guestRole: GuestRole | null;
-  country: string | null;
-  youtubeId: string;
-  recordedAt: string;
-  shortDescription: string;
-  tags: string[];
-  relatedResourceIds?: string[];
-  featured?: boolean;
-}
-
 export const COUNTRY_LABELS: Record<string, string> = {
   "UK": "انگلستان",
   "uk": "انگلستان",
@@ -79,5 +53,3 @@ export const COUNTRY_LABELS: Record<string, string> = {
   "Malaysia": "مالزی",
   "Hong Kong": "هنگ‌کنگ",
 };
-
-export const videos: Video[] = [];
