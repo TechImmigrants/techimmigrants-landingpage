@@ -60,9 +60,9 @@ test("an existing build file is passed on unchanged", async () => {
 });
 
 test("a part of the film is passed on unchanged, so Safari can play it", async () => {
-  const headers = { "Content-Range": "bytes 0-1/7179873", "Content-Type": "video/mp4" };
+  const headers = { "Content-Range": "bytes 0-1/21380979", "Content-Type": "video/mp4" };
   const part = new Response("ab", { status: 206, headers });
-  const request = new Request(`${ORIGIN}/home/intro-v9.mp4`, { headers: { Range: "bytes=0-1" } });
+  const request = new Request(`${ORIGIN}/home/intro-v9-1080p.mp4`, { headers: { Range: "bytes=0-1" } });
 
   assert.equal(await onRequest({ next: async () => part, request } as never), part);
 });

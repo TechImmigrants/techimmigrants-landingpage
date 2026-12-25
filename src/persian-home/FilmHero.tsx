@@ -26,7 +26,6 @@ export function FilmHero() {
         <div className="fa-hero__film">
           <video
             ref={filmRef}
-            src="/home/intro-v9.mp4"
             poster="/home/intro-cover.jpg"
             preload="none"
             playsInline
@@ -34,6 +33,9 @@ export function FilmHero() {
             tabIndex={started ? 0 : -1}
             aria-label={hero.film}
           >
+            {/* Phones get the lighter file. A browser that ignores "media" takes it too. */}
+            <source src="/home/intro-v9-720p.mp4" type="video/mp4" media="(max-width: 760px)" />
+            <source src="/home/intro-v9-1080p.mp4" type="video/mp4" />
             <track kind="captions" src="/home/intro-v9.fa.vtt" srcLang="fa" label="فارسی" />
           </video>
           {started ? null : (
