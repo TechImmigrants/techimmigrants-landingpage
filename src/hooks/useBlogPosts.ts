@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { parseBlogPost, sortNewestFirst } from "@/lib/blogPosts";
 import type { BlogPost } from "@/data/blog";
 
@@ -12,7 +12,7 @@ async function loadPosts(): Promise<BlogPost[]> {
   return sortNewestFirst(sources.map(parseBlogPost));
 }
 
-function useAllPosts() {
+export function useBlogPosts() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -30,18 +30,8 @@ function useAllPosts() {
   return { posts, loading, error };
 }
 
-export function useBlogPosts(tag?: string | null) {
-  const { posts, loading, error } = useAllPosts();
-  const filtered = useMemo(
-    () => (tag ? posts.filter((post) => post.tags.includes(tag)) : posts),
-    [posts, tag],
-  );
-
-  return { posts: filtered, loading, error };
-}
-
 export function useBlogPost(slug: string | undefined) {
-  const { posts, loading, error } = useAllPosts();
+  const { posts, loading, error } = useBlogPosts();
   const post = posts.find((item) => item.slug === slug) ?? null;
 
   return { post, loading, error };
