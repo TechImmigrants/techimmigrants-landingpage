@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { sendFailure } from "@/lib/sendForm";
 import { cn } from "@/lib/utils";
 import { sendFeedback } from "@/feedback/api";
+import { feedbackErrors } from "@/feedback/content";
 import { MAX_MESSAGE, type ReferralId } from "@/feedback/schema";
 
 const persianNumber = new Intl.NumberFormat("fa-IR");
@@ -48,7 +50,7 @@ export function FeedbackSection() {
       setReferral("");
     } catch (cause) {
       console.error(cause);
-      setError("پیامت ذخیره نشد. متنت همین‌جا مونده؛ لطفاً چند لحظه دیگه دوباره امتحان کن.");
+      setError(feedbackErrors[sendFailure(cause)]);
     } finally {
       // Cleared either way, so a browser that autofilled it doesn't block a retry.
       setWebsite("");

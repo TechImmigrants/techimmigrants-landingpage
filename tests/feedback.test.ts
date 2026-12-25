@@ -5,7 +5,9 @@ import test from "node:test";
 
 import { onRequestPost } from "../functions/api/feedback.ts";
 import { sendFeedback } from "../src/feedback/api.ts";
+import { feedbackErrors } from "../src/feedback/content.ts";
 import { MAX_MESSAGE, parseFeedback } from "../src/feedback/schema.ts";
+import { sendFailure } from "../src/lib/sendForm.ts";
 
 const URL_ = "https://techimmigrants.com/api/feedback";
 const ORIGIN = "https://techimmigrants.com";
@@ -148,6 +150,19 @@ test("the form treats only a confirmed save as success", async (t) => {
     respond(status);
     await assert.rejects(sendFeedback(feedback), /not saved/);
   }
+});
+
+test("the form says it wasn't saved only when the server refused it", async (t) => {
+  const feedback = { rating: null, message: "سلام", referral: null, website: "" };
+  const shownAfter = async (answer: () => Promise<Response>) => {
+    t.mock.method(globalThis, "fetch", answer);
+    return sendFeedback(feedback).then(() => null, (error) => feedbackErrors[sendFailure(error)]);
+  };
+
+  assert.match((await shownAfter(async () => new Response("{}", { status: 503 }))) ?? "", /ذخیره نشد/);
+  const timeout = await shownAfter(() => Promise.reject(new DOMException("timed out", "TimeoutError")));
+  assert.match(timeout ?? "", /معلوم نیست/);
+  assert.doesNotMatch(timeout ?? "", /ذخیره نشد/);
 });
 
 test("limits each network, apart from the other forms", async () => {
