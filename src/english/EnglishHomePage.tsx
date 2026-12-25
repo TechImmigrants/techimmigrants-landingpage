@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { CommunityFooter } from "@/components/community-footer/CommunityFooter";
+import { useHashSection } from "@/hooks/useHashSection";
 import { SiteHeader } from "./components/SiteHeader";
 import { useRevealOnScroll } from "./hooks/useRevealOnScroll";
 import { ChannelsSection } from "./sections/ChannelsSection";
@@ -14,6 +15,7 @@ import { TopicTicker } from "./sections/TopicTicker";
 export default function EnglishHomePage() {
   const pageRef = useRef<HTMLDivElement>(null);
   useRevealOnScroll(pageRef);
+  useHashSection();
 
   useEffect(() => {
     document.body.classList.add("ti-page-active");
