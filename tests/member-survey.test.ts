@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { MIN_GROUP, MIN_TOTAL, buildResults, share } from "../src/member-survey/results.ts";
-import { countryCodes, parseSubmission } from "../src/member-survey/schema.ts";
+import { MAX_ROLE_OTHER, countryCodes, parseSubmission } from "../src/member-survey/schema.ts";
 import { surveyContent } from "../src/member-survey/content.ts";
 import { multiChoice, singleChoice } from "../src/member-survey/schema.ts";
 
@@ -30,6 +30,19 @@ test("rejects missing, unknown and malformed answers by field", () => {
   assert.equal(field({ ...valid, channels: "telegram" }), "channels");
   assert.equal(field({ ...valid, help: ["cv", "jobs", "meetups", "workshops"] }), "help");
   assert.equal(field({ ...valid, email: "nope", consent: true }), "email");
+});
+
+test("keeps a written role only with \"Something else\", and never insists on one", () => {
+  const written = (input: object) => {
+    const result = parseSubmission({ ...valid, ...input });
+    return result.ok ? result.answers.roleOther : result.field;
+  };
+  assert.equal(written({ role: "other", roleOther: " Data\n teacher " }), "Data teacher");
+  assert.equal(written({ role: "other", roleOther: "x".repeat(500) })?.length, MAX_ROLE_OTHER);
+  assert.equal(written({ role: "other", roleOther: "   " }), null);
+  assert.equal(written({ role: "other" }), null);
+  assert.equal(written({ role: "product", roleOther: "Teacher" }), null);
+  assert.equal(written({ role: "other", roleOther: ["Teacher"] }), "roleOther");
 });
 
 test("never keeps an email without explicit consent", () => {

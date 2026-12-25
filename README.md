@@ -75,12 +75,13 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 - `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
-Answers are stored in a Cloudflare D1 database bound as `SURVEY_DB`. Results stay hidden until 50 members have answered, and groups smaller than 10 are never shown.
+Answers are stored in a Cloudflare D1 database bound as `SURVEY_DB`. Results stay hidden until 50 members have answered, and groups smaller than 10 are never shown. What people write after choosing "Something else" as their role is saved with their answers (`role_other`) and never shown on the site.
 
 First-time setup:
 
 1. `npx wrangler d1 create ti-member-survey --location weur`
 2. `npx wrangler d1 execute ti-member-survey --remote --file migrations/0001_member_survey.sql`
+   and the same with `migrations/0006_survey_role_other.sql`, which adds the box for a role that isn't in the list. Run it before deploying a version that has the box, or answers can't be saved.
 3. Put the new database's id under `SURVEY_DB` in `wrangler.toml`, and redeploy.
 
 Run it locally, including the database:
@@ -88,6 +89,7 @@ Run it locally, including the database:
 ```sh
 npm run build
 npx wrangler d1 execute SURVEY_DB --local --file migrations/0001_member_survey.sql
+npx wrangler d1 execute SURVEY_DB --local --file migrations/0006_survey_role_other.sql
 npx wrangler pages dev
 ```
 

@@ -5,13 +5,13 @@ import test from "node:test";
 
 import { onRequestPost } from "../functions/api/member-survey.ts";
 import { sendAnswers } from "../src/member-survey/api.ts";
+import { resultFields } from "../src/member-survey/results.ts";
 
 const ORIGIN = "https://techimmigrants.com";
 const valid = { country: "FI", stage: "over_5", role: "product", experience: "over_10", website: "" };
-const migration = readFileSync(
-  new URL("../migrations/0001_member_survey.sql", import.meta.url),
-  "utf8",
-);
+const migration = ["0001_member_survey.sql", "0006_survey_role_other.sql"]
+  .map((file) => readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"))
+  .join("\n");
 
 /** The part of D1 the function uses, backed by SQLite and the real migration. */
 function database() {
@@ -53,6 +53,17 @@ test("saves the answers, and the email apart from them", async () => {
   assert.deepEqual([row.country, row.locale, row.help], ["FI", "en", '["cv"]']);
   assert.equal(JSON.stringify(row).includes("example.com"), false);
   assert.equal(contacts()[0].email, "a@example.com");
+});
+
+test("saves a role in someone's own words, and never publishes it", async () => {
+  const { binding, answers, contacts } = database();
+  const env = { SURVEY_DB: binding };
+  const send = (body: object) => post(JSON.stringify({ ...valid, ...body }), env);
+
+  assert.equal((await send({ role: "other", roleOther: "  معلم   ریاضی " })).status, 201);
+  assert.deepEqual([answers()[0].role, answers()[0].role_other], ["other", "معلم ریاضی"]);
+  assert.equal(contacts().length, 0);
+  assert.equal((resultFields as readonly string[]).includes("role_other"), false);
 });
 
 test("a form from before the equipment questions went can still be sent", async () => {
