@@ -54,7 +54,7 @@ test("every picture and film the Persian homepage names is in the site", () => {
     ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
     ...testimonials.flatMap(({ id }) => [".mp4", ".jpg", ".fa.vtt"].map((end) => `/members/${id}${end}`)),
     "/home/intro-v9.mp4",
-    "/home/intro-poster.jpg",
+    "/home/intro-cover.jpg",
     "/home/intro-v9.fa.vtt",
     "/og-image-fa.jpg",
   ];
