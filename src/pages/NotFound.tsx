@@ -5,7 +5,7 @@ const paths = { en: englishSiteUrl, fa: persianSiteUrl };
 
 export default function NotFound() {
   return (
-    <MemberPage locale="fa" paths={paths} title="صفحه پیدا نشد | تک ایمیگرنتس">
+    <MemberPage locale="fa" paths={paths}>
       <main className="ti-shell ti-not-found">
         <h1>این صفحه پیدا نشد</h1>
         <p className="ti-lead">شاید آدرسش عوض شده یا اشتباه تایپ شده. از یکی از این‌ها ادامه بده:</p>
