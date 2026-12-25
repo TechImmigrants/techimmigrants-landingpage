@@ -7,6 +7,7 @@ import { CONSENT_VERSION, parseSignup } from "../../src/join/schema.ts";
 import { kitReady, syncToKit, type KitEnv } from "../_shared/kit.ts";
 import { overLimit, type GuardEnv } from "../_shared/guard.ts";
 import { readLimited } from "../_shared/readLimited.ts";
+import { visitor } from "../_shared/visitor.ts";
 
 interface Env extends KitEnv, GuardEnv {
   SURVEY_DB?: D1Database;
@@ -16,12 +17,6 @@ const MAX_BODY_BYTES = 4096;
 
 const json = (body: unknown, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-
-/** The network a request comes from. Home and mobile IPv6 networks are a /64. */
-const visitor = (request: Request) => {
-  const ip = request.headers.get("CF-Connecting-IP") ?? "";
-  return ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip;
-};
 
 export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUntil }) => {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {

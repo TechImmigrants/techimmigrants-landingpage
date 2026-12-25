@@ -32,7 +32,7 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/` and `/join` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/`, `/join` and `/guest` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
 
 A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
@@ -97,6 +97,32 @@ Run it locally, including the database:
 npm run build
 npx wrangler d1 execute SURVEY_DB --local --file migrations/0003_newsletter_signups.sql
 npx wrangler pages dev
+```
+
+## Guest requests
+
+- `/fa/guest` and `/en/guest`: ask to be a guest on a live, in Persian and English
+- `/guest`: the short address to share. It redirects to `/fa/guest`.
+- `/api/guest`: saves the request (`functions/api/guest.ts`)
+
+Requests are stored in the `guest_requests` table of the survey database (`SURVEY_DB`), apart from the survey answers and the newsletter. The site sends no email about them and adds nobody to the newsletter.
+
+First-time setup, before deploying the page:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --file migrations/0005_guest_requests.sql
+```
+
+Read the latest requests:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "select * from guest_requests order by id desc limit 20"
+```
+
+To delete someone's request, use its `id`:
+
+```sh
+npx wrangler d1 execute ti-member-survey --remote --command "delete from guest_requests where id = 1"
 ```
 
 ## Newsletter
