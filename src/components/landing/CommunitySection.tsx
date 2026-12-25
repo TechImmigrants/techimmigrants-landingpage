@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, MessageCircle, Youtube, Users } from "lucide-react";
+import { MapPin, MessageCircle, Mic, Youtube, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { persianCommunityStats } from "@/content/communityData";
 
@@ -83,6 +83,21 @@ export function CommunitySection() {
             <Link to="/survey">
               <MapPin className="h-5 w-5" />
               شرکت در نظرسنجی
+            </Link>
+          </Button>
+        </div>
+
+        <div className="mt-6 max-w-4xl mx-auto bg-card rounded-2xl p-8 border border-border shadow-sm flex flex-col md:flex-row md:items-center gap-6">
+          <div className="flex-1">
+            <h3 className="text-xl font-bold text-foreground mb-3">مهمون لایو بعدی باش</h3>
+            <p className="text-muted-foreground">
+              اگه تجربه‌ی مهاجرت یا کار توی تکنولوژی داری، بیا توی لایو برای بقیه تعریفش کن.
+            </p>
+          </div>
+          <Button size="lg" variant="outline" className="gap-2" asChild>
+            <Link to="/guest">
+              <Mic className="h-5 w-5" />
+              درخواست بده
             </Link>
           </Button>
         </div>

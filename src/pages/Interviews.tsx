@@ -78,6 +78,11 @@ export default function Interviews() {
             <p className="text-muted-foreground max-w-2xl mx-auto">
               گفتگو با ایرانیان موفق در صنعت تکنولوژی در کشورهای مختلف.
             </p>
+            <p className="mt-3">
+              <Link to="/guest" className="font-medium text-primary underline underline-offset-4">
+                تو هم تجربه‌ای داری؟ مهمون لایو بعدی ما باش
+              </Link>
+            </p>
           </div>
 
           {loading && (
