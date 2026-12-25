@@ -64,7 +64,7 @@ export function FeedbackSection() {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              کمک کن این وبسایت بهتر بشه
+              کمک کن این وب‌سایت بهتر بشه
             </h2>
             <p className="text-muted-foreground">
               چی خوب بود؟ چی می‌تونه بهتر بشه؟

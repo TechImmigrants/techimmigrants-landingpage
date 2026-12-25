@@ -92,7 +92,7 @@ export const persianImpactContent: ImpactContent = {
     },
   ],
   note: (month) =>
-    `آمار دنبال‌کننده‌ها، مشترک‌ها و بازدیدها: ${month}. همه عددها تقریبی هستن و کسی که چند کانال رو دنبال می‌کنه، برای هر کدوم یک بار شمرده شده.`,
+    `آمار دنبال‌کننده‌ها، مشترک‌ها و بازدیدها: ${month}. همه‌ی عددها تقریبی هستن و کسی که چند کانال رو دنبال می‌کنه، برای هر کدوم یک بار شمرده شده.`,
 };
 
 export const persianStatsMonth = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {

@@ -30,7 +30,7 @@
 }
 
 .ti-brand__copy small {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--size-2xs);
 }
 
