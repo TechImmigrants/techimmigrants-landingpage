@@ -33,7 +33,8 @@ async function join(body: object, env: object, kitStatus = 201, kitState = "acti
   const original = { fetch: globalThis.fetch, error: console.error };
   globalThis.fetch = (async (url: string, init: RequestInit) => {
     calls.push({ path: new URL(url).pathname, body: JSON.parse(init.body as string) });
-    return Response.json({ subscriber: { state: kitState } }, { status: kitStatus });
+    const reply = { subscriber: { state: kitState }, tag: { id: 7 } };
+    return Response.json(reply, { status: kitStatus });
   }) as never;
   console.error = () => {};
   try {
@@ -52,7 +53,7 @@ async function join(body: object, env: object, kitStatus = 201, kitState = "acti
   }
 }
 
-test("a signup is on the Kit list right away, with its language and country", async () => {
+test("a signup is on the Kit list right away, with its language, country and country tag", async () => {
   const { binding, rows } = current();
   const { reply, calls } = await join(signup, { SURVEY_DB: binding, ...kit });
 
@@ -66,6 +67,8 @@ test("a signup is on the Kit list right away, with its language and country", as
         fields: { language: "fa", country: "FI" },
       },
     },
+    { path: "/v4/tags", body: { name: "فنلاند" } },
+    { path: "/v4/tags/7/subscribers", body: { email_address: "sara@example.com" } },
   ]);
   assert.ok(rows()[0].synced_on);
 });
@@ -104,7 +107,19 @@ test("signing up again reaches Kit at most once a day", async () => {
   assert.equal((await join(signup, env)).calls.length, 0);
 
   sqlite.exec("update newsletter_signups set synced_on = '2026-01-01'");
-  assert.equal((await join(signup, env)).calls.length, 1);
+  assert.equal((await join(signup, env)).calls.length, 3);
+});
+
+test("an early signup without a country goes to Kit without a tag", async () => {
+  const { binding, sqlite, rows } = current();
+  sqlite.exec(
+    `insert into newsletter_signups (email, country, locale, consented_on, consent_version)
+     values ('early@example.com', null, 'fa', '2026-12-24', '2026-12-24')`,
+  );
+  const { calls } = await join(signup, { SURVEY_DB: binding, ...kit });
+  const early = calls.filter(({ body }) => (body as { email_address?: string }).email_address === "early@example.com");
+  assert.deepEqual(early.map(({ path }) => path), ["/v4/subscribers"]);
+  assert.ok(rows().every((row) => row.synced_on));
 });
 
 test("a signup is still saved if the Kit migration hasn't run", async () => {

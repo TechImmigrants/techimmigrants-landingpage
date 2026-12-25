@@ -10,8 +10,8 @@ interface Env extends KitEnv, GuardEnv {
   SURVEY_DB?: D1Database;
 }
 
-/** A third of what Kit takes in a minute, so new signups still get through. */
-const PER_RUN = 40;
+/** Up to three calls each: half of what Kit takes in a minute, so new signups still get through. */
+const PER_RUN = 20;
 
 const reply = (status: number) =>
   new Response(null, { status, headers: { "Cache-Control": "no-store" } });
