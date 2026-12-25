@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { externalLinkProps } from "@/english/lib/externalLink";
 import { siteLinks } from "@/english/content/site";
+import { sendFailure, type SendFailure } from "@/lib/sendForm";
 import { isEmail } from "@/member-survey/schema";
 import { sendSignup } from "./api";
 import { CountryField } from "./CountryField";
@@ -25,13 +26,13 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const [sending, setSending] = useState(false);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (sending) return;
-    setFailed(false);
+    setFailure(null);
 
     const found: Errors = {};
     if (!isEmail(email.trim())) found.email = t.errors.email;
@@ -47,8 +48,10 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
       const signup = { email: email.trim(), country, locale, consent, website };
       await sendSignup(signup);
       onJoined();
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      // A browser may have filled this in, and the server refuses that.
+      setWebsite("");
+      setFailure(sendFailure(error));
       setSending(false);
     }
   }
@@ -133,7 +136,7 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
 
         <div className="ti-survey__send">
           <div role="alert">
-            {failed ? <p className="ti-field__error">{t.errors.failed}</p> : null}
+            {failure ? <p className="ti-field__error">{t.errors[failure]}</p> : null}
           </div>
           <button className="ti-button ti-button--join" type="submit" disabled={sending}>
             {sending ? t.submitting : t.submit}

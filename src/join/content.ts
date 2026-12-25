@@ -24,6 +24,8 @@ const en = {
     country: "Choose your country from the list",
     consent: "Tick this box so we can email you",
     failed: "That didn't work and you're not signed up yet. Please try again in a moment.",
+    unanswered:
+      "We didn't hear back in time, so we can't tell whether you're signed up. It's fine to send it again.",
   },
   survey: "Got 2 more minutes?",
   surveyLink: "Answer our member survey",
@@ -65,6 +67,7 @@ const fa: JoinContent = {
     country: "کشورت رو از لیست انتخاب کن",
     consent: "این گزینه رو بزن تا بتونیم بهت ایمیل بزنیم",
     failed: "نشد و هنوز عضو نشدی. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
+    unanswered: "سایت به‌موقع خبر نداد، پس معلوم نیست عضو شدی یا نه. اشکالی نداره دوباره بفرستی.",
   },
   survey: "۲ دقیقه‌ی دیگه هم وقت داری؟",
   surveyLink: "توی نظرسنجی اعضا شرکت کن",

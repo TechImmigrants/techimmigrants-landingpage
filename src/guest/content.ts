@@ -37,6 +37,8 @@ const en = {
     link: "Enter an address like linkedin.com/in/yourname",
     topic: "Write a few words about your topic",
     failed: "That didn't work and your request wasn't sent. Please try again in a moment.",
+    unanswered:
+      "We didn't hear back in time, so we can't tell whether we got your request. It's still here, and it's fine to send it again.",
   },
   thanks: {
     title: "We got your request.",
@@ -80,6 +82,8 @@ const fa: GuestContent = {
     link: "آدرس رو مثل linkedin.com/in/yourname بنویس",
     topic: "چند کلمه درباره‌ی موضوعت بنویس",
     failed: "نشد و درخواستت فرستاده نشد. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
+    unanswered:
+      "سایت به‌موقع خبر نداد، پس معلوم نیست درخواستت رسیده یا نه. هنوز همین‌جاست و اشکالی نداره دوباره بفرستی.",
   },
   thanks: {
     title: "درخواستت رسید.",

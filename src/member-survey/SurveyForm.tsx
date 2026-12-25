@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { sendFailure, type SendFailure } from "@/lib/sendForm";
 import { sendAnswers } from "./api";
 import { surveyContent, type SurveyLocale } from "./content";
 import { CountryOptions } from "./CountryOptions";
@@ -32,7 +33,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   });
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [failure, setFailure] = useState<"failed" | "unanswered" | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const [sending, setSending] = useState(false);
 
   const clearError = (field: string) =>
@@ -83,9 +84,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
     } catch (error) {
       // A browser may have filled this in, and the server refuses that.
       setWebsite("");
-      // The browser's own errors mean that no answer came, so the answers may have been saved.
-      const unanswered = error instanceof DOMException || error instanceof TypeError;
-      setFailure(unanswered ? "unanswered" : "failed");
+      setFailure(sendFailure(error));
       setSending(false);
     }
   }
