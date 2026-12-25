@@ -22,7 +22,7 @@ const valid = {
 /** The part of D1 the function uses, backed by SQLite and the real migration. */
 function database() {
   const sqlite = new DatabaseSync(":memory:");
-  const migration = new URL("../migrations/0006_partner_requests.sql", import.meta.url);
+  const migration = new URL("../migrations/0007_partner_requests.sql", import.meta.url);
   sqlite.exec(readFileSync(migration, "utf8"));
   const binding = {
     prepare: (sql: string) => ({

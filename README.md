@@ -75,7 +75,7 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 First-time setup, before deploying the page:
 
 ```sh
-npx wrangler d1 execute ti-member-survey --remote --file migrations/0006_partner_requests.sql
+npx wrangler d1 execute ti-member-survey --remote --file migrations/0007_partner_requests.sql
 ```
 
 Read the latest requests:
