@@ -32,7 +32,7 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 ## Deployment
 
-Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/`, `/join` and `/guest` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
+Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits separate English and Persian HTML entries, while the Pages middleware and `_redirects` keep extensionless `/fa/*` routes on the Persian application. The middleware also redirects `/`, `/join`, `/lives` and `/guest` to their Persian pages; `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see those redirects.
 
 A request for a file that isn't in `/assets/` gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
@@ -51,6 +51,12 @@ npx wrangler pages deploy --branch main
 `/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.
 
 The next live comes from `src/data/youtube-events.json` and disappears once it starts. Until `YOUTUBE_API_KEY` is set for the "Fetch upcoming YouTube lives" workflow, add each live to that file by hand.
+
+## Lives and guests
+
+`/fa/lives` shows everyone who joined a live on a map and in a list, with a link to their video. `/lives` is the short address to share, and `?country=NL` opens one country. `src/lives/guests.json` holds the people.
+
+After a live, add each guest to that file, and their photo to `public/lives` as a 128×128 WebP named after the `id`. Then update the totals in `src/lives/content.ts`; `npm test` says when they are off. A country that has no guests yet also needs a name in `src/lives/guests.ts` and a shape in `src/lives/world.json`.
 
 ## Member survey
 

@@ -5,6 +5,7 @@ import { Footer } from "@/components/landing/Footer";
 import { FilmHero } from "@/persian-home/FilmHero";
 import { TopicPicker } from "@/persian-home/TopicPicker";
 import { Stories } from "@/persian-home/Stories";
+import { LivesTeaser } from "@/lives/LivesTeaser";
 import { NextLive } from "@/persian-home/NextLive";
 import { JoinBand } from "@/persian-home/JoinBand";
 import "@/persian-home/persian-home.css";
@@ -30,6 +31,7 @@ const Index = () => {
         <FilmHero />
         <TopicPicker />
         <Stories />
+        <LivesTeaser />
         <NextLive />
         <TestimonialsSection />
         <JoinBand />

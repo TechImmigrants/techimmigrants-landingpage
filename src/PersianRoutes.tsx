@@ -12,6 +12,7 @@ import Resources from "./pages/Resources";
 
 const GuestPage = lazy(() => import("./guest/GuestPage"));
 const JoinPage = lazy(() => import("./join/JoinPage"));
+const LivesPage = lazy(() => import("./lives/LivesPage"));
 const ResumeChecklistPage = lazy(() => import("./resume-checklist/ResumeChecklistPage"));
 const SurveyPage = lazy(() => import("./member-survey/SurveyPage"));
 const WorkshopsPage = lazy(() => import("./workshops/WorkshopsPage"));
@@ -22,6 +23,14 @@ export default function PersianRoutes() {
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/interviews" element={<Interviews />} />
+      <Route
+        path="/lives"
+        element={
+          <Suspense fallback={null}>
+            <LivesPage />
+          </Suspense>
+        }
+      />
       <Route path="/mentors" element={<Mentors />} />
       <Route path="/resources" element={<Resources />} />
       <Route path="/projects" element={<Projects />} />

@@ -217,6 +217,50 @@
   margin-block: 0.35rem 0.6rem;
 }
 
+/* Guests of the lives */
+
+.fa-lives-teaser {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fa-home .fa-lives-teaser {
+  margin-block: 1.5rem;
+}
+
+.fa-lives-teaser a {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  gap: 1rem;
+}
+
+.fa-lives-teaser a:hover {
+  border-color: var(--blue-700);
+}
+
+.fa-lives-teaser__faces {
+  display: flex;
+  flex: none;
+}
+
+.fa-lives-teaser img {
+  border: 2px solid var(--neutral-0);
+  border-radius: 50%;
+}
+
+.fa-lives-teaser img + img {
+  margin-inline-start: -1rem;
+}
+
+.fa-lives-teaser b {
+  display: block;
+  font-size: 1.125rem;
+}
+
 /* Next live */
 
 .fa-live {
@@ -339,10 +383,15 @@
   }
 
   .fa-topics__videos,
+  .fa-lives-teaser,
   .fa-stories__list,
   .fa-live__inner,
   .fa-members {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fa-lives-teaser a {
+    padding: 0.6rem 0.9rem;
   }
 
   .fa-topics__videos {

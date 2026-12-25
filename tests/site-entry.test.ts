@@ -64,12 +64,14 @@ test("the shared addresses open Persian pages and nothing else redirects", async
   assert.deepEqual(await visit("/join"), [302, "/fa/join"]);
   assert.deepEqual(await visit("/join/"), [302, "/fa/join"]);
   assert.deepEqual(await visit("/join?utm_source=video"), [302, "/fa/join?utm_source=video"]);
+  assert.deepEqual(await visit("/lives"), [302, "/fa/lives"]);
+  assert.deepEqual(await visit("/lives/?country=NL"), [302, "/fa/lives?country=NL"]);
   assert.deepEqual(await visit("/guest"), [302, "/fa/guest"]);
   assert.deepEqual(await visit("/guest/?utm_source=video"), [302, "/fa/guest?utm_source=video"]);
   for (const path of [
     guestPath.fa, guestPath.en, "/guests", "/api/guest",
     persianSiteUrl, englishSiteUrl, "/en", joinPath.fa, joinPath.en,
-    "/fa/blog", "/fa/workshops", "/survey", "/audience", "/joined", "/api/join", "/favicon.ico",
+    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", "/audience", "/joined", "/api/join", "/favicon.ico",
   ]) {
     assert.deepEqual(await visit(path), [200, null], path);
   }
