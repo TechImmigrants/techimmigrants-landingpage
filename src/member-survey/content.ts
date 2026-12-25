@@ -7,7 +7,6 @@ interface ChoiceQuestion {
 }
 
 const en = {
-  pageTitle: "Member survey | Tech Immigrants",
   eyebrow: "Member survey · 2 minutes",
   title: "Tell us what would help you",
   lead: "Seven short questions about your work and your move. No name needed.",
@@ -130,7 +129,6 @@ const en = {
 export type SurveyContent = typeof en;
 
 const fa: SurveyContent = {
-  pageTitle: "نظرسنجی اعضا | تک ایمیگرنتس",
   eyebrow: "نظرسنجی اعضا · ۲ دقیقه",
   title: "بگو چی به دردت می‌خوره",
   lead: "هفت سؤال کوتاه درباره‌ی کارت و مسیر مهاجرتت. اسم هم نمی‌خواد.",

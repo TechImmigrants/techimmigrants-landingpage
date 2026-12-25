@@ -1,5 +1,5 @@
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useDeferredValue, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { Footer } from "@/components/landing/Footer";
 import { Navbar } from "@/components/landing/Navbar";
 import { cx } from "@/english/lib/cx";
@@ -62,14 +62,6 @@ export default function LivesPage() {
     () => filterGuests({ text, country: "", year, field }),
     [text, year, field],
   );
-
-  useEffect(() => {
-    const previous = document.title;
-    document.title = livesPage.documentTitle;
-    return () => {
-      document.title = previous;
-    };
-  }, []);
 
   const choose = (name: Choice, value: string) =>
     setAddress(
@@ -150,9 +142,9 @@ export default function LivesPage() {
           ) : null}
           <p className="fa-lives__invitation">
             {livesPage.invitation.text}{" "}
-            <a className="fa-home__link" href={livesPage.invitation.href}>
+            <Link className="fa-home__link" to="/guest">
               {livesPage.invitation.link}
-            </a>
+            </Link>
           </p>
           <p className="fa-lives__note">{livesPage.note}</p>
         </div>

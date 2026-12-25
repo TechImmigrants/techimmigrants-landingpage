@@ -18,7 +18,7 @@ export default function SurveyPage({ locale }: { locale: SurveyLocale }) {
   }, [sent]);
 
   return (
-    <MemberPage locale={locale} paths={surveyPath} title={t.pageTitle}>
+    <MemberPage locale={locale} paths={surveyPath}>
       <main className="ti-shell ti-survey">
         {sent ? (
           <SurveyThanks locale={locale} results={results} />

@@ -27,7 +27,7 @@ export default function PartnersPage({ locale }: { locale: PartnersLocale }) {
   const mailto = `mailto:${partnersEmail}?subject=${encodeURIComponent(t.emailSubject)}`;
 
   return (
-    <MemberPage locale={locale} paths={partnersPath} title={t.pageTitle}>
+    <MemberPage locale={locale} paths={partnersPath}>
       <main className="ti-shell ti-partners">
         <header>
           <h1>{t.title}</h1>

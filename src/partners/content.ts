@@ -20,7 +20,6 @@ interface Item {
 }
 
 interface PartnersContent {
-  pageTitle: string;
   title: string;
   lead: string;
   email: string;
@@ -40,7 +39,6 @@ interface PartnersContent {
 }
 
 const en: PartnersContent = {
-  pageTitle: "Partner with us | Tech Immigrants",
   title: "Reach Persian speakers building tech careers abroad",
   lead: `Tech Immigrants has been volunteer-run for ${communityYears()} years. People come to us for first-hand experience with CVs, interviews, visas and life after the move.`,
   email: "Email us about a partnership",
@@ -114,7 +112,6 @@ const en: PartnersContent = {
 };
 
 const fa: PartnersContent = {
-  pageTitle: "همکاری و اسپانسری | تک ایمیگرنتس",
   title: "شرکتتون رو به فارسی‌زبان‌های تکنولوژی معرفی کنید",
   lead: `تک ایمیگرنتس ${inPersian(communityYears())} ساله که داوطلبانه می‌چرخه. آدم‌ها برای تجربه‌ی واقعی از رزومه، مصاحبه، ویزا و زندگی بعد از مهاجرت میان اینجا.`,
   email: "برای همکاری ایمیل بزنید",
