@@ -1,6 +1,6 @@
 import { siteLinks } from "./site";
 
-export type ChannelId = "telegram" | "youtube" | "public" | "github" | "workshops";
+export type ChannelId = "telegram" | "youtube" | "public" | "github";
 
 export interface ChannelLink {
   label: string;
@@ -19,7 +19,7 @@ export interface CommunityChannel {
 export const channelsHeading = {
   eyebrow: "Where the community meets",
   title: "Choose the conversation you need.",
-  lead: "Most activity happens in Persian. Each channel is built for a different depth, from a quick peer answer to a full interview or a hands-on workshop.",
+  lead: "Most activity happens in Persian. Each channel is built for a different depth, from a quick peer answer to a full interview.",
 } as const;
 
 export const communityChannels: CommunityChannel[] = [
@@ -59,14 +59,5 @@ export const communityChannels: CommunityChannel[] = [
     description:
       "Community projects turn repeated needs into resources anyone can inspect, improve, and share.",
     links: [{ label: "Explore GitHub", href: siteLinks.github }],
-  },
-  {
-    id: "workshops",
-    label: "Practical learning",
-    title: "Recurring needs become hands-on sessions.",
-    description:
-      "Small workshops use real examples and clear next steps to turn community insight into action.",
-    badge: "Persian-language",
-    links: [],
   },
 ];

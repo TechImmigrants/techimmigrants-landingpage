@@ -56,13 +56,13 @@
 .ti-hero__trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
+  gap: 0.4rem 0.6rem;
   margin: 0;
   padding: 0;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--size-2xs);
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   list-style: none;
   text-transform: uppercase;
 }
@@ -70,7 +70,7 @@
 .ti-hero__trust li {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.6rem;
 }
 
 .ti-hero__trust li + li::before {

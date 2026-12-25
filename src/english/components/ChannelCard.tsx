@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe2, Presentation } from "lucide-react";
+import { ArrowUpRight, Globe2 } from "lucide-react";
 import type { ChannelId, CommunityChannel } from "../content/channels";
 import type { PlatformId } from "../content/platforms";
 import { cx } from "../lib/cx";
@@ -14,7 +14,6 @@ const CHANNEL_PLATFORM: Partial<Record<ChannelId, PlatformId>> = {
 function ChannelGlyph({ id }: { id: ChannelId }) {
   const platform = CHANNEL_PLATFORM[id];
   if (platform) return <PlatformIcon platform={platform} />;
-  if (id === "workshops") return <Presentation aria-hidden="true" />;
   return <Globe2 aria-hidden="true" />;
 }
 

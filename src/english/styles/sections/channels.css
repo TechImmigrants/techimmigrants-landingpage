@@ -10,16 +10,11 @@
     min-height: 20rem;
     grid-column: span 6;
   }
-
-  .ti-channels > :last-child {
-    grid-column: 4 / 10;
-  }
 }
 
 @media (max-width: 760px) {
   .ti-channel,
-  .ti-channel--featured,
-  .ti-channels > :last-child {
+  .ti-channel--featured {
     min-height: 0;
     grid-column: span 12;
   }
