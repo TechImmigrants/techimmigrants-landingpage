@@ -48,7 +48,7 @@ npx wrangler pages deploy --branch main
 
 ## Addresses
 
-Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/blog`. English pages are under `/en/`, except `/survey` and `/audience`. The redirects are in `functions/_middleware.ts`; add a new Persian-only section there too.
+Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/blog`. English pages are under `/en/`, except `/survey`. `/partners` opens the English page, because we share it with companies. The redirects are in `functions/_middleware.ts`; add a new Persian-only section there too.
 
 ## Persian homepage
 
@@ -62,10 +62,13 @@ The next live comes from `src/data/youtube-events.json` and disappears once it s
 
 After a live, add each guest to that file, and their photo to `public/lives` as a 128×128 WebP named after the `id`. Then update the totals in `src/lives/content.ts`; `npm test` says when they are off. A country that has no guests yet also needs a name in `src/lives/guests.ts` and a shape in `src/lives/world.json`.
 
+## Partners
+
+`/en/partners` and `/fa/partners` tell companies what we can do together and ask them to email `sahar@techimmigrants.com`. The text is in `src/partners/content.ts`. The survey totals appear there once enough members have answered.
+
 ## Member survey
 
 - `/fa/survey` and `/survey`: the survey, in Persian and English. It used to live at `/join`, so the sign-up page links to it.
-- `/audience`: totals for partners, shared by link and kept out of search results
 - `/api/member-survey`: saves answers and returns rounded totals (`functions/api/member-survey.ts`)
 
 Answers are stored in a Cloudflare D1 database bound as `SURVEY_DB`. Results stay hidden until 50 members have answered, and groups smaller than 10 are never shown.

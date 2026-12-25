@@ -13,6 +13,8 @@
 //
 // Behaviour:
 //   - `/`, `/join`, `/lives` and `/guest` → redirect to `/fa/`, `/fa/join`, `/fa/lives` and `/fa/guest`.
+//   - `/partners` and its old address `/audience` → redirect to `/en/partners`, because
+//     we share them with companies.
 //   - Sections that only exist in Persian, like `/interviews` or
 //     `/blog/some-post`           → redirect to the same address under `/fa/`.
 //   - Paths with a file extension  → pass through to the static asset.
@@ -27,6 +29,7 @@ import { persianSiteUrl } from "../src/content/communityData.ts";
 import { guestPath, guestShortPath } from "../src/guest/content.ts";
 import { joinPath, joinShortPath } from "../src/join/content.ts";
 import { livesPath, livesShortPath } from "../src/lives/content.ts";
+import { partnersPath, partnersShortPath } from "../src/partners/content.ts";
 
 interface Env {
   ASSETS: Fetcher;
@@ -55,7 +58,7 @@ const serveBuildFile: PagesFunction<Env> = async (context) => {
   });
 };
 
-const PERSIAN_PAGES: Record<string, string> = {
+const SHORT_ADDRESSES: Record<string, string> = {
   "/": persianSiteUrl,
   [joinShortPath]: joinPath.fa,
   [`${joinShortPath}/`]: joinPath.fa,
@@ -63,14 +66,17 @@ const PERSIAN_PAGES: Record<string, string> = {
   [`${livesShortPath}/`]: livesPath,
   [guestShortPath]: guestPath.fa,
   [`${guestShortPath}/`]: guestPath.fa,
+  [partnersShortPath]: partnersPath.en,
+  [`${partnersShortPath}/`]: partnersPath.en,
+  "/audience": partnersPath.en,
 };
 
 /** Sections without an English version, so their address works without `/fa` too. */
 const PERSIAN_SECTIONS =
   /^\/(blog|community|interviews|mentors|projects|resources|resume-checklist|workshops)(\/|$)/;
 
-const persianAddress = (path: string) =>
-  PERSIAN_PAGES[path] ?? (PERSIAN_SECTIONS.test(path) ? `/fa${path}` : undefined);
+const fullAddress = (path: string) =>
+  SHORT_ADDRESSES[path] ?? (PERSIAN_SECTIONS.test(path) ? `/fa${path}` : undefined);
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
@@ -83,12 +89,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return context.next();
   }
 
-  const persianPage = persianAddress(url.pathname);
-  if (persianPage) {
+  const address = fullAddress(url.pathname);
+  if (address) {
     // Temporary, so browsers don't remember it if the address changes later.
     return new Response(null, {
       status: 302,
-      headers: { Location: persianPage + url.search },
+      headers: { Location: address + url.search },
     });
   }
 

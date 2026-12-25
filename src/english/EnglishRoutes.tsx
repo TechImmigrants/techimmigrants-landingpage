@@ -8,7 +8,7 @@ import "./styles/index.css";
 const GuestPage = lazy(() => import("@/guest/GuestPage"));
 const JoinPage = lazy(() => import("@/join/JoinPage"));
 const SurveyPage = lazy(() => import("@/member-survey/SurveyPage"));
-const AudiencePage = lazy(() => import("@/member-survey/AudiencePage"));
+const PartnersPage = lazy(() => import("@/partners/PartnersPage"));
 
 export default function EnglishRoutes() {
   return (
@@ -41,10 +41,10 @@ export default function EnglishRoutes() {
         }
       />
       <Route
-        path="/audience"
+        path="/en/partners"
         element={
           <Suspense fallback={null}>
-            <AudiencePage />
+            <PartnersPage locale="en" />
           </Suspense>
         }
       />

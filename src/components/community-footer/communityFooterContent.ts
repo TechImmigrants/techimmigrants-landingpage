@@ -6,6 +6,7 @@ import {
   socialProfiles,
   telegramChannelProfile,
 } from "../../content/communityData.ts";
+import { partnersPath } from "../../partners/content.ts";
 
 export type FooterLocale = "en" | "fa";
 export type FooterDirection = "ltr" | "rtl";
@@ -39,6 +40,7 @@ export interface CommunityFooterContent {
     locale: FooterLocale;
     direction: FooterDirection;
   };
+  partners: FooterLink;
   channels: FooterChannel[];
 }
 
@@ -139,6 +141,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
       locale: "fa",
       direction: "rtl",
     },
+    partners: { label: "Partner with us", href: partnersPath.en },
     channels: footerChannels("en"),
   },
   fa: {
@@ -161,6 +164,7 @@ export const communityFooterContent: Record<FooterLocale, CommunityFooterContent
       locale: "en",
       direction: "ltr",
     },
+    partners: { label: "همکاری و اسپانسری", href: partnersPath.fa },
     channels: footerChannels("fa"),
   },
 };

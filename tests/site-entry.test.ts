@@ -7,6 +7,7 @@ import { englishSiteUrl, persianSiteUrl } from "../src/content/communityData.ts"
 import { homeNavigation } from "../src/english/content/navigation.ts";
 import { guestPath } from "../src/guest/content.ts";
 import { joinPath } from "../src/join/content.ts";
+import { partnersPath } from "../src/partners/content.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
 
@@ -50,7 +51,7 @@ test("both HTML entries name the same address for each language", () => {
   assert.deepEqual(alternates("fa/index.html"), expected);
 });
 
-test("addresses of Persian pages work without /fa and nothing else redirects", async () => {
+test("short addresses open the right page and nothing else redirects", async () => {
   const visit = async (path: string) => {
     const page = async () => new Response("page");
     const request = new Request(`https://techimmigrants.com${path}`);
@@ -66,6 +67,9 @@ test("addresses of Persian pages work without /fa and nothing else redirects", a
   assert.deepEqual(await visit("/join?utm_source=video"), [302, "/fa/join?utm_source=video"]);
   assert.deepEqual(await visit("/lives"), [302, "/fa/lives"]);
   assert.deepEqual(await visit("/lives/?country=NL"), [302, "/fa/lives?country=NL"]);
+  for (const path of ["/partners", "/partners/", "/audience"]) {
+    assert.deepEqual(await visit(path), [302, "/en/partners"], path);
+  }
   assert.deepEqual(await visit("/guest"), [302, "/fa/guest"]);
   assert.deepEqual(await visit("/guest/?utm_source=video"), [302, "/fa/guest?utm_source=video"]);
   for (const path of [
@@ -77,7 +81,7 @@ test("addresses of Persian pages work without /fa and nothing else redirects", a
   for (const path of [
     guestPath.fa, guestPath.en, "/guests", "/api/guest",
     persianSiteUrl, englishSiteUrl, "/en", joinPath.fa, joinPath.en,
-    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", "/audience", "/joined", "/blogs", "/api/join", "/favicon.ico",
+    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", partnersPath.en, partnersPath.fa, "/joined", "/blogs", "/api/join", "/favicon.ico",
   ]) {
     assert.deepEqual(await visit(path), [200, null], path);
   }
@@ -89,9 +93,8 @@ test("the English homepage has its own address and English pages link back to it
   assert.match(routes, /path="\/en" element={<EnglishHomePage \/>}/);
   assert.ok(homeNavigation.every(({ href }) => href.startsWith(englishSiteUrl)));
   assert.ok(homeNavigation.some(({ href }) => href === joinPath.en));
-  for (const page of ["src/components/MemberPage.tsx", "src/member-survey/AudiencePage.tsx"]) {
-    assert.match(readFileSync(projectFile(page), "utf8"), /brand={{ href: siteLinks\.english,/, page);
-  }
+  const memberPage = readFileSync(projectFile("src/components/MemberPage.tsx"), "utf8");
+  assert.match(memberPage, /brand={{ href: siteLinks\.english,/);
 });
 
 test("every page in the Persian menu exists", () => {

@@ -1,14 +1,8 @@
+import { Link } from "react-router-dom";
 import { Heart, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function DonationSection() {
-  const scrollToFeedback = () => {
-    const element = document.querySelector("#feedback");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section id="donation" className="py-16 bg-gradient-to-b from-card to-background">
       <div className="container mx-auto px-4">
@@ -25,17 +19,12 @@ export function DonationSection() {
             تک ایمیگرنتس یک پروژه کاملاً داوطلبانه است. اگه شرکت یا مجموعه‌تون می‌خواد اسپانسر ما بشه، حمایتتون هزینه‌های نگهداری (سرور، ابزارها، تجهیزات ضبط) رو پوشش می‌ده و کمک می‌کنه مصاحبه‌های بیشتری تولید کنیم.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              variant="outline"
-              className="gap-2"
-              onClick={scrollToFeedback}
-            >
+          <Button size="lg" variant="outline" className="gap-2" asChild>
+            <Link to="/partners">
               <Gift className="h-5 w-5" />
               فرصت‌های اسپانسری
-            </Button>
-          </div>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

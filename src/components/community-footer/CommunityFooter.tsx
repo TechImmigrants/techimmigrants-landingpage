@@ -189,6 +189,15 @@ export function CommunityFooter({ locale }: CommunityFooterProps) {
         )}
       >
         <span>{content.footerNote}</span>
+        <a
+          className={cn(
+            "community-footer__partners py-1 text-[0.82rem] font-semibold text-white/80 underline underline-offset-4 hover:text-white",
+            focusRing,
+          )}
+          href={content.partners.href}
+        >
+          {content.partners.label}
+        </a>
         <span>
           © {new Date().getFullYear()} {content.brandName}
         </span>
