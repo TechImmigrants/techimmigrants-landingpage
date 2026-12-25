@@ -8,6 +8,7 @@ import { sendGuestRequest } from "../src/guest/api.ts";
 import helper from "../workers/site-helper/index.ts";
 import { guestPath } from "../src/guest/content.ts";
 import { limits, parseGuestRequest, webAddress } from "../src/guest/schema.ts";
+import { readMail } from "./support/mail.ts";
 
 const ORIGIN = "https://techimmigrants.com";
 const valid = {
@@ -82,12 +83,12 @@ test("saves what the person typed and the day, and nothing else", async () => {
 test("Sahar gets one email about a new request and can reply to it", async (t) => {
   const logged = t.mock.method(console, "error", () => {});
   const { binding, rows } = database();
-  const emails: Record<string, string>[] = [];
+  const emails: { to: string; raw: string }[] = [];
   const env = {
     JOIN: { limit: async () => ({ success: true }) },
     EMAIL: {
-      send: async (email: Record<string, string>) => {
-        if (email.subject.includes("خراب")) throw new Error("E_DELIVERY_FAILED");
+      send: async (email: { to: string; raw: string }) => {
+        if (readMail(email.raw).subject.includes("خراب")) throw new Error("E_DELIVERY_FAILED");
         emails.push(email);
       },
     },
@@ -97,8 +98,10 @@ test("Sahar gets one email about a new request and can reply to it", async (t) =
 
   for (let n = 0; n < 2; n++) assert.equal((await post(valid, { SURVEY_DB: binding, GUARD })).status, 201);
   assert.equal(emails.length, 1);
-  const [email] = emails;
-  assert.deepEqual([email.to, email.replyTo], ["sahar@example.com", "a@example.com"]);
+  const email = readMail(emails[0].raw);
+  assert.equal(emails[0].to, "sahar@example.com");
+  // Gmail answers from the address in To, and to the one in Reply-To.
+  assert.deepEqual([email.headers.To, email.headers["Reply-To"]], ["sahar@techimmigrants.com", "a@example.com"]);
   assert.equal(email.subject, "درخواست مهمونی لایو: سارا نمونه");
   for (const part of ["Backend developer", "هلند", "https://linkedin.com/in/example", "از اپلای تا آفر"]) {
     assert.ok(email.text.includes(part), part);

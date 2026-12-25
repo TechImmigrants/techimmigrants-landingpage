@@ -7,6 +7,7 @@ import { onRequestPost } from "../functions/api/partner.ts";
 import helper from "../workers/site-helper/index.ts";
 import { partnersContent } from "../src/partners/content.ts";
 import { kindChoices, limits, parsePartnerRequest, partnershipKinds } from "../src/partners/schema.ts";
+import { readMail } from "./support/mail.ts";
 
 const ORIGIN = "https://techimmigrants.com";
 const valid = {
@@ -160,10 +161,10 @@ test("has its own limit, and reports a failure when the request can't be saved",
 
 /** The real site-helper worker, with a stand-in for Cloudflare's email. */
 function mailbox(send?: () => Promise<never>) {
-  const emails: Record<string, string>[] = [];
+  const emails: { to: string; raw: string }[] = [];
   const env = {
     JOIN: { limit: async () => ({ success: true }) },
-    EMAIL: { send: send ?? (async (email: Record<string, string>) => void emails.push(email)) },
+    EMAIL: { send: send ?? (async (email: { to: string; raw: string }) => void emails.push(email)) },
     NOTIFY_TO: "sahar@example.com",
   };
   const GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), env as never) };
@@ -177,8 +178,10 @@ test("Sahar gets one email about a new request and can reply to it", async () =>
   for (let n = 0; n < 2; n++) assert.equal(await post(body, { SURVEY_DB: binding, GUARD }), 201);
 
   assert.equal(emails.length, 1);
-  const [email] = emails;
-  assert.deepEqual([email.to, email.replyTo], ["sahar@example.com", "a@example.com"]);
+  const email = readMail(emails[0].raw);
+  assert.equal(emails[0].to, "sahar@example.com");
+  // Gmail answers from the address in To, and to the one in Reply-To.
+  assert.deepEqual([email.headers.To, email.headers["Reply-To"]], ["sahar@techimmigrants.com", "a@example.com"]);
   assert.equal(email.subject, "درخواست همکاری: A <b>& Co");
   for (const part of ["سارا نمونه", "https://example.com/", "اسپانسر یه لایو بشید، یه ایده‌ی دیگه", "برای بهار"]) {
     assert.ok(email.text.includes(part), part);
