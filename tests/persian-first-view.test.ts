@@ -19,10 +19,10 @@ test("the Persian homepage opens with the film and ends with the invitation to j
   assert.deepEqual(order, [
     "Navbar",
     "FilmHero",
+    "NextLive",
     "TopicPicker",
     "Stories",
     "LivesTeaser",
-    "NextLive",
     "TestimonialsSection",
     "JoinBand",
     "Footer",
@@ -36,13 +36,10 @@ test("every section that left the Persian homepage has a page and a working old 
   const navigation = source("src/components/landing/persianInstitutionalContent.ts");
   const community = source("src/pages/Community.tsx");
 
-  for (const page of ["resources", "projects", "community"]) {
+  for (const page of ["lives", "resources", "community", "guest"]) {
     assert.match(routes, new RegExp(`path="/${page}"`));
     assert.match(navigation, new RegExp(`href: "/fa/${page}"`));
   }
-  // The menu has the lives page, which shows the same videos. The homepage links to this one.
-  assert.match(routes, /path="\/interviews"/);
-  assert.match(source("src/persian-home/TopicPicker.tsx"), /href="\/fa\/interviews"/);
   assert.doesNotMatch(navigation, /\/fa\/#/);
   for (const anchor of ["interviews", "resources", "community", "reach", "feedback", "donation"]) {
     assert.match(index, new RegExp(`"#${anchor}": "/`));

@@ -29,7 +29,8 @@
   text-underline-offset: 0.3em;
 }
 
-.fa-home__join {
+.fa-home__join,
+.fa-live__button {
   min-height: 3.4rem;
   padding-inline: 2rem;
   font-size: 1.125rem;
@@ -290,6 +291,13 @@
   -webkit-line-clamp: 4;
 }
 
+/* White, because gold is for joining. */
+.fa-live .fa-live__button {
+  justify-content: center;
+  background: var(--neutral-0);
+  color: var(--navy-900);
+}
+
 /* Members */
 
 .fa-members {
@@ -361,7 +369,8 @@
     margin-top: 1.1rem;
   }
 
-  .fa-home__join {
+  .fa-home__join,
+  .fa-live__button {
     display: flex;
     width: 100%;
   }

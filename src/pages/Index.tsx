@@ -29,10 +29,10 @@ const Index = () => {
       <Navbar />
       <main>
         <FilmHero />
+        <NextLive />
         <TopicPicker />
         <Stories />
         <LivesTeaser />
-        <NextLive />
         <TestimonialsSection />
         <JoinBand />
       </main>
