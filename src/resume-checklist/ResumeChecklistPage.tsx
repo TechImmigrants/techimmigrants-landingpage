@@ -1,11 +1,12 @@
 import { MemberPage } from "@/components/MemberPage";
+import { englishSiteUrl } from "@/content/communityData";
 import { externalLinkProps } from "@/english/lib/externalLink";
 import { joinPath } from "@/join/content";
 import { checklistPath, intro, invitation, opinions, sections, sources } from "./content";
 import "./resume-checklist.css";
 
 /** Only in Persian, so the language switch leads to the English homepage. */
-const paths = { en: "/", fa: checklistPath };
+const paths = { en: englishSiteUrl, fa: checklistPath };
 
 export default function ResumeChecklistPage() {
   return (
