@@ -10,8 +10,6 @@ export const partnersPath: Record<PartnersLocale, string> = {
   en: "/en/partners",
   fa: "/fa/partners",
 };
-/** The address to share with companies. functions/_middleware.ts sends it to the English page. */
-export const partnersShortPath = "/partners";
 export const partnersEmail = "sahar@techimmigrants.com";
 
 interface Item {

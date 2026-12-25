@@ -1,7 +1,6 @@
 import { inPersian } from "./format.ts";
 
 export const livesPath = "/fa/lives";
-export const livesShortPath = "/lives";
 
 /** Everyone in guests.json except the host. A test keeps these true. */
 export const guestTotals = { guests: 188, countries: 21 };

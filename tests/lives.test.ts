@@ -91,12 +91,15 @@ test("filters narrow the list and work together", () => {
   assert.equal(filterGuests({ ...everything, text: "no such person" }).length, 0);
 });
 
-test("search ignores Arabic letters, half spaces and Latin digits", () => {
+test("search ignores Arabic letters, half spaces and which digits people type", () => {
   const search = (text: string) => filterGuests({ ...everything, text }).map(({ id }) => id);
 
   assert.ok(search("سحر پاک سرشت").includes("host-sahar"));
   assert.deepEqual(search("هلر جيمي".split(" ").reverse().join(" ")), search("جیمی هلر"));
-  assert.deepEqual(search("2024"), search("۲۰۲۴"));
+  assert.ok(search("2024").length > 0);
+  for (const year of ["۲۰۲۴", "٢٠٢٤"]) assert.deepEqual(search(year), search("2024"));
+  assert.ok(search("المان").length > 0);
+  for (const country of ["آلمان", "ألمان"]) assert.deepEqual(search(country), search("المان"));
 });
 
 test("search finds video titles, and every word has to match", () => {

@@ -104,14 +104,15 @@ const titles = new Map(interviews.map(({ youtubeId, title }) => [youtubeId, titl
 /** The video's title on YouTube. A few lives aren't in interviews.json and have none. */
 export const liveTitle = ({ youtubeId }: Live) => (youtubeId ? titles.get(youtubeId) : undefined);
 
-/** Makes Arabic letters, half spaces and Latin digits match what people type. */
+/** Makes Arabic letters, half spaces and other digits match what people type. */
 const normalize = (text: string) =>
   text
     .toLowerCase()
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")
-    .replace(/آ/g, "ا")
+    .replace(/[آأإ]/g, "ا")
     .replace(/\u200c/g, " ")
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
     .replace(/\d/g, (digit) => inPersian(Number(digit)))
     .trim();
 
