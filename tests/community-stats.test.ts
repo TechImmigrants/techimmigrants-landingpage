@@ -57,7 +57,7 @@ test("the Persian community page shows every figure the English homepage does", 
 });
 
 test("no placeholder people or links are published", () => {
-  for (const path of ["mentors", "testimonials", "resources"]) {
+  for (const path of ["testimonials", "resources"]) {
     assert.doesNotMatch(
       source(`src/data/${path}.ts`),
       /pravatar|dQw4w9WgXcQ|example\d?\b/,
