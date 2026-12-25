@@ -70,12 +70,14 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 
 `/en/partners` and `/fa/partners` tell companies and communities what we can do together, with a form at the end. The text is in `src/partners/content.ts`, and the kinds of partnership, which are also the form's choices, are in `src/partners/schema.ts`. The survey totals appear there once enough members have answered.
 
-`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`). The site sends no email about them and adds nobody to the newsletter.
+`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`), and adds nobody to the newsletter. The worker in `workers/site-helper` then emails Sahar, and replying to that email answers the person who sent the request. After 20 requests in a day, the rest are saved without an email.
 
-First-time setup, before deploying the page:
+First-time setup, before deploying the page. `NOTIFY_TO` is the address that gets the emails, and it must be a verified destination address in Cloudflare Email Routing:
 
 ```sh
 npx wrangler d1 execute ti-member-survey --remote --file migrations/0007_partner_requests.sql
+npx wrangler deploy --config workers/site-helper/wrangler.toml
+npx wrangler secret put NOTIFY_TO --config workers/site-helper/wrangler.toml
 ```
 
 Read the latest requests:

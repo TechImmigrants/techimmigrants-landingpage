@@ -95,7 +95,7 @@ test("one network can't flood the form, and others aren't held up", async () => 
   const { env, signUp } = site();
   const counts: Record<string, number> = {};
   const limiter = { limit: async ({ key }: { key: string }) => ({ success: (counts[key] = (counts[key] ?? 0) + 1) <= 40 }) };
-  env.GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), { JOIN: limiter, SYNC: limiter }) };
+  env.GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), { JOIN: limiter, SYNC: limiter } as never) };
 
   const from = (ip: string) => ({ "CF-Connecting-IP": ip });
   for (let n = 0; n < 40; n++) assert.equal(await signUp(`a${n}@example.com`, from("192.0.2.1")), 201);

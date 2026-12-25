@@ -19,3 +19,8 @@ simple = { limit = 40, period = 60 }
 name = "SYNC"
 namespace_id = "4002"
 simple = { limit = 2, period = 60 }
+
+# Without a fixed address here, it can still only send to addresses that were
+# verified in Cloudflare Email Routing.
+[[send_email]]
+name = "EMAIL"

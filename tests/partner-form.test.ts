@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 
 import { onRequestPost } from "../functions/api/partner.ts";
+import helper from "../workers/site-helper/index.ts";
 import { partnersContent } from "../src/partners/content.ts";
 import { kindChoices, limits, parsePartnerRequest, partnershipKinds } from "../src/partners/schema.ts";
 
@@ -27,7 +28,8 @@ function database() {
   const binding = {
     prepare: (sql: string) => ({
       bind: (...values: (string | null)[]) => ({
-        run: async () => sqlite.prepare(sql).run(...values),
+        run: async () => ({ meta: sqlite.prepare(sql).run(...values) }),
+        first: async () => sqlite.prepare(sql).get(...values),
       }),
     }),
   };
@@ -44,7 +46,11 @@ async function post(
 ) {
   const text = typeof body === "string" ? body : JSON.stringify(body);
   const request = new Request(`${ORIGIN}/api/partner`, { method: "POST", headers, body: text });
-  return ((await onRequestPost({ env, request } as never)) as unknown as Response).status;
+  const background: Promise<unknown>[] = [];
+  const waitUntil = (work: Promise<unknown>) => background.push(work);
+  const response = (await onRequestPost({ env, request, waitUntil } as never)) as unknown as Response;
+  await Promise.all(background);
+  return response.status;
 }
 
 test("saves what the person typed and the day, and nothing else", async () => {
@@ -150,6 +156,52 @@ test("has its own limit, and reports a failure when the request can't be saved",
   assert.equal(await post(valid, {}), 503);
   const failing = { prepare: () => ({ bind: () => ({ run: () => Promise.reject(new Error("D1_ERROR")) }) }) };
   assert.equal(await post(valid, { SURVEY_DB: failing }), 503);
+});
+
+/** The real site-helper worker, with a stand-in for Cloudflare's email. */
+function mailbox(send?: () => Promise<never>) {
+  const emails: Record<string, string>[] = [];
+  const env = {
+    JOIN: { limit: async () => ({ success: true }) },
+    EMAIL: { send: send ?? (async (email: Record<string, string>) => void emails.push(email)) },
+    NOTIFY_TO: "sahar@example.com",
+  };
+  const GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), env as never) };
+  return { emails, GUARD };
+}
+
+test("Sahar gets one email about a new request and can reply to it", async () => {
+  const { binding } = database();
+  const { emails, GUARD } = mailbox();
+  const body = { ...valid, kinds: ["live", "other"], company: "A <b>&\n Co" };
+  for (let n = 0; n < 2; n++) assert.equal(await post(body, { SURVEY_DB: binding, GUARD }), 201);
+
+  assert.equal(emails.length, 1);
+  const [email] = emails;
+  assert.deepEqual([email.to, email.replyTo], ["sahar@example.com", "a@example.com"]);
+  assert.equal(email.subject, "درخواست همکاری: A <b>& Co");
+  for (const part of ["سارا نمونه", "https://example.com/", "اسپانسر یه لایو بشید، یه ایده‌ی دیگه", "برای بهار"]) {
+    assert.ok(email.text.includes(part), part);
+  }
+  assert.ok(email.html.includes("A &lt;b&gt;&amp;"));
+});
+
+test("a flood of requests is saved without filling the inbox", async () => {
+  const { binding, rows } = database();
+  const { emails, GUARD } = mailbox();
+  for (let n = 0; n < 25; n++) {
+    assert.equal(await post({ ...valid, company: `Company ${n}` }, { SURVEY_DB: binding, GUARD }), 201);
+  }
+  assert.deepEqual([rows().length, emails.length], [25, 20]);
+});
+
+test("a request is saved even when the email can't be sent", async (t) => {
+  const logged = t.mock.method(console, "error", () => {});
+  const { binding, rows } = database();
+  const { GUARD } = mailbox(() => Promise.reject(new Error("E_DELIVERY_FAILED")));
+  assert.equal(await post(valid, { SURVEY_DB: binding, GUARD }), 201);
+  assert.equal(rows().length, 1);
+  assert.equal(logged.mock.callCount(), 1);
 });
 
 test("both languages describe every kind of partnership and every error", () => {
