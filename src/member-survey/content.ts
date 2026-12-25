@@ -7,23 +7,23 @@ interface ChoiceQuestion {
 }
 
 const en = {
-  pageTitle: "Where are we all? | Tech Immigrants",
+  pageTitle: "Member survey | Tech Immigrants",
   eyebrow: "Member survey · 2 minutes",
-  title: "Where are we all, and what would help?",
-  lead: "Thousands of us follow Tech Immigrants, but we don't know which countries we live in or what we work on. Nine short questions, no name needed.",
+  title: "Tell us what would help you",
+  lead: "Seven short questions about your work and your move. No name needed.",
   benefitsTitle: "What you get",
   benefits: [
     {
-      title: "See the community",
-      body: "Which countries and roles we're in, shown here once 50 members have answered.",
+      title: "See where everyone is",
+      body: "The countries members live in and the work they do, shown on this page once 50 people have answered.",
     },
     {
       title: "Invitations that fit",
       body: "Leave your email and we'll write when a workshop or meetup matches your country, role or topics.",
     },
     {
-      title: "A stronger ask",
-      body: "We use the totals when we ask companies for discounts, equipment and job openings for members.",
+      title: "More for members",
+      body: "We show companies the overall results when we ask for job openings and discounts for members.",
     },
   ],
   sections: { you: "You and your move", work: "How you work", community: "You and the community" },
@@ -82,28 +82,6 @@ const en = {
         not_working: "Not working right now",
       },
     } as ChoiceQuestion,
-    equipment: {
-      label: "Who chooses the equipment you work with?",
-      options: {
-        self: "I buy my own",
-        budget: "I choose, my employer pays",
-        employer: "My employer chooses",
-        team_buyer: "I choose for a team",
-      },
-    } as ChoiceQuestion,
-    gear: {
-      label: "What do you plan to buy or replace in the next 12 months?",
-      hint: "Choose all that apply",
-      options: {
-        keyboard_mouse: "Keyboard or mouse",
-        webcam: "Webcam",
-        headset: "Headset or microphone",
-        monitor: "Monitor",
-        laptop: "Laptop",
-        desk_chair: "Desk or chair",
-        none: "Nothing",
-      },
-    } as ChoiceQuestion,
     help: {
       label: "What would help you most right now?",
       hint: "Choose up to 3",
@@ -137,7 +115,7 @@ const en = {
     consent: "Email me about Tech Immigrants events, workshops and member offers. I can stop at any time.",
   },
   privacy:
-    "Partners only ever see totals for groups of 10 or more. We never share or sell your answers or your email. To have your email deleted, message us on LinkedIn.",
+    "We show companies the results as totals, for groups of 10 or more. To have your email deleted, message us on LinkedIn.",
   submit: "Send my answers",
   submitting: "Sending…",
   errors: {
@@ -154,7 +132,7 @@ const en = {
     share: "Share on Telegram",
     copy: "Copy the link",
     copied: "Link copied",
-    shareText: "Tech Immigrants wants to know where we all are. It takes 2 minutes:",
+    shareText: "Tell Tech Immigrants what would help you. It takes 2 minutes:",
     pending: "Results appear here once 50 members have answered.",
     countries: "Where members live",
     roles: "What members do",
@@ -164,23 +142,23 @@ const en = {
 export type SurveyContent = typeof en;
 
 const fa: SurveyContent = {
-  pageTitle: "کجای دنیاییم؟ | تک ایمیگرنتس",
+  pageTitle: "نظرسنجی اعضا | تک ایمیگرنتس",
   eyebrow: "نظرسنجی اعضا · ۲ دقیقه",
-  title: "کجای دنیاییم و چی به دردمون می‌خوره؟",
-  lead: "هزاران نفر تک ایمیگرنتس رو دنبال می‌کنن، ولی نمی‌دونیم هر کدوم کجا زندگی می‌کنیم و چه کاری انجام می‌دیم. نُه تا سؤال کوتاهه و اسمت رو هم نمی‌پرسیم.",
+  title: "بگو چی به دردت می‌خوره",
+  lead: "هفت سؤال کوتاه درباره‌ی کارت و مسیر مهاجرتت. اسم هم نمی‌خواد.",
   benefitsTitle: "چی به تو می‌رسه؟",
   benefits: [
     {
-      title: "جامعه رو می‌بینی",
-      body: "وقتی ۵۰ نفر جواب بدن، همین‌جا می‌بینی توی چه کشورها و چه نقش‌هایی هستیم.",
+      title: "می‌بینی بقیه کجان",
+      body: "وقتی ۵۰ نفر جواب بدن، توی همین صفحه می‌بینی اعضا کجا زندگی می‌کنن و چه کاری انجام می‌دن.",
     },
     {
       title: "دعوت‌های مرتبط",
       body: "اگه ایمیلت رو بذاری، برای ورکشاپ‌ها و دورهمی‌هایی که به کشور، نقش یا موضوع‌هات می‌خوره خبرت می‌کنیم.",
     },
     {
-      title: "دست پُرتر برای مذاکره",
-      body: "با آمار کلی می‌ریم سراغ شرکت‌ها تا برای اعضا تخفیف، تجهیزات و فرصت شغلی بگیریم.",
+      title: "فرصت‌های بیشتر برای اعضا",
+      body: "نتیجه‌ی کلی رو به شرکت‌ها نشون می‌دیم تا برای اعضا فرصت شغلی و تخفیف بگیریم.",
     },
   ],
   sections: { you: "خودت و مسیر مهاجرتت", work: "کار کردنت", community: "تو و جامعه" },
@@ -239,28 +217,6 @@ const fa: SurveyContent = {
         not_working: "فعلاً کار نمی‌کنم",
       },
     },
-    equipment: {
-      label: "وسایل کارت رو کی انتخاب می‌کنه؟",
-      options: {
-        self: "خودم می‌خرم",
-        budget: "خودم انتخاب می‌کنم، شرکت پولش رو می‌ده",
-        employer: "شرکت انتخاب می‌کنه",
-        team_buyer: "من برای تیم انتخاب می‌کنم",
-      },
-    },
-    gear: {
-      label: "توی ۱۲ ماه آینده چی می‌خوای بخری یا عوض کنی؟",
-      hint: "هر چندتا که لازمه انتخاب کن",
-      options: {
-        keyboard_mouse: "کیبورد یا ماوس",
-        webcam: "وب‌کم",
-        headset: "هدست یا میکروفون",
-        monitor: "مانیتور",
-        laptop: "لپ‌تاپ",
-        desk_chair: "میز یا صندلی",
-        none: "هیچ‌کدوم",
-      },
-    },
     help: {
       label: "الان چی بیشتر از همه کمکت می‌کنه؟",
       hint: "حداکثر ۳ تا انتخاب کن",
@@ -294,7 +250,7 @@ const fa: SurveyContent = {
     consent: "درباره‌ی رویدادها، ورکشاپ‌ها و پیشنهادهای ویژه‌ی اعضا به من ایمیل بزنید. هر وقت بخوام می‌تونم لغوش کنم.",
   },
   privacy:
-    "شرکت‌ها فقط آمار گروه‌های ۱۰ نفره و بزرگ‌تر رو می‌بینن. جواب‌ها و ایمیلت رو نه به کسی می‌دیم و نه می‌فروشیم. برای حذف ایمیلت توی لینکدین به ما پیام بده.",
+    "نتیجه‌ها رو به شکل آمار کلی و برای گروه‌های ۱۰ نفره و بزرگ‌تر به شرکت‌ها نشون می‌دیم. برای حذف ایمیلت توی لینکدین به ما پیام بده.",
   submit: "فرستادن جواب‌ها",
   submitting: "در حال ارسال…",
   errors: {
@@ -311,7 +267,7 @@ const fa: SurveyContent = {
     share: "فرستادن در تلگرام",
     copy: "کپی لینک",
     copied: "لینک کپی شد",
-    shareText: "تک ایمیگرنتس می‌خواد بدونه کجای دنیاییم. ۲ دقیقه طول می‌کشه:",
+    shareText: "به تک ایمیگرنتس بگو چی به دردت می‌خوره. ۲ دقیقه طول می‌کشه:",
     pending: "وقتی ۵۰ نفر جواب بدن، نتیجه‌ها همین‌جا میاد.",
     countries: "اعضا کجا زندگی می‌کنن",
     roles: "اعضا چه کاری انجام می‌دن",

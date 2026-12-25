@@ -7,8 +7,7 @@ export const MIN_GROUP = 10;
 export const ROUND_TO = 5;
 
 export const resultFields = [
-  "country", "stage", "role", "experience", "workplace", "equipment",
-  "gear", "help", "channels",
+  "country", "stage", "role", "experience", "workplace", "help", "channels",
 ] as const;
 
 export type ResultField = (typeof resultFields)[number];

@@ -28,7 +28,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   const [country, setCountry] = useState("");
   const [single, setSingle] = useState<Partial<Record<SingleField, string>>>({});
   const [multi, setMulti] = useState<Record<MultiField, string[]>>({
-    gear: [],
     help: [],
     channels: [],
   });
@@ -48,10 +47,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
       const selected = current[field];
       if (selected.includes(id)) {
         return { ...current, [field]: selected.filter((item) => item !== id) };
-      }
-      if (field === "gear") {
-        const kept = id === "none" ? [] : selected.filter((item) => item !== "none");
-        return { ...current, gear: [...kept, id] };
       }
       return { ...current, [field]: [...selected, id] };
     });
@@ -95,6 +90,8 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
       });
       onSent();
     } catch {
+      // A browser may have filled this in, and the server refuses that.
+      setWebsite("");
       setFailed(true);
       setSending(false);
     }
@@ -191,8 +188,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         {choices("role")}
         {choices("experience")}
         {choices("workplace")}
-        {choices("equipment")}
-        {choices("gear")}
       </section>
 
       <section className="ti-survey__group">

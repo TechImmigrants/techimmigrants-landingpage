@@ -293,6 +293,10 @@
   color: var(--text-secondary);
 }
 
+.ti-survey__results {
+  grid-column: 1 / -1;
+}
+
 .ti-survey__results,
 .ti-bars-grid {
   display: grid;
