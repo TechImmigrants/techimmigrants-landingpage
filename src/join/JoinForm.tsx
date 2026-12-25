@@ -1,9 +1,9 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { externalLinkProps } from "@/english/lib/externalLink";
 import { siteLinks } from "@/english/content/site";
-import { CountryOptions } from "@/member-survey/CountryOptions";
 import { isEmail } from "@/member-survey/schema";
 import { sendSignup } from "./api";
+import { CountryField } from "./CountryField";
 import { joinContent, type JoinLocale } from "./content";
 
 interface JoinFormProps {
@@ -11,12 +11,13 @@ interface JoinFormProps {
   onJoined: () => void;
 }
 
-type Errors = { email?: string; consent?: string };
+type Errors = { email?: string; country?: string; consent?: string };
 
 export function JoinForm({ locale, onJoined }: JoinFormProps) {
   const t = joinContent[locale];
   const uid = useId();
   const emailRef = useRef<HTMLInputElement>(null);
+  const countryRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
 
   const [email, setEmail] = useState("");
@@ -34,14 +35,16 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
 
     const found: Errors = {};
     if (!isEmail(email.trim())) found.email = t.errors.email;
+    if (!country) found.country = t.errors.country;
     if (!consent) found.consent = t.errors.consent;
     setErrors(found);
     if (found.email) return emailRef.current?.focus();
+    if (found.country) return countryRef.current?.focus();
     if (found.consent) return consentRef.current?.focus();
 
     setSending(true);
     try {
-      const signup = { email: email.trim(), country: country || null, locale, consent, website };
+      const signup = { email: email.trim(), country, locale, consent, website };
       await sendSignup(signup);
       onJoined();
     } catch {
@@ -82,22 +85,17 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
           ) : null}
         </div>
 
-        <div className="ti-field">
-          <label className="ti-field__label" htmlFor={`${uid}-country`}>
-            {t.country}
-            <small>{t.optional}</small>
-          </label>
-          <select
-            className="ti-input"
-            id={`${uid}-country`}
-            name="country"
-            value={country}
-            onChange={(event) => setCountry(event.target.value)}
-          >
-            <option value="">{t.countryPlaceholder}</option>
-            <CountryOptions locale={locale} common={t.commonCountries} all={t.allCountries} />
-          </select>
-        </div>
+        <CountryField
+          id={`${uid}-country`}
+          ref={countryRef}
+          locale={locale}
+          value={country}
+          error={errors.country}
+          onChange={(code) => {
+            setCountry(code);
+            setErrors((current) => ({ ...current, country: undefined }));
+          }}
+        />
 
         <div className="ti-field">
           <label className="ti-consent">

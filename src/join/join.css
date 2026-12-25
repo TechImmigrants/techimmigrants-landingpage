@@ -15,6 +15,53 @@
   gap: var(--space-5);
 }
 
+.ti-country {
+  position: relative;
+}
+
+.ti-country__list {
+  position: absolute;
+  z-index: 10;
+  inset-inline: 0;
+  top: calc(100% + 0.25rem);
+  max-height: 17rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 0.35rem;
+  border: 1px solid var(--neutral-400);
+  border-radius: var(--radius-xs);
+  background: var(--neutral-0);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 14%);
+}
+
+.ti-country__heading {
+  padding: 0.6rem 0.9rem 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.ti-country__option {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.ti-country__option[data-active="true"] {
+  background: var(--neutral-100, #eef0f3);
+}
+
+.ti-country__option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.ti-country__none {
+  color: var(--text-secondary);
+  font-size: var(--size-base);
+}
+
+.ti-country__none:not(:empty) {
+  margin-top: var(--space-2);
+}
+
 .ti-join .ti-survey__send [role="alert"]:empty {
   display: none;
 }

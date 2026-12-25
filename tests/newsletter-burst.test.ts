@@ -53,7 +53,7 @@ function site() {
   }
 
   const signUp = (email: string, headers = {}) =>
-    run(join, "/api/join", headers, { email, consent: true, locale: "fa", website: "" });
+    run(join, "/api/join", headers, { email, country: "FI", consent: true, locale: "fa", website: "" });
   const waiting = () =>
     sqlite.prepare("select email from newsletter_signups where synced_on is null").all().length;
   return { env, kit, signUp, waiting, sync: () => run(sync, "/api/newsletter-sync", {}) };

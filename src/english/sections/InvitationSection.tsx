@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { PlatformIcon } from "../components/PlatformIcon";
 import { Reveal } from "../components/Reveal";
 import { invitationCards, invitationHeading } from "../content/invitation";
@@ -28,7 +28,9 @@ export function InvitationSection() {
                 {...externalLinkProps(card.href)}
               >
                 <span className="ti-invite__glyph">
-                  {card.id === "survey" ? (
+                  {card.id === "join" ? (
+                    <Mail aria-hidden="true" />
+                  ) : card.id === "survey" ? (
                     <MapPin aria-hidden="true" />
                   ) : (
                     <PlatformIcon platform={card.id} />

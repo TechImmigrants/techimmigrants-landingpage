@@ -46,6 +46,10 @@ npx wrangler pages deploy --branch main
 
 `wrangler.toml` connects both databases on every production deploy, so change bindings there, not in the Cloudflare dashboard. Preview deploys (any other `--branch`) have no databases: both forms show an error there. Use the local steps below to test them.
 
+## Addresses
+
+Persian is the main language: `/` opens `/fa/`, and an address without a language opens the Persian page, for example `/join`, `/lives`, `/guest` or `/blog`. English pages are under `/en/`, except `/survey` and `/audience`. The redirects are in `functions/_middleware.ts`; add a new Persian-only section there too.
+
 ## Persian homepage
 
 `/fa/` has one goal: joining. Its text, topics and stories are in `src/persian-home/content.ts`, and member quotes in `src/data/testimonials.ts`. Its film, captions and pictures are in `public/home`, because YouTube's own pictures are blocked in Iran.
@@ -85,7 +89,7 @@ npx wrangler pages dev
 - `/fa/join` and `/en/join`: sign up for the newsletter, events and opportunities, in Persian and English
 - `/join`: the short address to share. It redirects to `/fa/join`.
 - `/fa/resume-checklist`: the résumé checklist, in Persian. New Persian members get the link right after signing up; its text is in `src/resume-checklist/content.ts`.
-- `/api/join`: saves the email address, optional country, language, and the date and wording of the consent (`functions/api/join.ts`)
+- `/api/join`: saves the email address, country, language, and the date and wording of the consent (`functions/api/join.ts`)
 
 Signups are stored in the `newsletter_signups` table of the survey database (`SURVEY_DB`), apart from the survey answers. Signing up twice changes nothing. The site itself sends no email. Until Kit is connected (see [Newsletter](#newsletter)), addresses are only collected.
 

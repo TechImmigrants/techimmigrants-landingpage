@@ -50,7 +50,7 @@ test("both HTML entries name the same address for each language", () => {
   assert.deepEqual(alternates("fa/index.html"), expected);
 });
 
-test("the shared addresses open Persian pages and nothing else redirects", async () => {
+test("addresses of Persian pages work without /fa and nothing else redirects", async () => {
   const visit = async (path: string) => {
     const page = async () => new Response("page");
     const request = new Request(`https://techimmigrants.com${path}`);
@@ -69,9 +69,15 @@ test("the shared addresses open Persian pages and nothing else redirects", async
   assert.deepEqual(await visit("/guest"), [302, "/fa/guest"]);
   assert.deepEqual(await visit("/guest/?utm_source=video"), [302, "/fa/guest?utm_source=video"]);
   for (const path of [
+    "/interviews", "/blog", "/blog/some-post", "/resources", "/projects", "/community", "/mentors",
+    "/workshops", "/workshops/resume", "/resume-checklist",
+  ]) {
+    assert.deepEqual(await visit(path), [302, `/fa${path}`], path);
+  }
+  for (const path of [
     guestPath.fa, guestPath.en, "/guests", "/api/guest",
     persianSiteUrl, englishSiteUrl, "/en", joinPath.fa, joinPath.en,
-    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", "/audience", "/joined", "/api/join", "/favicon.ico",
+    "/fa/blog", "/fa/lives", "/fa/workshops", "/survey", "/audience", "/joined", "/blogs", "/api/join", "/favicon.ico",
   ]) {
     assert.deepEqual(await visit(path), [200, null], path);
   }
@@ -81,10 +87,20 @@ test("the English homepage has its own address and English pages link back to it
   const routes = readFileSync(projectFile("src/english/EnglishRoutes.tsx"), "utf8");
 
   assert.match(routes, /path="\/en" element={<EnglishHomePage \/>}/);
-  assert.ok(homeNavigation.every(({ href }) => href.startsWith(`${englishSiteUrl}#`)));
+  assert.ok(homeNavigation.every(({ href }) => href.startsWith(englishSiteUrl)));
+  assert.ok(homeNavigation.some(({ href }) => href === joinPath.en));
   for (const page of ["src/components/MemberPage.tsx", "src/member-survey/AudiencePage.tsx"]) {
     assert.match(readFileSync(projectFile(page), "utf8"), /brand={{ href: siteLinks\.english,/, page);
   }
+});
+
+test("every page in the Persian menu exists", () => {
+  const menu = readFileSync(projectFile("src/components/landing/persianInstitutionalContent.ts"), "utf8");
+  const routes = readFileSync(projectFile("src/PersianRoutes.tsx"), "utf8");
+  const pages = [...menu.matchAll(/label: "[^"]+", href: "\/fa(\/[^"]+)"/g)].map(([, path]) => path);
+
+  for (const page of ["/lives", "/guest", "/join"]) assert.ok(pages.includes(page), page);
+  for (const page of pages) assert.ok(routes.includes(`path="${page}"`), page);
 });
 
 test("Cloudflare serves nested Persian addresses from the Persian entry", () => {
