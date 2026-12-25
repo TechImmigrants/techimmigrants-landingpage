@@ -111,6 +111,8 @@ const en = {
     choose: "Choose one answer",
     country: "Choose a country, or “I'd rather not say”",
     failed: "Your answers weren't saved. They're still here, so please try again in a moment.",
+    unanswered:
+      "We didn't hear back in time, so we can't tell whether your answers were saved. They're still here, and it's fine to send them again.",
   },
   thanks: {
     title: "Thank you, your answers are in.",
@@ -233,6 +235,8 @@ const fa: SurveyContent = {
     choose: "یکی از گزینه‌ها رو انتخاب کن",
     country: "یک کشور یا «ترجیح می‌دم نگم» رو انتخاب کن",
     failed: "جواب‌هات ذخیره نشد. هنوز همین‌جان، لطفاً چند لحظه‌ی دیگه دوباره بفرست.",
+    unanswered:
+      "سایت به‌موقع خبر نداد، پس معلوم نیست جواب‌هات ذخیره شده یا نه. هنوز همین‌جان و اشکالی نداره دوباره بفرستی.",
   },
   thanks: {
     title: "ممنون، جواب‌هات رسید.",

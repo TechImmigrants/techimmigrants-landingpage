@@ -32,7 +32,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   });
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<"failed" | "unanswered" | null>(null);
   const [sending, setSending] = useState(false);
 
   const clearError = (field: string) =>
@@ -60,7 +60,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (sending) return;
-    setFailed(false);
+    setFailure(null);
 
     const found = validate();
     setErrors(found);
@@ -80,10 +80,12 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         website,
       });
       onSent();
-    } catch {
+    } catch (error) {
       // A browser may have filled this in, and the server refuses that.
       setWebsite("");
-      setFailed(true);
+      // The browser's own errors mean that no answer came, so the answers may have been saved.
+      const unanswered = error instanceof DOMException || error instanceof TypeError;
+      setFailure(unanswered ? "unanswered" : "failed");
       setSending(false);
     }
   }
@@ -200,7 +202,7 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
       <div className="ti-survey__send">
         <p>{t.privacy}</p>
         <div role="alert">
-          {failed ? <p className="ti-field__error">{t.errors.failed}</p> : null}
+          {failure ? <p className="ti-field__error">{t.errors[failure]}</p> : null}
           {Object.values(errors).some(Boolean) ? (
             <p className="ti-field__error">{t.errors.summary}</p>
           ) : null}
