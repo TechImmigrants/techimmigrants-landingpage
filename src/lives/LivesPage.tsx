@@ -26,6 +26,7 @@ import {
   type Filters,
   type Guest,
 } from "./guests";
+import { LivesFilm } from "./LivesFilm";
 import "./lives.css";
 
 const FIRST_CARDS = 12;
@@ -97,6 +98,8 @@ export default function LivesPage() {
             onCountryChange={(value) => choose("country", value)}
           />
 
+          <LivesFilm />
+
           <div className="fa-lives__filters" role="search">
             <input
               type="search"
@@ -148,12 +151,6 @@ export default function LivesPage() {
               نمایش همه‌ی {inPersian(count)} مهمون
             </button>
           ) : null}
-          <p className="fa-lives__invitation">
-            {livesPage.invitation.text}{" "}
-            <Link className="fa-home__link" to="/guest">
-              {livesPage.invitation.link}
-            </Link>
-          </p>
           <p className="fa-lives__note">{livesPage.note}</p>
         </div>
         <JoinBand />

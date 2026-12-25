@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
 import interviews from "../src/data/interviews.json" with { type: "json" };
 import { guestTotals, livesTeaser } from "../src/lives/content.ts";
@@ -142,5 +142,13 @@ test("every guest with a known country is on the map once, and clusters don't ov
         }
       }
     }
+  }
+});
+
+test("the lives page shows the film, and its files are small enough to publish", () => {
+  assert.match(readFileSync(projectFile("src/lives/LivesPage.tsx"), "utf8"), /<LivesFilm \/>/);
+  for (const file of ["wide.mp4", "tall.mp4", "wide.jpg", "tall.jpg", "fa.vtt"]) {
+    // Cloudflare refuses files over 25 MB.
+    assert.ok(statSync(projectFile(`public/lives-film/${file}`)).size < 25_000_000, file);
   }
 });
