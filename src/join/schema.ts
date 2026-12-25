@@ -7,7 +7,7 @@ export const CONSENT_VERSION = "2026-12-24";
 
 export interface Signup {
   email: string;
-  country: string | null;
+  country: string;
   locale: "en" | "fa";
 }
 
@@ -24,8 +24,8 @@ export function parseSignup(input: unknown): SignupResult {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (!isEmail(email)) return { ok: false, field: "email" };
 
-  const country = body.country ?? null;
-  if (country !== null && !(countryCodes as readonly unknown[]).includes(country)) {
+  const country = body.country;
+  if (!(countryCodes as readonly unknown[]).includes(country)) {
     return { ok: false, field: "country" };
   }
 
@@ -33,6 +33,6 @@ export function parseSignup(input: unknown): SignupResult {
 
   return {
     ok: true,
-    signup: { email, country: country as string | null, locale: body.locale === "en" ? "en" : "fa" },
+    signup: { email, country: country as string, locale: body.locale === "en" ? "en" : "fa" },
   };
 }

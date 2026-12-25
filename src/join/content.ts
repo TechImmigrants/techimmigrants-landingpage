@@ -8,8 +8,8 @@ const en = {
   lead: "Get our newsletter, events and opportunities by email.",
   email: "Email",
   country: "Which country do you live in?",
-  optional: "Optional",
-  countryPlaceholder: "Choose a country",
+  countryPlaceholder: "Type or choose a country",
+  countryNone: "No country with that name",
   commonCountries: "Common answers",
   allCountries: "All countries",
   // Update CONSENT_VERSION in schema.ts whenever this text changes, in either language.
@@ -22,6 +22,7 @@ const en = {
   submitting: "Sending…",
   errors: {
     email: "Enter an email like name@example.com",
+    country: "Choose your country from the list",
     consent: "Tick this box so we can email you",
     failed: "That didn't work and you're not signed up yet. Please try again in a moment.",
   },
@@ -50,8 +51,8 @@ const fa: JoinContent = {
   },
   email: "ایمیل",
   country: "توی کدوم کشور زندگی می‌کنی؟",
-  optional: "اختیاری",
-  countryPlaceholder: "یک کشور انتخاب کن",
+  countryPlaceholder: "اسم کشور رو بنویس یا انتخاب کن",
+  countryNone: "کشوری با این اسم پیدا نشد",
   commonCountries: "جواب‌های رایج",
   allCountries: "همه‌ی کشورها",
   consent:
@@ -63,6 +64,7 @@ const fa: JoinContent = {
   submitting: "در حال ارسال…",
   errors: {
     email: "ایمیل رو مثل name@example.com بنویس",
+    country: "کشورت رو از لیست انتخاب کن",
     consent: "این گزینه رو بزن تا بتونیم بهت ایمیل بزنیم",
     failed: "نشد و هنوز عضو نشدی. لطفاً چند لحظه‌ی دیگه دوباره امتحان کن.",
   },

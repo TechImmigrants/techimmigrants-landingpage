@@ -70,10 +70,12 @@ test("saves the email, country, language and the consent given", async () => {
   assert.match(consented_on as string, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-test("country is optional", async () => {
+test("country is required", async () => {
   const { binding, rows } = database();
-  assert.equal((await post({ ...valid, country: null }, { db: binding })).status, 201);
-  assert.equal(rows()[0].country, null);
+  for (const country of [null, undefined]) {
+    assert.equal((await post({ ...valid, country }, { db: binding })).status, 400);
+  }
+  assert.equal(rows().length, 0);
 });
 
 test("a repeated signup changes nothing and gets the same reply", async () => {
@@ -134,7 +136,7 @@ test("reports a failure when the database is missing or refuses the write", asyn
 });
 
 test("the form treats only a confirmed save as success", async (t) => {
-  const signup = { email: "a@example.com", country: null, locale: "en", consent: true, website: "" } as const;
+  const signup = { email: "a@example.com", country: "DE", locale: "en", consent: true, website: "" } as const;
   const respond = (status: number) =>
     t.mock.method(globalThis, "fetch", async () => new Response("{}", { status }));
 
