@@ -3,9 +3,9 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --size-2xs: 0.625rem;
-  --size-xs: 0.72rem;
-  --size-sm: 0.82rem;
+  --size-2xs: 0.75rem;
+  --size-xs: 0.8rem;
+  --size-sm: 0.875rem;
   --size-base: 0.95rem;
   --size-md: 1.05rem;
   --size-lg: clamp(1.15rem, 1.4vw, 1.35rem);
