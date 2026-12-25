@@ -14,9 +14,6 @@ const en = {
   // Update CONSENT_VERSION in schema.ts whenever this text changes, in either language.
   consent:
     "Email me the Tech Immigrants newsletter, events and opportunities. I can stop at any time.",
-  privacy:
-    "Emails are sent through Kit, and each one has an unsubscribe link. To have your email deleted, message us on",
-  linkedin: "LinkedIn",
   submit: "Sign me up",
   submitting: "Sending…",
   errors: {
@@ -57,9 +54,6 @@ const fa: JoinContent = {
   allCountries: "همه‌ی کشورها",
   consent:
     "خبرنامه، رویدادها و فرصت‌های تک ایمیگرنتس رو برام ایمیل کنید. هر وقت بخوام می‌تونم لغوش کنم.",
-  privacy: 
-    "ایمیل‌ها با سرویس Kit فرستاده می‌شن و پایین هر کدوم لینک لغو عضویت هست. برای حذف ایمیلت به ما پیام بده:",
-  linkedin: "لینکدین",
   submit: "عضو می‌شم",
   submitting: "در حال ارسال…",
   errors: {

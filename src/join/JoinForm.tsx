@@ -1,6 +1,4 @@
 import { useId, useRef, useState, type FormEvent } from "react";
-import { externalLinkProps } from "@/english/lib/externalLink";
-import { siteLinks } from "@/english/content/site";
 import { sendFailure, type SendFailure } from "@/lib/sendForm";
 import { isEmail } from "@/member-survey/schema";
 import { sendSignup } from "./api";
@@ -141,12 +139,6 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
           <button className="ti-button ti-button--join" type="submit" disabled={sending}>
             {sending ? t.submitting : t.submit}
           </button>
-          <p>
-            {t.privacy}{" "}
-            <a href={siteLinks.linkedin} {...externalLinkProps(siteLinks.linkedin)}>
-              {t.linkedin}
-            </a>
-          </p>
         </div>
       </div>
     </form>
