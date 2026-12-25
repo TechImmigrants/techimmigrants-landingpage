@@ -5,7 +5,6 @@ import { CountryOptions } from "./CountryOptions";
 import {
   COUNTRY_UNDISCLOSED,
   MAX_HELP,
-  isEmail,
   multiChoice,
   requiredFields,
   singleChoice,
@@ -31,9 +30,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
     help: [],
     channels: [],
   });
-  const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
-  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [failed, setFailed] = useState(false);
@@ -57,10 +53,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
     if (!country) found.country = t.errors.country;
     for (const field of requiredFields) {
       if (field !== "country" && !single[field]) found[field] = t.errors.choose;
-    }
-    if (email.trim()) {
-      if (!isEmail(email.trim())) found.email = t.errors.email;
-      else if (!consent) found.consent = t.errors.consent;
     }
     return found;
   }
@@ -86,7 +78,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         ...single,
         ...multi,
         website,
-        ...(email.trim() ? { email: email.trim(), city, consent } : {}),
       });
       onSent();
     } catch {
@@ -194,72 +185,6 @@ export function SurveyForm({ locale, onSent }: SurveyFormProps) {
         <h2>{t.sections.community}</h2>
         {choices("help")}
         {choices("channels")}
-      </section>
-
-      <section className="ti-survey__group">
-        <div className="ti-survey__group-head">
-          <h2>{t.contact.title}</h2>
-          <p>{t.contact.body}</p>
-        </div>
-        <div className="ti-survey__pair">
-          <div className="ti-field">
-            <label className="ti-field__label" htmlFor={`${uid}-email`}>
-              {t.contact.email}
-              <small>{t.optional}</small>
-            </label>
-            <input
-              className="ti-input"
-              id={`${uid}-email`}
-              name="email"
-              type="email"
-              dir="ltr"
-              autoComplete="email"
-              maxLength={254}
-              value={email}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={describe("email")}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                clearError("email");
-                clearError("consent");
-              }}
-            />
-            {errorText("email")}
-          </div>
-          <div className="ti-field">
-            <label className="ti-field__label" htmlFor={`${uid}-city`}>
-              {t.contact.city}
-              <small>{t.optional}</small>
-            </label>
-            <input
-              className="ti-input"
-              id={`${uid}-city`}
-              name="city"
-              autoComplete="address-level2"
-              maxLength={80}
-              value={city}
-              disabled={!email.trim()}
-              onChange={(event) => setCity(event.target.value)}
-            />
-          </div>
-        </div>
-        <div className="ti-field">
-          <label className="ti-consent">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={consent}
-              aria-invalid={Boolean(errors.consent)}
-              aria-describedby={describe("consent")}
-              onChange={(event) => {
-                setConsent(event.target.checked);
-                clearError("consent");
-              }}
-            />
-            <span>{t.contact.consent}</span>
-          </label>
-          {errorText("consent")}
-        </div>
       </section>
 
       <div className="ti-survey__trap" aria-hidden="true">

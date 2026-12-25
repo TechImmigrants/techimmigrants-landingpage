@@ -93,3 +93,9 @@ test("a form opened before the equipment questions were removed still saves", ()
   assert.equal(result.ok, true);
   if (result.ok) assert.deepEqual([("equipment" in result.answers), ("gear" in result.answers)], [false, false]);
 });
+
+test("the survey promises nothing by email, because it doesn't ask for one", () => {
+  for (const text of [surveyContent.en, surveyContent.fa]) {
+    assert.doesNotMatch(JSON.stringify(text), /e-?mail|ایمیل/i);
+  }
+});

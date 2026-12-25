@@ -89,12 +89,6 @@
   line-height: 1.35;
 }
 
-.ti-survey__group-head {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.ti-survey__group-head p,
 .ti-survey__send > p {
   color: var(--text-secondary);
   font-size: var(--size-base);
@@ -211,13 +205,6 @@
   border-color: var(--neutral-200);
   background: var(--neutral-50);
   color: var(--neutral-500);
-}
-
-.ti-survey__pair {
-  display: grid;
-  align-items: start;
-  gap: var(--space-5);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .ti-consent {
@@ -350,10 +337,6 @@
 }
 
 @media (max-width: 560px) {
-  .ti-survey__pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* 16px stops iOS from zooming the page when a field is focused. */
   .ti-input {
     font-size: 1rem;

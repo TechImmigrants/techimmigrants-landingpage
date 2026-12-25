@@ -18,10 +18,6 @@ const en = {
       body: "The countries members live in and the work they do, shown on this page once 50 people have answered.",
     },
     {
-      title: "Invitations that fit",
-      body: "Leave your email and we'll write when a workshop or meetup matches your country, role or topics.",
-    },
-    {
       title: "More for members",
       body: "We show companies the overall results when we ask for job openings and discounts for members.",
     },
@@ -107,28 +103,20 @@ const en = {
       },
     } as ChoiceQuestion,
   },
-  contact: {
-    title: "Want invitations?",
-    body: "Your email is stored apart from your answers, with only your country, role and the topics you chose.",
-    email: "Email",
-    city: "City, for local meetups",
-    consent: "Email me about Tech Immigrants events, workshops and member offers. I can stop at any time.",
-  },
   privacy:
-    "We show companies the results as totals, for groups of 10 or more. To have your email deleted, message us on LinkedIn.",
+    "We show companies the results as totals, for groups of 10 or more.",
   submit: "Send my answers",
   submitting: "Sending…",
   errors: {
     summary: "A few answers still need attention.",
     choose: "Choose one answer",
     country: "Choose a country, or “I'd rather not say”",
-    email: "Enter an email like name@example.com",
-    consent: "Tick the box so we can email you, or clear the email field",
     failed: "Your answers weren't saved. They're still here, so please try again in a moment.",
   },
   thanks: {
     title: "Thank you, your answers are in.",
     body: "The more of us answer, the clearer the picture. Could you pass it on to a friend in tech?",
+    join: "Join Tech Immigrants",
     share: "Share on Telegram",
     copy: "Copy the link",
     copied: "Link copied",
@@ -151,10 +139,6 @@ const fa: SurveyContent = {
     {
       title: "می‌بینی بقیه کجان",
       body: "وقتی ۵۰ نفر جواب بدن، توی همین صفحه می‌بینی اعضا کجا زندگی می‌کنن و چه کاری انجام می‌دن.",
-    },
-    {
-      title: "دعوت‌های مرتبط",
-      body: "اگه ایمیلت رو بذاری، برای ورکشاپ‌ها و دورهمی‌هایی که به کشور، نقش یا موضوع‌هات می‌خوره خبرت می‌کنیم.",
     },
     {
       title: "فرصت‌های بیشتر برای اعضا",
@@ -242,28 +226,20 @@ const fa: SurveyContent = {
       },
     },
   },
-  contact: {
-    title: "دعوت‌نامه می‌خوای؟",
-    body: "ایمیلت جدا از جواب‌هات ذخیره می‌شه و فقط کشور، نقش و موضوع‌هایی که انتخاب کردی کنارشه.",
-    email: "ایمیل",
-    city: "شهر، برای دورهمی‌های محلی",
-    consent: "درباره‌ی رویدادها، ورکشاپ‌ها و پیشنهادهای ویژه‌ی اعضا به من ایمیل بزنید. هر وقت بخوام می‌تونم لغوش کنم.",
-  },
   privacy:
-    "نتیجه‌ها رو به شکل آمار کلی و برای گروه‌های ۱۰ نفره و بزرگ‌تر به شرکت‌ها نشون می‌دیم. برای حذف ایمیلت توی لینکدین به ما پیام بده.",
+    "نتیجه‌ها رو به شکل آمار کلی و برای گروه‌های ۱۰ نفره و بزرگ‌تر به شرکت‌ها نشون می‌دیم.",
   submit: "فرستادن جواب‌ها",
   submitting: "در حال ارسال…",
   errors: {
     summary: "چندتا از جواب‌ها هنوز کامل نیست.",
     choose: "یکی از گزینه‌ها رو انتخاب کن",
     country: "یک کشور یا «ترجیح می‌دم نگم» رو انتخاب کن",
-    email: "ایمیل رو مثل name@example.com بنویس",
-    consent: "برای دریافت ایمیل این گزینه رو بزن، یا ایمیل رو پاک کن",
     failed: "جواب‌هات ذخیره نشد. هنوز همین‌جان، لطفاً چند لحظه‌ی دیگه دوباره بفرست.",
   },
   thanks: {
     title: "ممنون، جواب‌هات رسید.",
     body: "هرچی بیشتر جواب بدیم، تصویر روشن‌تر می‌شه. برای یه دوست توی صنعت تک هم می‌فرستی؟",
+    join: "عضو شو",
     share: "فرستادن در تلگرام",
     copy: "کپی لینک",
     copied: "لینک کپی شد",

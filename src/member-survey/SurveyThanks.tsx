@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ActionButton } from "@/english/components/ActionButton";
+import { joinPath } from "@/join/content";
 import { surveyContent, surveyPath, type SurveyLocale } from "./content";
 import type { SurveyResults as Results } from "./results";
 import { SurveyResults } from "./SurveyResults";
@@ -24,7 +25,10 @@ export function SurveyThanks({ locale, results }: { locale: SurveyLocale; result
       </h1>
       <p className="ti-lead">{t.thanks.body}</p>
       <div className="ti-survey__share">
-        <ActionButton href={telegram} platform="telegram">
+        <a className="ti-button ti-button--join" href={joinPath[locale]}>
+          {t.thanks.join}
+        </a>
+        <ActionButton href={telegram} platform="telegram" variant="quiet">
           {t.thanks.share}
         </ActionButton>
         <button
