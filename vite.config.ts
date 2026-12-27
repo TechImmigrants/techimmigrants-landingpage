@@ -16,7 +16,8 @@ export default defineConfig(({ mode }) => ({
     },
   },
   server: {
-    host: "::",
+    // Only this computer. "npm run dev -- --host" opens it to the network, for a test on a phone.
+    host: "localhost",
     port: 8080,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
