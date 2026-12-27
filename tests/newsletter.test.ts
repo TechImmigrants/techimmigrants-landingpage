@@ -53,7 +53,7 @@ async function join(body: object, env: object, kitStatus = 201, kitState = "acti
   }
 }
 
-test("a signup is on the Kit list right away, with its language, country and country tag", async () => {
+test("a signup is on the Kit list right away, with its language, country and tags", async () => {
   const { binding, rows } = current();
   const { reply, calls } = await join(signup, { SURVEY_DB: binding, ...kit });
 
@@ -67,6 +67,8 @@ test("a signup is on the Kit list right away, with its language, country and cou
         fields: { language: "fa", country: "FI" },
       },
     },
+    { path: "/v4/tags", body: { name: "عضویت از سایت" } },
+    { path: "/v4/tags/7/subscribers", body: { email_address: "sara@example.com" } },
     { path: "/v4/tags", body: { name: "فنلاند" } },
     { path: "/v4/tags/7/subscribers", body: { email_address: "sara@example.com" } },
   ]);
@@ -107,10 +109,10 @@ test("signing up again reaches Kit at most once a day", async () => {
   assert.equal((await join(signup, env)).calls.length, 0);
 
   sqlite.exec("update newsletter_signups set synced_on = '2026-01-01'");
-  assert.equal((await join(signup, env)).calls.length, 3);
+  assert.equal((await join(signup, env)).calls.length, 5);
 });
 
-test("an early signup without a country goes to Kit without a tag", async () => {
+test("an early signup without a country goes to Kit with only the site's tag", async () => {
   const { binding, sqlite, rows } = current();
   sqlite.exec(
     `insert into newsletter_signups (email, country, locale, consented_on, consent_version)
@@ -118,7 +120,7 @@ test("an early signup without a country goes to Kit without a tag", async () => 
   );
   const { calls } = await join(signup, { SURVEY_DB: binding, ...kit });
   const early = calls.filter(({ body }) => (body as { email_address?: string }).email_address === "early@example.com");
-  assert.deepEqual(early.map(({ path }) => path), ["/v4/subscribers"]);
+  assert.deepEqual(early.map(({ path }) => path), ["/v4/subscribers", "/v4/tags/7/subscribers"]);
   assert.ok(rows().every((row) => row.synced_on));
 });
 

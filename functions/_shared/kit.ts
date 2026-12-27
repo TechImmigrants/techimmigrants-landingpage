@@ -18,6 +18,9 @@ const TIMEOUT_MS = 10_000;
 /** Each signup also takes along one that is still waiting, in case the schedule stops. */
 const PER_SIGNUP = 2;
 
+/** Everyone who signed up on the site gets this tag. Lists imported in Kit have tags of their own. */
+const SITE_TAG = "عضویت از سایت";
+
 /** Tags carry the country's Persian name, so the list in Kit can be filtered by country. */
 const countryNames = new Intl.DisplayNames(["fa"], { type: "region" });
 
@@ -38,16 +41,15 @@ async function call(env: KitEnv, path: string, body: unknown) {
   return response.json();
 }
 
-/** The id of a country's tag. Kit creates the tag, or returns the one it already has. */
-async function countryTag(env: KitEnv, country: string, known: Map<string, number>) {
-  let id = known.get(country);
+/** Puts a tag on someone. Kit creates the tag, or returns the one it already has. */
+async function addTag(env: KitEnv, email: string, name: string, known: Map<string, number>) {
+  let id = known.get(name);
   if (id === undefined) {
-    const name = countryNames.of(country) ?? country;
     const { tag } = (await call(env, "/tags", { name })) as { tag: { id: number } };
     id = tag.id;
-    known.set(country, id);
+    known.set(name, id);
   }
-  return id;
+  await call(env, `/tags/${id}/subscribers`, { email_address: email });
 }
 
 async function addToKit(env: KitEnv, { email, locale, country }: Signup, tags: Map<string, number>) {
@@ -62,10 +64,8 @@ async function addToKit(env: KitEnv, { email, locale, country }: Signup, tags: M
   if (subscriber.state !== "active") {
     await call(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: email });
   }
-  if (country) {
-    const tag = await countryTag(env, country, tags);
-    await call(env, `/tags/${tag}/subscribers`, { email_address: email });
-  }
+  await addTag(env, email, SITE_TAG, tags);
+  if (country) await addTag(env, email, countryNames.of(country) ?? country, tags);
 }
 
 /**
