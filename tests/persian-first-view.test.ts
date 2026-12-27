@@ -53,18 +53,18 @@ test("every picture and film the Persian homepage names is in the site", () => {
   const files = [
     ...topics.flatMap((topic) => topic.videos.map(({ youtubeId }) => videoImage(youtubeId))),
     ...testimonials.flatMap(({ id }) => [".mp4", ".jpg", ".fa.vtt"].map((end) => `/members/${id}${end}`)),
-    "/home/intro-v9-720p.mp4",
-    "/home/intro-v9-1080p.mp4",
+    "/home/intro-v10-720p.mp4",
+    "/home/intro-v10-1080p.mp4",
     "/home/intro-cover.jpg",
-    "/home/intro-v9.fa.vtt",
+    "/home/intro-v10.fa.vtt",
     "/og-image-fa.jpg",
   ];
   for (const file of files) assert.ok(existsSync(projectFile(`public${file}`)), file);
 
   // Cloudflare Pages refuses files over 25 MB.
-  assert.ok(statSync(projectFile("public/home/intro-v9-1080p.mp4")).size < 25_000_000);
+  assert.ok(statSync(projectFile("public/home/intro-v10-1080p.mp4")).size < 25_000_000);
   // Phones, often on a slow connection, get this one.
-  assert.ok(statSync(projectFile("public/home/intro-v9-720p.mp4")).size < 10_000_000);
+  assert.ok(statSync(projectFile("public/home/intro-v10-720p.mp4")).size < 10_000_000);
 });
 
 test("the interview and country counts on the Persian homepage are true", () => {
