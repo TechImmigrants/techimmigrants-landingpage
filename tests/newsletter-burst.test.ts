@@ -69,14 +69,14 @@ test("everyone who signs up during a rush reaches Kit once it has room again", a
   kit.room = 10;
   for (let n = 0; n < 100; n++) assert.equal(await signUp(`p${n}@example.com`), 201);
   assert.equal(waiting(), 90);
-  // One call for each person refused, and three for the others: a refused call isn't followed by more.
-  assert.equal(kit.calls, 90 + 10 * 3);
+  // One call for each person refused, and five for the others: a refused call isn't followed by more.
+  assert.equal(kit.calls, 90 + 10 * 5);
 
   kit.room = Infinity;
   kit.tagsAsked = 0;
-  for (let run = 0; run < 5; run++) assert.equal(await sync(), 204);
-  // Everyone in a run shares the tag that was looked up once.
-  assert.equal(kit.tagsAsked, 5);
+  for (let run = 0; run < 6; run++) assert.equal(await sync(), 204);
+  // Everyone in a run shares the two tags that were looked up once.
+  assert.equal(kit.tagsAsked, 12);
   assert.equal(waiting(), 0);
   assert.equal(kit.list.size, 100);
 });
