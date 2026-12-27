@@ -10,10 +10,17 @@ crons = ["*/5 * * * *"]
 [observability]
 enabled = true
 
+# Sign-ups, the survey and feedback. Many people may share one network during a live.
 [[ratelimits]]
 name = "JOIN"
 namespace_id = "4001"
-simple = { limit = 40, period = 60 }
+simple = { limit = 20, period = 60 }
+
+# Requests from guests and partners, which each send an email.
+[[ratelimits]]
+name = "REQUEST"
+namespace_id = "4003"
+simple = { limit = 3, period = 60 }
 
 [[ratelimits]]
 name = "SYNC"
