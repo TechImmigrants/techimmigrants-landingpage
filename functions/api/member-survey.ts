@@ -95,38 +95,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   // Counted apart from the other forms, so none uses up another's limit.
   if (await overLimit(env, "join", `survey ${visitor(request)}`)) return json({ error: "busy" }, 429);
 
-  const { answers, contact } = parsed;
+  const { answers } = parsed;
   const locale = body.locale === "en" ? "en" : "fa";
   const today = new Date().toISOString().slice(0, 10);
 
-  const statements = [
-    env.SURVEY_DB.prepare(
+  try {
+    await env.SURVEY_DB.prepare(
       `insert into survey_responses
          (id, answered_on, locale, country, stage, role, role_other, experience,
           workplace, help, channels)
        values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).bind(
-      crypto.randomUUID(), today, locale,
-      answers.country, answers.stage, answers.role, answers.roleOther, answers.experience,
-      answers.workplace, JSON.stringify(answers.help), JSON.stringify(answers.channels),
-    ),
-  ];
-  if (contact) {
-    // An address that is already stored is left alone, so nobody can overwrite
-    // someone else's details or find out whether an address is on the list.
-    statements.push(
-      env.SURVEY_DB.prepare(
-        `insert into survey_contacts (email, city, country, role, help, locale, consented_on)
-         values (?, ?, ?, ?, ?, ?, ?) on conflict (email) do nothing`,
-      ).bind(
-        contact.email, contact.city, answers.country, answers.role,
-        JSON.stringify(answers.help), locale, today,
-      ),
-    );
-  }
-
-  try {
-    await env.SURVEY_DB.batch(statements);
+    )
+      .bind(
+        crypto.randomUUID(), today, locale,
+        answers.country, answers.stage, answers.role, answers.roleOther, answers.experience,
+        answers.workplace, JSON.stringify(answers.help), JSON.stringify(answers.channels),
+      )
+      .run();
   } catch (error) {
     console.error("member-survey write failed", error);
     return json({ error: "unavailable" }, 503);

@@ -50,16 +50,12 @@ export interface SurveyAnswers {
   channels: string[];
 }
 
-export interface SurveyContact {
-  email: string;
-  city: string | null;
-}
-
 export type ParseResult =
-  | { ok: true; answers: SurveyAnswers; contact: SurveyContact | null }
+  | { ok: true; answers: SurveyAnswers }
   | { ok: false; field: string };
 
-const EMAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
+// \p{C} is every character that can't be seen, such as control and direction marks.
+const EMAIL = /^[^\s@,;<>"\p{C}]+@[^\s@,;<>"\p{C}]+\.[^\s@,;<>"\p{C}]{2,}$/u;
 const allowedCountries = new Set<string>([...countryCodes, COUNTRY_UNDISCLOSED]);
 
 export function isEmail(value: string) {
@@ -107,15 +103,6 @@ export function parseSubmission(input: unknown): ParseResult {
   const roleOther =
     singles.role === "other" ? written.replace(/\s+/g, " ").trim().slice(0, MAX_ROLE_OTHER) : "";
 
-  let contact: SurveyContact | null = null;
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (email) {
-    if (!isEmail(email)) return { ok: false, field: "email" };
-    if (body.consent !== true) return { ok: false, field: "consent" };
-    const city = typeof body.city === "string" ? body.city.trim().slice(0, 80) : "";
-    contact = { email, city: city || null };
-  }
-
   return {
     ok: true,
     answers: {
@@ -127,6 +114,5 @@ export function parseSubmission(input: unknown): ParseResult {
       workplace: singles.workplace,
       ...multis,
     },
-    contact,
   };
 }
