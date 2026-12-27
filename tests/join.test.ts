@@ -141,10 +141,11 @@ test("the form treats only a confirmed save as success", async (t) => {
     t.mock.method(globalThis, "fetch", async () => new Response("{}", { status }));
 
   respond(201);
-  await sendSignup(signup);
+  const noToken = () => assert.fail("nobody asked for a token");
+  await sendSignup(signup, noToken);
   for (const status of [200, 400, 404, 503]) {
     respond(status);
-    await assert.rejects(sendSignup(signup), /not saved/);
+    await assert.rejects(sendSignup(signup, noToken), /not saved/);
   }
 });
 

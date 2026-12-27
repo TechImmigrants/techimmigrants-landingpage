@@ -62,7 +62,7 @@
   margin-top: var(--space-2);
 }
 
-.ti-join .ti-survey__send [role="alert"]:empty {
+.ti-join .ti-survey__send :is([role="alert"], .ti-join__check):empty {
   display: none;
 }
 
