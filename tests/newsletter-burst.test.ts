@@ -5,7 +5,9 @@ import test from "node:test";
 
 import { onRequestPost as join } from "../functions/api/join.ts";
 import { onRequestPost as sync } from "../functions/api/newsletter-sync.ts";
+import { visitor } from "../functions/_shared/visitor.ts";
 import helper from "../workers/site-helper/index.ts";
+import { limiters } from "./support/limiters.ts";
 
 const ORIGIN = "https://techimmigrants.com";
 
@@ -93,19 +95,31 @@ test("the schedule stops at the first refusal and does nothing without Kit", asy
 
 test("one network can't flood the form, and others aren't held up", async () => {
   const { env, signUp } = site();
-  const counts: Record<string, number> = {};
-  const limiter = { limit: async ({ key }: { key: string }) => ({ success: (counts[key] = (counts[key] ?? 0) + 1) <= 40 }) };
-  env.GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), { JOIN: limiter, SYNC: limiter } as never) };
+  const { counts, ...limits } = limiters();
+  env.GUARD = { fetch: (url: string, init: RequestInit) => helper.fetch(new Request(url, init), limits as never) };
 
   const from = (ip: string) => ({ "CF-Connecting-IP": ip });
-  for (let n = 0; n < 40; n++) assert.equal(await signUp(`a${n}@example.com`, from("192.0.2.1")), 201);
+  for (let n = 0; n < 20; n++) assert.equal(await signUp(`a${n}@example.com`, from("192.0.2.1")), 201);
   assert.equal(await signUp("late@example.com", from("192.0.2.1")), 429);
   assert.equal(await signUp("other@example.com", from("192.0.2.2")), 201);
 
   // Addresses inside one IPv6 network count together.
   await signUp("six@example.com", from("2001:db8:1:2:3:4:5:6"));
   await signUp("seven@example.com", from("2001:db8:1:2:9:9:9:9"));
-  assert.equal(counts["2001:db8:1:2"], 2);
+  assert.equal(counts["JOIN 2001:db8:1:2"], 2);
+});
+
+test("an IPv6 network is the same one however its address is written", () => {
+  const from = (ip: string) => visitor(new Request(ORIGIN, { headers: { "CF-Connecting-IP": ip } }));
+  for (const [network, ...addresses] of [
+    ["2001:db8:0:0", "2001:db8::a", "2001:db8::b:c", "2001:db8:0:0:1:2:3:4", "2001:0DB8:0000::1"],
+    ["2001:db8:1:0", "2001:db8:1::5", "2001:db8:1:0:9::"],
+    ["2001:db8:1:2", "2001:db8:1:2::", "2001:db8:1:2:3:4:5:6"],
+    ["0:0:0:0", "::1", "::"],
+  ]) {
+    for (const ip of addresses) assert.equal(from(ip), network, ip);
+  }
+  assert.equal(from("192.0.2.1"), "192.0.2.1");
 });
 
 test("signing up works when the limit can't be checked", async () => {

@@ -48,7 +48,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUnti
   }
 
   // Counted apart from sign-ups, so neither form uses up the other's limit.
-  if (await overLimit(env, "join", `guest ${visitor(request)}`)) return json({ error: "busy" }, 429);
+  if (await overLimit(env, "request", `guest ${visitor(request)}`)) return json({ error: "busy" }, 429);
 
   const { name, email, role, topic, country, link, locale } = parsed.request;
   const db = env.SURVEY_DB;
@@ -67,7 +67,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request, waitUnti
     )
       .bind(day(0), name, email, role, topic, country, link, locale, day(1))
       .run();
-    if (meta.changes) waitUntil(tellSahar(db, env, "guest_requests", guestNotice(parsed.request)));
+    if (meta.changes) {
+      const notice = guestNotice(parsed.request);
+      waitUntil(tellSahar(db, env, "guest_requests", meta.last_row_id, notice));
+    }
   } catch (error) {
     console.error("guest request write failed", error);
     return json({ error: "unavailable" }, 503);

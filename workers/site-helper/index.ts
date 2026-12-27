@@ -10,6 +10,7 @@ interface Limiter {
 
 export interface Env {
   JOIN: Limiter;
+  REQUEST: Limiter;
   SYNC: Limiter;
   EMAIL: { send(email: EmailMessage): Promise<unknown> };
   /** A verified destination address in Cloudflare Email Routing. Kept as a secret. */
@@ -38,8 +39,8 @@ export default {
   async fetch(request: Request, env: Env) {
     const { pathname } = new URL(request.url);
     if (pathname === "/notify") return sendNotice(request, env);
-    const limiter = pathname === "/sync" ? env.SYNC : env.JOIN;
-    const { success } = await limiter.limit({ key: await request.text() });
+    const limiters: Record<string, Limiter> = { "/request": env.REQUEST, "/sync": env.SYNC };
+    const { success } = await (limiters[pathname] ?? env.JOIN).limit({ key: await request.text() });
     return new Response(null, { status: success ? 204 : 429 });
   },
 

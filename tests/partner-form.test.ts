@@ -29,7 +29,10 @@ function database() {
   const binding = {
     prepare: (sql: string) => ({
       bind: (...values: (string | null)[]) => ({
-        run: async () => ({ meta: sqlite.prepare(sql).run(...values) }),
+        run: async () => {
+          const { changes, lastInsertRowid } = sqlite.prepare(sql).run(...values);
+          return { meta: { changes, last_row_id: lastInsertRowid } };
+        },
         first: async () => sqlite.prepare(sql).get(...values),
       }),
     }),
@@ -187,15 +190,6 @@ test("Sahar gets one email about a new request and can reply to it", async () =>
     assert.ok(email.text.includes(part), part);
   }
   assert.ok(email.html.includes("A &lt;b&gt;&amp;"));
-});
-
-test("a flood of requests is saved without filling the inbox", async () => {
-  const { binding, rows } = database();
-  const { emails, GUARD } = mailbox();
-  for (let n = 0; n < 25; n++) {
-    assert.equal(await post({ ...valid, company: `Company ${n}` }, { SURVEY_DB: binding, GUARD }), 201);
-  }
-  assert.deepEqual([rows().length, emails.length], [25, 20]);
 });
 
 test("a request is saved even when the email can't be sent", async (t) => {

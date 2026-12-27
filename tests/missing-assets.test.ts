@@ -59,12 +59,15 @@ test("an existing build file is passed on unchanged", async () => {
   assert.equal((await get(SCRIPT, { "If-None-Match": SCRIPT_ETAG })).status, 304);
 });
 
-test("a part of the film is passed on unchanged, so Safari can play it", async () => {
+test("a part of the film is passed on whole, so Safari can play it", async () => {
   const headers = { "Content-Range": "bytes 0-1/21380979", "Content-Type": "video/mp4" };
   const part = new Response("ab", { status: 206, headers });
   const request = new Request(`${ORIGIN}/home/intro-v9-1080p.mp4`, { headers: { Range: "bytes=0-1" } });
 
-  assert.equal(await onRequest({ next: async () => part, request } as never), part);
+  const response = (await onRequest({ next: async () => part, request } as never)) as unknown as Response;
+  assert.equal(response.status, 206);
+  for (const [name, value] of Object.entries(headers)) assert.equal(response.headers.get(name), value);
+  assert.equal(await response.text(), "ab");
 });
 
 test("page addresses still open the app", async () => {

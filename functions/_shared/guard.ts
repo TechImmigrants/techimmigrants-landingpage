@@ -4,10 +4,13 @@ export interface GuardEnv {
   GUARD?: Fetcher;
 }
 
+/** Its limiters, see workers/site-helper/wrangler.toml. */
+type Limit = "join" | "request" | "sync";
+
 const TIMEOUT_MS = 2_000;
 
 /** False when the worker is missing or fails, so that people can always sign up. */
-export async function overLimit(env: GuardEnv, limit: "join" | "sync", key: string) {
+export async function overLimit(env: GuardEnv, limit: Limit, key: string) {
   if (!env.GUARD) return false;
   try {
     const response = await env.GUARD.fetch(`https://guard/${limit}`, {

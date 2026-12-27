@@ -34,6 +34,8 @@ Blog posts and interviews are files in this repository, built into the site. Pub
 
 Deployed on Cloudflare Pages at `techimmigrants.com`. The Vite build emits an English and a Persian HTML entry. `functions/_middleware.ts` runs for every request: it redirects short and moved addresses, gives each page its own title and share card, writes `/sitemap.xml`, and answers unknown addresses with a "not found" page and status 404. `npm run dev` doesn't run it, so use `npx wrangler pages dev` after a build to see all of that.
 
+The same file adds the security headers in `functions/_shared/security.ts` to every answer. Its content policy lists every other site that a page may load something from. Before you add an embed, a font, a picture or a script from another site, add that site there, or browsers will block it.
+
 A missing file gets a 404 that is never stored, so a visitor who arrives mid-deploy isn't stuck with a wrong copy. A tab still open from an earlier build reloads once when a script it needs is gone.
 
 Merging to `main` doesn't publish the site. To publish, check out an up-to-date `main` and run:
@@ -72,7 +74,7 @@ After a live, add its title to `src/data/interviews.json`, each guest to `src/li
 
 `/en/partners` and `/fa/partners` tell companies and communities what we can do together, with a form at the end. The text is in `src/partners/content.ts`, and the kinds of partnership, which are also the form's choices, are in `src/partners/schema.ts`. The survey totals appear there once enough members have answered.
 
-`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`), and adds nobody to the newsletter. The worker in `workers/site-helper` then emails Sahar, and replying to that email answers the person who sent the request. It is addressed to sahar@techimmigrants.com, so Gmail sends the reply from there. After 20 requests in a day, the rest are saved without an email.
+`/api/partner` (`functions/api/partner.ts`) stores each request in the `partner_requests` table of the survey database (`SURVEY_DB`), and adds nobody to the newsletter. The worker in `workers/site-helper` then emails Sahar, and replying to that email answers the person who sent the request. It is addressed to sahar@techimmigrants.com, so Gmail sends the reply from there. After 20 requests in a day, one more email says that others are waiting, and the rest are saved without one. One network can send three requests a minute.
 
 First-time setup, before deploying the page. `NOTIFY_TO` is the address that gets the emails, and it must be a verified destination address in Cloudflare Email Routing:
 
@@ -132,6 +134,14 @@ First-time setup, before deploying the page:
 npx wrangler d1 execute ti-member-survey --remote --file migrations/0003_newsletter_signups.sql
 ```
 
+Signing up can also ask Cloudflare Turnstile whether a person is doing it. This is off until both keys exist. To turn it on, create a widget for `techimmigrants.com` in Cloudflare, put its site key under `[vars]` in `wrangler.toml` as `TURNSTILE_SITE_KEY`, save the secret key, and redeploy:
+
+```sh
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name techimmigrants-landingpage
+```
+
+People who can't reach `challenges.cloudflare.com` can't sign up while it is on. If Turnstile doesn't know the secret key or is down, sign-ups are saved without the check and the function logs an error.
+
 When the consent text in `src/join/content.ts` changes, update `CONSENT_VERSION` in `src/join/schema.ts` too.
 
 Run it locally, including the database:
@@ -172,7 +182,7 @@ npx wrangler d1 execute ti-member-survey --remote --command "delete from guest_r
 
 [Kit](https://kit.com) sends the emails. New signups are on the list right away; only someone who had unsubscribed gets an email from Kit asking them to confirm. `/api/join` passes each signup to it (`functions/_shared/kit.ts`) once the two settings in step 5 exist. Signups collected before that, or refused by Kit, wait in the database and are sent later. Each one also gets a tag with the Persian name of its country, which Kit creates when needed, so the list can be filtered by country.
 
-Kit takes 120 calls a minute, so when many people sign up at once, some wait. The small worker in `workers/site-helper` asks `/api/newsletter-sync` every five minutes to send up to 20 of them. It also limits sign-ups to 40 a minute from one network, which leaves room for people who share a VPN. If the worker is down, signing up still works.
+Kit takes 120 calls a minute, so when many people sign up at once, some wait. The small worker in `workers/site-helper` asks `/api/newsletter-sync` every five minutes to send up to 20 of them. It also limits sign-ups to 20 a minute from one network, which leaves room for people who share a VPN. If the worker is down, signing up still works.
 
 Deploy the worker before the site, and again whenever it changes:
 

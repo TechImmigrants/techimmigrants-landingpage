@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { MIN_GROUP, MIN_TOTAL, buildResults, share } from "../src/member-survey/results.ts";
-import { MAX_ROLE_OTHER, countryCodes, parseSubmission } from "../src/member-survey/schema.ts";
+import { MAX_ROLE_OTHER, countryCodes, isEmail, parseSubmission } from "../src/member-survey/schema.ts";
 import { surveyContent } from "../src/member-survey/content.ts";
 import { multiChoice, singleChoice } from "../src/member-survey/schema.ts";
 
@@ -12,7 +12,6 @@ test("accepts the four required answers on their own", () => {
   const result = parseSubmission(valid);
   assert.equal(result.ok, true);
   if (result.ok) {
-    assert.equal(result.contact, null);
     assert.deepEqual(result.answers.help, []);
     assert.equal(result.answers.workplace, null);
   }
@@ -29,7 +28,6 @@ test("rejects missing, unknown and malformed answers by field", () => {
   assert.equal(field({ ...valid, workplace: "moon" }), "workplace");
   assert.equal(field({ ...valid, channels: "telegram" }), "channels");
   assert.equal(field({ ...valid, help: ["cv", "jobs", "meetups", "workshops"] }), "help");
-  assert.equal(field({ ...valid, email: "nope", consent: true }), "email");
 });
 
 test("keeps a written role only with \"Something else\", and never insists on one", () => {
@@ -45,15 +43,19 @@ test("keeps a written role only with \"Something else\", and never insists on on
   assert.equal(written({ role: "other", roleOther: ["Teacher"] }), "roleOther");
 });
 
-test("never keeps an email without explicit consent", () => {
-  const without = parseSubmission({ ...valid, email: "a@example.com" });
-  assert.deepEqual(without, { ok: false, field: "consent" });
+test("leaves out an email address, because the form doesn't ask for one", () => {
+  const sent = { ...valid, email: "a@example.com", consent: true, city: "Oulu" };
+  assert.deepEqual(parseSubmission(sent), parseSubmission(valid));
+});
 
-  const given = parseSubmission({ ...valid, email: " A@Example.com ", consent: true, city: " Oulu " });
-  assert.equal(given.ok, true);
-  if (given.ok) {
-    assert.deepEqual(given.contact, { email: "a@example.com", city: "Oulu" });
-    assert.equal(JSON.stringify(given.answers).includes("example.com"), false);
+test("an email address can't hide characters that nobody sees", () => {
+  for (const email of ["a@example.com", "a.b+c@mail.example.co.uk", "سارا@example.com"]) {
+    assert.equal(isEmail(email), true, email);
+  }
+  for (const hidden of ["\0", "\x7f", "\u200e", "\u200f", "\u202e", "\u200b", "\ufeff"]) {
+    for (const email of [`a${hidden}@example.com`, `a@exam${hidden}ple.com`, `a@example.co${hidden}m`]) {
+      assert.equal(isEmail(email), false, JSON.stringify(email));
+    }
   }
 });
 

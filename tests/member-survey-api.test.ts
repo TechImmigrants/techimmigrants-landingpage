@@ -19,9 +19,8 @@ function database() {
   sqlite.exec(migration);
   const binding = {
     prepare: (sql: string) => ({
-      bind: (...values: (string | null)[]) => () => sqlite.prepare(sql).run(...values),
+      bind: (...values: (string | null)[]) => ({ run: async () => sqlite.prepare(sql).run(...values) }),
     }),
-    batch: async (statements: (() => unknown)[]) => statements.map((run) => run()),
   };
   return {
     binding,
@@ -44,7 +43,7 @@ function post(
   return onRequestPost({ env, request } as never) as unknown as Promise<Response>;
 }
 
-test("saves the answers, and the email apart from them", async () => {
+test("saves the answers, and never an email address", async () => {
   const { binding, answers, contacts } = database();
   const body = { ...valid, help: ["cv"], locale: "en", email: "a@example.com", consent: true };
   assert.equal((await post(JSON.stringify(body), { SURVEY_DB: binding })).status, 201);
@@ -52,7 +51,7 @@ test("saves the answers, and the email apart from them", async () => {
   const [row] = answers();
   assert.deepEqual([row.country, row.locale, row.help], ["FI", "en", '["cv"]']);
   assert.equal(JSON.stringify(row).includes("example.com"), false);
-  assert.equal(contacts()[0].email, "a@example.com");
+  assert.deepEqual(contacts(), []);
 });
 
 test("saves a role in someone's own words, and never publishes it", async () => {

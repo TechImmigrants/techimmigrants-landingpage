@@ -8,11 +8,14 @@
 //   - Files and `/api/`             → as they are. A missing one is a 404 that is never stored:
 //                                     Pages would answer with an HTML page, which browsers
 //                                     then keep in place of the script or picture.
+//
+// Every answer also gets the headers in _shared/security.ts.
 
 import { resolveAppLocale } from "../src/routing/appLocale.ts";
 import { pageKey, pages } from "../src/routing/pages.ts";
 import { redirectFor } from "../src/routing/redirects.ts";
 import { fillHead, sitemap } from "./_shared/head.ts";
+import { secured } from "./_shared/security.ts";
 
 interface Env {
   ASSETS: Fetcher;
@@ -62,7 +65,7 @@ async function servePage({ env, request }: Context, path: string) {
   });
 }
 
-export const onRequest: PagesFunction<Env> = async (context) => {
+async function answer(context: Context) {
   const { pathname, search } = new URL(context.request.url);
 
   if (pathname === "/sitemap.xml") {
@@ -78,4 +81,6 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return new Response(null, { status: 302, headers: { Location: address } });
   }
   return servePage(context, pathname);
-};
+}
+
+export const onRequest: PagesFunction<Env> = async (context) => secured(await answer(context));

@@ -4,6 +4,7 @@ import { isEmail } from "@/member-survey/schema";
 import { sendSignup } from "./api";
 import { CountryField } from "./CountryField";
 import { joinContent, type JoinLocale } from "./content";
+import { turnstileToken } from "./turnstile";
 
 interface JoinFormProps {
   locale: JoinLocale;
@@ -18,6 +19,7 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
   const emailRef = useRef<HTMLInputElement>(null);
   const countryRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
+  const checkRef = useRef<HTMLDivElement>(null);
 
   const [email, setEmail] = useState("");
   const [country, setCountry] = useState("");
@@ -44,7 +46,7 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
     setSending(true);
     try {
       const signup = { email: email.trim(), country, locale, consent, website };
-      await sendSignup(signup);
+      await sendSignup(signup, (siteKey) => turnstileToken(checkRef.current!, siteKey, locale));
       onJoined();
     } catch (error) {
       // A browser may have filled this in, and the server refuses that.
@@ -133,6 +135,7 @@ export function JoinForm({ locale, onJoined }: JoinFormProps) {
         </div>
 
         <div className="ti-survey__send">
+          <div className="ti-join__check" ref={checkRef} />
           <div role="alert">
             {failure ? <p className="ti-field__error">{t.errors[failure]}</p> : null}
           </div>

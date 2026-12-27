@@ -31,7 +31,10 @@ function database() {
   const binding = {
     prepare: (sql: string) => ({
       bind: (...values: (string | null)[]) => ({
-        run: async () => ({ meta: sqlite.prepare(sql).run(...values) }),
+        run: async () => {
+          const { changes, lastInsertRowid } = sqlite.prepare(sql).run(...values);
+          return { meta: { changes, last_row_id: lastInsertRowid } };
+        },
         first: async () => sqlite.prepare(sql).get(...values),
       }),
     }),
@@ -107,7 +110,7 @@ test("Sahar gets one email about a new request and can reply to it", async (t) =
     assert.ok(email.text.includes(part), part);
   }
 
-  // A failed email doesn't lose the request.
+  // A failed email is tried twice, and doesn't lose the request.
   assert.equal((await post({ ...valid, name: "خراب" }, { SURVEY_DB: binding, GUARD })).status, 201);
   assert.deepEqual([rows().length, emails.length, logged.mock.callCount()], [2, 1, 1]);
 });
@@ -205,7 +208,7 @@ test("slows down one network without using up its sign-up limit", async () => {
   const keys: string[] = [];
   const guard = (status: number) => ({
     fetch: async (url: string, init: RequestInit) => {
-      if (url.endsWith("/join")) keys.push(String(init.body));
+      if (url.endsWith("/request")) keys.push(String(init.body));
       return new Response(null, { status });
     },
   });
