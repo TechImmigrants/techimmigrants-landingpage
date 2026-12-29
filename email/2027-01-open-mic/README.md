@@ -33,7 +33,7 @@
 ## Files
 
 - `content.html`: the message. It goes in an HTML block of a new Kit broadcast that uses `template.html`.
-- `template.html`: a copy of the default template (`email/newsletter-fa.html`) with other fonts and a footer line for people who signed up for an event, saved in Kit as its own template. It adds the logo, unsubscribe link and address.
+- `template.html`: a copy of the default template (`email/newsletter-fa.html`) with other fonts and a footer line for people who signed up for an event or on the site, saved in Kit as its own template. It adds the logo, unsubscribe link and address.
 - `preview.html`: the message inside that template, for viewing in a browser. The footer links do nothing there.
 
 The subject and preheader go in their own fields in Kit.
