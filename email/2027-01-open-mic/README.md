@@ -2,7 +2,9 @@
 
 # خبرنامه‌ی سال نو: اوپن مایک ۱ ژانویه ۲۰۲۷
 
-پیش‌نویس برای بررسی. هنوز برای کسی ارسال نشده و توی Kit هم ساخته نشده.
+پیش‌نویس برای بررسی. هنوز برای هیچ عضوی ارسال نشده.
+
+**فونت:** ایران‌سنس اگه روی دستگاه نصب باشه، بعد وزیرمتن، بعد فونت سیستم. جیمیل فونت بارگذاری نمی‌کنه و فونت سیستم رو نشون می‌ده؛ عکس‌های پایین همون حالت روی مکن.
 
 **موضوع:** اولین روز ۲۰۲۷ رو با هم شروع کنیم؟ 🎙️
 
@@ -30,7 +32,8 @@
 
 ## Files
 
-- `content.html`: the message. It goes in an HTML block of a new Kit broadcast that uses the default template (`email/newsletter-fa.html`), which adds the logo, unsubscribe link and address.
+- `content.html`: the message. It goes in an HTML block of a new Kit broadcast that uses `template.html`.
+- `template.html`: a copy of the default template (`email/newsletter-fa.html`) with other fonts, saved in Kit as its own template. It adds the logo, unsubscribe link and address.
 - `preview.html`: the message inside that template, for viewing in a browser. The footer links do nothing there.
 
 The subject and preheader go in their own fields in Kit.
