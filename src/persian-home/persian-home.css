@@ -38,7 +38,8 @@
 }
 
 .fa-home__join,
-.fa-live__button {
+.fa-live__button,
+.fa-bot .ti-button {
   min-height: 3.4rem;
   padding-inline: 2rem;
   font-size: 1.125rem;
@@ -140,6 +141,90 @@
   margin-top: 0.6rem;
   color: var(--text-secondary);
   font-size: 0.95rem;
+}
+
+/* Résumé bot */
+
+.fa-bot {
+  /* The menu leads here, and the band stops just below the floating header. */
+  scroll-margin-top: calc(4.25rem + var(--shell-top) * 2);
+  background: var(--blue-100);
+}
+
+.fa-bot__inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+/* White, because the band itself has the badge's usual colour. */
+.fa-bot .ti-badge {
+  margin-bottom: 0.75rem;
+  background: var(--neutral-0);
+}
+
+.fa-bot h2 + p {
+  margin-block: 0.6rem 1.4rem;
+}
+
+.fa-bot .ti-button {
+  justify-content: center;
+}
+
+.fa-bot__note {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.fa-bot__chat {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.fa-bot__chat figcaption {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.fa-bot__chat > :is(p, div) {
+  max-width: 88%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+/* What you send is on the right and the answer on the left, as in Telegram. */
+.fa-bot__chat .fa-bot__file {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.6rem;
+  border-end-start-radius: 0.25rem;
+  background: var(--blue-700);
+  color: var(--neutral-0);
+  font-weight: 600;
+}
+
+.fa-bot__file svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+
+.fa-bot__chat .fa-bot__answer {
+  display: grid;
+  justify-self: end;
+  gap: 0.5rem;
+  border-end-end-radius: 0.25rem;
+  background: var(--neutral-0);
+}
+
+.fa-bot__answer b {
+  color: var(--blue-700);
 }
 
 /* Topics */
@@ -406,7 +491,8 @@
   }
 
   .fa-home__join,
-  .fa-live__button {
+  .fa-live__button,
+  .fa-bot .ti-button {
     display: flex;
     width: 100%;
   }
@@ -425,8 +511,14 @@
   .fa-lives-teaser,
   .fa-stories__list,
   .fa-live__inner,
+  .fa-bot__inner,
   .fa-members {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the example would make the band longer than the screen. */
+  .fa-bot__chat {
+    display: none;
   }
 
   .fa-lives-teaser a {

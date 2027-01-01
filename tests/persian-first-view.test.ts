@@ -3,7 +3,9 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
 import { testimonials } from "../src/data/testimonials.ts";
 import { joinPath } from "../src/join/content.ts";
-import { atLeast, joinHref, topics, videoImage } from "../src/persian-home/content.ts";
+import {
+  atLeast, botHref, botSectionId, botUrl, joinHref, topics, videoImage,
+} from "../src/persian-home/content.ts";
 
 const projectFile = (path: string) => new URL(`../${path}`, import.meta.url);
 
@@ -20,6 +22,7 @@ test("the Persian homepage opens with the film and ends with the invitation to j
     "Navbar",
     "FilmHero",
     "NextLive",
+    "ResumeBot",
     "TopicPicker",
     "Stories",
     "LivesTeaser",
@@ -47,6 +50,21 @@ test("every section that left the Persian homepage has a page and a working old 
   for (const section of ["CommunitySection", "PersianImpact", "DonationSection", "FeedbackSection"]) {
     assert.match(community, new RegExp(`<${section} />`));
   }
+});
+
+test("the menu leads to the résumé bot's part of the homepage, which opens the bot", () => {
+  const navigation = source("src/components/landing/persianInstitutionalContent.ts");
+  const band = source("src/persian-home/ResumeBot.tsx");
+
+  // The one item of the menu that is a part of the homepage and not a page.
+  assert.equal(botHref, `/fa/#${botSectionId}`);
+  assert.match(navigation, /href: botHref, badge: bot\.menuBadge/);
+  assert.match(band, /id=\{botSectionId\}/);
+  // Without this, the link opens the top of the homepage from every other page.
+  assert.match(source("src/pages/Index.tsx"), /useHashSection\(\)/);
+
+  assert.match(band, /href=\{botUrl\}/);
+  assert.match(botUrl, /^https:\/\/t\.me\/\w{5,32}$/);
 });
 
 test("every picture and film the Persian homepage names is in the site", () => {

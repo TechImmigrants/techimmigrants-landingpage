@@ -53,6 +53,7 @@ export function MobileNav({
             onClick={close}
           >
             {item.label}
+          {item.badge ? <small className="ti-badge">{item.badge}</small> : null}
           </a>
         ))}
         <a className="ti-button ti-button--join" href={join.href} onClick={close}>

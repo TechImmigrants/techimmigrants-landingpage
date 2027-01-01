@@ -1,4 +1,4 @@
-import { communityYears } from "../content/communityData.ts";
+import { communityYears, persianSiteUrl } from "../content/communityData.ts";
 
 export const joinHref = "/fa/join";
 
@@ -13,6 +13,32 @@ export const hero = {
   note: "رایگانه و همین که عضو بشی، چک‌لیست رزومه رو می‌گیری.",
   play: "توی یک دقیقه و نیم ببین اینجا چه خبره",
   film: "فیلم معرفی تک ایمیگرنتس",
+};
+
+/** The résumé bot's part of the homepage. The menu leads to it. */
+export const botUrl = "https://t.me/CV_RoastBot";
+export const botSectionId = "resume-bot";
+export const botHref = `${persianSiteUrl}#${botSectionId}`;
+
+export const bot = {
+  menu: "بات رزومه",
+  menuBadge: "آزمایشی",
+  badge: "نسخه‌ی آزمایشی",
+  title: "رزومه‌ت رو برای CV Roast بفرست و بازخورد بگیر",
+  lead: "CV Roast بات تلگرام تک ایمیگرنتسه. رزومه‌ت رو بررسی می‌کنه و بهت می‌گه چطوره، مناسب هست یا نه.",
+  open: "بات رو توی تلگرام باز کن",
+  note: "توی تلگرام Start رو بزن و رزومه‌ت رو بفرست. بات هنوز آزمایشیه و ممکنه اشتباه کنه.",
+  /** An example we wrote, not a real answer of the bot. */
+  example: {
+    caption: "یک گفت‌وگوی نمونه",
+    name: "CV Roast",
+    file: "resume.pdf",
+    answer: [
+      "عنوان شغلیت بالای صفحه‌ست و راحت پیدا می‌شه.",
+      "نوشتی «حجم اپ رو کم کردم»، ولی معلوم نیست چقدر. عددش رو هم بنویس.",
+      "هنوز آماده‌ی فرستادن نیست. اول این مورد رو درست کن.",
+    ],
+  },
 };
 
 export interface Topic {

@@ -15,6 +15,7 @@ export function SiteNav({ ariaLabel = "Page sections", items = pageNavigation }:
           aria-current={currentPage(item, window.location.pathname)}
         >
           {item.label}
+          {item.badge ? <small className="ti-badge">{item.badge}</small> : null}
         </a>
       ))}
     </nav>
