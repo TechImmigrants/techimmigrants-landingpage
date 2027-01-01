@@ -7,6 +7,7 @@ import {
 } from "@/content/communityData";
 import type { ImpactContent } from "@/english/content/metrics";
 import type { NavItem } from "@/english/content/navigation";
+import { bot, botHref } from "@/persian-home/content";
 
 const persianNumber = new Intl.NumberFormat("fa-IR");
 const persianChannelCount = `${persianNumber.format(channelCount)} کانال`;
@@ -24,6 +25,8 @@ export const persianInstitutionalNavigation: readonly NavItem[] = [
   { label: "منابع", href: "/fa/resources", covers: "/fa/blog/" },
   { label: "جامعه", href: "/fa/community" },
   { label: "مهمون لایو شو", href: "/fa/guest" },
+  // A part of the homepage, not a page.
+  { label: bot.menu, href: botHref, badge: bot.menuBadge },
 ];
 
 export const persianInstitutionalJoin: NavItem = { label: "عضو شو", href: "/fa/join" };

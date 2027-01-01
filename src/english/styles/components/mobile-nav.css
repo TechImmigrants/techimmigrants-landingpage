@@ -44,6 +44,9 @@
 }
 
 .ti-mobile-nav nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.8rem 0.9rem;
   border-radius: var(--radius-xs);
   font-size: var(--size-sm);

@@ -12,6 +12,9 @@
 }
 
 .ti-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.45rem 0.8rem;
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
@@ -29,4 +32,9 @@
 
 .ti-nav a[aria-current] {
   background: var(--surface-accent-soft);
+}
+
+/* Small enough to leave the height of the menu as it is. */
+.ti-nav .ti-badge {
+  padding: 0 0.5rem;
 }

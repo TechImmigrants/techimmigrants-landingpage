@@ -2,7 +2,9 @@ import { Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/landing/Navbar";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { Footer } from "@/components/landing/Footer";
+import { useHashSection } from "@/hooks/useHashSection";
 import { FilmHero } from "@/persian-home/FilmHero";
+import { ResumeBot } from "@/persian-home/ResumeBot";
 import { TopicPicker } from "@/persian-home/TopicPicker";
 import { Stories } from "@/persian-home/Stories";
 import { LivesTeaser } from "@/lives/LivesTeaser";
@@ -22,6 +24,8 @@ const movedSections: Record<string, string> = {
 
 const Index = () => {
   const moved = movedSections[useLocation().hash];
+  // The menu leads to the résumé bot's part from other pages too.
+  useHashSection();
   if (moved) return <Navigate to={moved} replace />;
 
   return (
@@ -30,6 +34,7 @@ const Index = () => {
       <main>
         <FilmHero />
         <NextLive />
+        <ResumeBot />
         <TopicPicker />
         <Stories />
         <LivesTeaser />

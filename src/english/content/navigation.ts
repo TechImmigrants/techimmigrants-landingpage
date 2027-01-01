@@ -5,6 +5,8 @@ export interface NavItem {
   href: string;
   /** Pages that belong to this item without being in the menu, like an article. */
   covers?: string;
+  /** A short note next to the label, like "Beta". */
+  badge?: string;
 }
 
 export const pageNavigation: NavItem[] = [

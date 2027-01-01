@@ -61,3 +61,8 @@
   font-size: var(--size-2xs);
   letter-spacing: 0.04em;
 }
+
+/* Persian letters join, so space between them breaks the word. */
+.ti-theme--fa .ti-badge {
+  letter-spacing: 0;
+}
